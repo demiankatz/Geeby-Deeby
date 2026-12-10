@@ -57,7 +57,6 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
     #[ORM\JoinColumn(
         name: 'Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

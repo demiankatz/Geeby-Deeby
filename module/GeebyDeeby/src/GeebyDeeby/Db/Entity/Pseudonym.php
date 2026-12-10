@@ -58,7 +58,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
     #[ORM\JoinColumn(
         name: 'Real_Person_ID',
         referencedColumnName: 'Person_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Person::class)]
@@ -73,7 +72,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
     #[ORM\JoinColumn(
         name: 'Pseudo_Person_ID',
         referencedColumnName: 'Person_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Person::class)]

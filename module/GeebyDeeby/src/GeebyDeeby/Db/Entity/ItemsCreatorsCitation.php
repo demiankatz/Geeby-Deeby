@@ -58,7 +58,6 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
     #[ORM\JoinColumn(
         name: 'Item_Creator_ID',
         referencedColumnName: 'Item_Creator_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: ItemsCreator::class)]
@@ -73,7 +72,6 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
     #[ORM\JoinColumn(
         name: 'Citation_ID',
         referencedColumnName: 'Citation_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Citation::class)]

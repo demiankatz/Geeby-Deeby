@@ -57,7 +57,6 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
     #[ORM\JoinColumn(
         name: 'Source_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
     #[ORM\JoinColumn(
         name: 'Adapted_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

@@ -57,7 +57,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
     #[ORM\JoinColumn(
         name: 'Edition_ID',
         referencedColumnName: 'Edition_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
     #[ORM\JoinColumn(
         name: 'Platform_ID',
         referencedColumnName: 'Platform_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

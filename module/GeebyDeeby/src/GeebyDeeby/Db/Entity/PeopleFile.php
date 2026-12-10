@@ -57,7 +57,6 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
     #[ORM\JoinColumn(
         name: 'Person_ID',
         referencedColumnName: 'Person_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
     #[ORM\JoinColumn(
         name: 'File_ID',
         referencedColumnName: 'File_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

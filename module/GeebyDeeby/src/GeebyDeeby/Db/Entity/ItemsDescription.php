@@ -57,7 +57,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

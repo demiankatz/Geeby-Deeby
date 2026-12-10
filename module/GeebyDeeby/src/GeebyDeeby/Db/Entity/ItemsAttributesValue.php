@@ -58,7 +58,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Item::class)]
@@ -73,7 +72,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
     #[ORM\JoinColumn(
         name: 'Items_Attribute_ID',
         referencedColumnName: 'Items_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: ItemsAttribute::class)]

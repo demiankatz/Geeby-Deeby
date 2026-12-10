@@ -57,7 +57,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
     #[ORM\JoinColumn(
         name: 'Person_ID',
         referencedColumnName: 'Person_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

@@ -57,7 +57,6 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
     #[ORM\JoinColumn(
         name: 'File_ID',
         referencedColumnName: 'File_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

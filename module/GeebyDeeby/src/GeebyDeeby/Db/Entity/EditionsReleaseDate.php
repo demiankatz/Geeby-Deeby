@@ -58,7 +58,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
     #[ORM\JoinColumn(
         name: 'Edition_ID',
         referencedColumnName: 'Edition_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Edition::class)]

@@ -58,7 +58,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
     #[ORM\JoinColumn(
         name: 'Editions_Full_Text_ID',
         referencedColumnName: 'Sequence_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: EditionsFullText::class)]
@@ -73,7 +72,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
     #[ORM\JoinColumn(
         name: 'Editions_Full_Text_Attribute_ID',
         referencedColumnName: 'Editions_Full_Text_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: EditionsFullTextAttribute::class)]

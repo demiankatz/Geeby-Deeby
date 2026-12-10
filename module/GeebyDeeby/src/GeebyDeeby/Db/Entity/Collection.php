@@ -59,7 +59,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -74,7 +73,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -89,7 +87,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
     #[ORM\JoinColumn(
         name: 'User_ID',
         referencedColumnName: 'User_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

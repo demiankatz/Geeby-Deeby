@@ -57,7 +57,6 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

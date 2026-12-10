@@ -58,7 +58,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Series::class)]
@@ -73,7 +72,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
     #[ORM\JoinColumn(
         name: 'Series_Attribute_ID',
         referencedColumnName: 'Series_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: SeriesAttribute::class)]

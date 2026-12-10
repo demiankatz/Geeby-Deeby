@@ -58,7 +58,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
     #[ORM\JoinColumn(
         name: 'Subject_Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -73,7 +72,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
     #[ORM\JoinColumn(
         name: 'Tags_Relationship_ID',
         referencedColumnName: 'Tags_Relationship_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -88,7 +86,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
     #[ORM\JoinColumn(
         name: 'Object_Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

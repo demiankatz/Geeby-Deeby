@@ -59,7 +59,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Item::class)]
@@ -74,7 +73,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
     #[ORM\JoinColumn(
         name: 'Collection_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Item::class)]

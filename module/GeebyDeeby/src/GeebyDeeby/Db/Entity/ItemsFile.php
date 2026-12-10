@@ -57,7 +57,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
     #[ORM\JoinColumn(
         name: 'File_ID',
         referencedColumnName: 'File_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
