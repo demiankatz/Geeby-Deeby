@@ -57,7 +57,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
     #[ORM\JoinColumn(
         name: 'Link_ID',
         referencedColumnName: 'Link_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

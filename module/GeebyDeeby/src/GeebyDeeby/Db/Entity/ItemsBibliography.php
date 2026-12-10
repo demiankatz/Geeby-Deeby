@@ -57,7 +57,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
     #[ORM\JoinColumn(
         name: 'Bib_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

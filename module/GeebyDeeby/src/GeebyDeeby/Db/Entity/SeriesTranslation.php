@@ -57,7 +57,6 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
     #[ORM\JoinColumn(
         name: 'Source_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
     #[ORM\JoinColumn(
         name: 'Trans_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

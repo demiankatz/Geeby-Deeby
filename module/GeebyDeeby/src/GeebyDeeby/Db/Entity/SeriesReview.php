@@ -59,7 +59,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -74,7 +73,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
     #[ORM\JoinColumn(
         name: 'User_ID',
         referencedColumnName: 'User_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

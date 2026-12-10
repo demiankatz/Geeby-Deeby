@@ -57,7 +57,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
     #[ORM\JoinColumn(
         name: 'Person_ID',
         referencedColumnName: 'Person_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
     #[ORM\JoinColumn(
         name: 'Link_ID',
         referencedColumnName: 'Link_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

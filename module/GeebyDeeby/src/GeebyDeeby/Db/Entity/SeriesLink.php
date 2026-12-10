@@ -57,7 +57,6 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
     #[ORM\JoinColumn(
         name: 'Link_ID',
         referencedColumnName: 'Link_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

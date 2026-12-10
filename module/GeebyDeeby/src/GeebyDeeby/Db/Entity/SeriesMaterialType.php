@@ -57,7 +57,6 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
     #[ORM\JoinColumn(
         name: 'Material_Type_ID',
         referencedColumnName: 'Material_Type_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

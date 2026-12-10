@@ -58,7 +58,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
     #[ORM\JoinColumn(
         name: 'Subject_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -73,7 +72,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
     #[ORM\JoinColumn(
         name: 'Items_Relationship_ID',
         referencedColumnName: 'Items_Relationship_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -88,7 +86,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
     #[ORM\JoinColumn(
         name: 'Object_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

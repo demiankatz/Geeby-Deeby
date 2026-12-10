@@ -57,7 +57,6 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
     #[ORM\JoinColumn(
         name: 'Source_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
     #[ORM\JoinColumn(
         name: 'Trans_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

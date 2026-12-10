@@ -60,7 +60,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
     #[ORM\JoinColumn(
         name: 'Edition_ID',
         referencedColumnName: 'Edition_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Edition::class)]
@@ -72,7 +71,7 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * @var Person
      */
     #[ORM\Id]
-    #[ORM\JoinColumn(name: 'Person_ID', referencedColumnName: 'Person_ID', nullable: false, options: ['default' => 0])]
+    #[ORM\JoinColumn(name: 'Person_ID', referencedColumnName: 'Person_ID', options: ['default' => 0])]
     #[ORM\ManyToOne(targetEntity: Person::class)]
     protected Person $person;
 
@@ -82,7 +81,7 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * @var Role
      */
     #[ORM\Id]
-    #[ORM\JoinColumn(name: 'Role_ID', referencedColumnName: 'Role_ID', nullable: false, options: ['default' => 0])]
+    #[ORM\JoinColumn(name: 'Role_ID', referencedColumnName: 'Role_ID', options: ['default' => 0])]
     #[ORM\ManyToOne(targetEntity: Role::class)]
     protected Role $role;
 

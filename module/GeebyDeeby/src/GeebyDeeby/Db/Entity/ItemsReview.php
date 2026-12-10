@@ -60,7 +60,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -75,7 +74,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
     #[ORM\JoinColumn(
         name: 'User_ID',
         referencedColumnName: 'User_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

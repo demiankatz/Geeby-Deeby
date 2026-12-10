@@ -58,7 +58,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
     #[ORM\JoinColumn(
         name: 'Subject_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -73,7 +72,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
     #[ORM\JoinColumn(
         name: 'Series_Relationship_ID',
         referencedColumnName: 'Series_Relationship_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -88,7 +86,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
     #[ORM\JoinColumn(
         name: 'Object_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]

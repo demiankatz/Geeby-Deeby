@@ -58,7 +58,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
     #[ORM\JoinColumn(
         name: 'Edition_ID',
         referencedColumnName: 'Edition_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Edition::class)]
@@ -73,7 +72,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
     #[ORM\JoinColumn(
         name: 'Editions_Attribute_ID',
         referencedColumnName: 'Editions_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: EditionsAttribute::class)]

@@ -58,7 +58,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
     #[ORM\JoinColumn(
         name: 'Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Tag::class)]
@@ -73,7 +72,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
     #[ORM\JoinColumn(
         name: 'Tags_Attribute_ID',
         referencedColumnName: 'Tags_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: TagsAttribute::class)]

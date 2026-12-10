@@ -57,7 +57,6 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -72,7 +71,6 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
     #[ORM\JoinColumn(
         name: 'Category_ID',
         referencedColumnName: 'Category_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
