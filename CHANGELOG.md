@@ -2,7 +2,85 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
-## 3.0.0 - TBD
+## 3.0.4 - 2026-09-30
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Updated dependencies.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Incomplete Person suggestions.
+
+## 3.0.3 - 2026-09-27
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Updated dependencies.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Missing edition name display on item-level cover images.
+- Missing edition name display on item-level edition attribute summaries.
+- Type error in description field of File entity.
+
+## 3.0.2 - 2026-08-16
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Eliminated use of intval() to improve performance.
+- Improved efficiency of item material type RDF class loading.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- 500 errors caused by using non-integer values to retrieve records.
+- Type error in PublishersAddress entity.
+- "Unpublished" showing instead of earliest publication date in some places.
+- Warning caused by attempting to clear non-existent fields.
+
+## 3.0.1 - 2026-08-12
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- ISBN-13 display bug.
+
+## 3.0.0 - 2026-08-11
 
 ### Added
 
@@ -13,8 +91,9 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ### Changed
 
-- The database system has been refactored to abstract Laminas Row and Table classes behind generalized services and entity interfaces.
-- The getSuggestions() methods of various Row classes now accept null as well as false to indicate no limit.
+- The database system has been refactored to replace Laminas\Db with Doctrine, introducing generalized database services and entity interfaces.
+- The getSuggestions() methods of various classes now accept null as well as false to indicate no limit.
+- The Default column of the Material_Types table has been renamed to Is_Default to reduce conflicts with SQL keywords and changed to tinyint to save space.
 - The Recent_Reviews table has been removed and replaced with an Added column in the Items_Reviews and Series_Reviews tables.
 - Search result displays have been made more consistent.
 - View helpers have been modernized (including significant simplification of AnalyzeCredits helper).

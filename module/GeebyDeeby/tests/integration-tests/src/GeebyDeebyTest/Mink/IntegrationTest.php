@@ -32,11 +32,10 @@ namespace GeebyDeebyTest\Mink;
 use Behat\Mink\Element\Element;
 use Behat\Mink\Element\TraversableElement;
 use GeebyDeeby\Db\Service\UserService;
+use GeebyDeebyTest\Feature\ServiceLocatorTrait;
 use GeebyDeebyTest\Integration\MinkTestCase;
 use Generator;
-use Laminas\ServiceManager\ServiceLocatorInterface;
 
-use function in_array;
 use function is_string;
 
 /**
@@ -50,12 +49,7 @@ use function is_string;
  */
 class IntegrationTest extends MinkTestCase
 {
-    /**
-     * Service locator
-     *
-     * @var ?ServiceLocatorInterface
-     */
-    protected $serviceLocator = null;
+    use ServiceLocatorTrait;
 
     /**
      * Do a basic page content comparison.
@@ -163,20 +157,6 @@ class IntegrationTest extends MinkTestCase
         bool $regExMatch = false
     ): void {
         $this->assertPageContent($expectedMessage, '', $linkText, $containerIndex, $regExMatch);
-    }
-
-    /**
-     * Get the service locator.
-     *
-     * @return ServiceLocatorInterface
-     */
-    protected function getServiceLocator(): ServiceLocatorInterface
-    {
-        if (null === $this->serviceLocator) {
-            $app = \Laminas\Mvc\Application::init(require 'config/application.config.php');
-            $this->serviceLocator = $app->getServiceManager();
-        }
-        return $this->serviceLocator;
     }
 
     /**
@@ -535,7 +515,11 @@ class IntegrationTest extends MinkTestCase
         yield 'material type 2' => [
             'MaterialTypeList',
             '#add_material_type',
-            ['#Material_Type_Name' => 'second test material', '#Material_Type_Plural_Name' => 'second test materials'],
+            [
+                '#Material_Type_Name' => 'second test material',
+                '#Material_Type_Plural_Name' => 'second test materials',
+                '#Material_Type_RDF_Class' => 'http://second-test-material',
+            ],
             '#material_type_list',
             null,
             2,
@@ -814,7 +798,7 @@ class IntegrationTest extends MinkTestCase
     ): void {
         $links = $page->findAll('css', "$listSelector a");
         $linkText = array_map(fn ($a) => $a->getText(), $links);
-        $this->assertTrue(in_array($expectedLink, $linkText), "Link list should include '$expectedLink'");
+        $this->assertContains($expectedLink, $linkText, "Link list should include '$expectedLink'");
         if (null !== $expectedLinkCount) {
             $this->assertCount($expectedLinkCount, $links);
         }
@@ -966,7 +950,14 @@ class IntegrationTest extends MinkTestCase
                     ?? (is_string($data[$key]) ? $data[$key] . ' (edited)' : $data[$key]);
             }
             $expectedDisplay ??= $linkToClick . ' (edited)';
-            return [$url, $linkToClick, $data, $listSelector, $expectedDisplay, $inModal];
+            return [
+                $url,
+                $linkToClick,
+                $data,
+                $listSelector,
+                $expectedDisplay,
+                $inModal,
+            ];
         };
 
         yield 'category' => $deriveTestCase($populateData['category 2']);
@@ -993,6 +984,7 @@ class IntegrationTest extends MinkTestCase
                 '#URL' => 'https://dimenovels.org',
                 '#Description' => 'This has been edited.',
                 '#Date_Checked' => '2025-12-01',
+                '#Link_Type_ID' => '2',
             ],
             inModal: false
         );
@@ -1204,13 +1196,22 @@ class IntegrationTest extends MinkTestCase
             '/^No credits.$/',
             '/test person role: test-last, test-first, extra \\(test note\\)/',
         ];
-        yield 'edition ISBN' => [
+        yield 'edition ISBN-10' => [
             '/edit/Edition/1',
             'Codes/ISBNs',
             ['#isbn' => '0123456789', '#isbn_note' => '1'],
             '#isbn_list',
             '/^No ISBNs set.$/',
             '|0123456789 / 9780123456786 \\(test note\\)|',
+            '#add_isbn',
+        ];
+        yield 'edition ISBN-13' => [
+            '/edit/Edition/2',
+            'Codes/ISBNs',
+            ['#isbn' => '9798196260513'],
+            '#isbn_list',
+            '/^No ISBNs set.$/',
+            '|9798196260513|',
             '#add_isbn',
         ];
         yield 'edition OCLC number' => [
@@ -1239,7 +1240,7 @@ class IntegrationTest extends MinkTestCase
             '/^No dates set.$/',
             '/February 3, 1952 \\(test note\\)/',
         ];
-        yield 'edition full text link' => [
+        yield 'edition 1 full text link' => [
             '/edit/Edition/1',
             'Full Text Links',
             ['#Full_Text_URL' => 'http://example.com/fulltext'],
@@ -1248,6 +1249,16 @@ class IntegrationTest extends MinkTestCase
             '|test full text source 1: http://example.com/fulltext '
             . 'Edit options for URL: http://example.com/fulltext '
             . 'Delete full text URL: http://example.com/fulltext|',
+        ];
+        yield 'edition 2 full text link' => [
+            '/edit/Edition/2',
+            'Full Text Links',
+            ['#Full_Text_URL' => 'http://example.com/fulltext2'],
+            '#fulltext_list',
+            '/^No full text set.$/',
+            '|test full text source 1: http://example.com/fulltext2 '
+            . 'Edit options for URL: http://example.com/fulltext2 '
+            . 'Delete full text URL: http://example.com/fulltext2|',
         ];
         yield 'edition image' => [
             '/edit/Edition/1',
@@ -1654,7 +1665,21 @@ class IntegrationTest extends MinkTestCase
     }
 
     /**
-     * Test copying an addition (including children for completeness).
+     * Test adding an extent to an edition.
+     *
+     * @return void
+     */
+    public function testSetExtentInParent(): void
+    {
+        $page = $this->goToPage('/edit/Edition/4');
+        $this->logIn($page, 'admin');
+        $this->clickCss($page, '#toggleParent');
+        $this->findCssAndSetValue($page, '#Extent_In_Parent', 'pages 3-6');
+        $this->clickCss($page, '.edit_container input[type="submit"]');
+    }
+
+    /**
+     * Test copying an edition (including children for completeness).
      *
      * @return void
      */
@@ -1670,6 +1695,37 @@ class IntegrationTest extends MinkTestCase
             'Copy of test series 2 edition',
             $this->findCssAndGetText($page, '#editions_list')
         );
+    }
+
+    /**
+     * Test setting up a regular date and the special "unpublished" date on two editions of the same item.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testCopyEdition')]
+    public function testUnpublishedDateBehavior(): void
+    {
+        // Set up a regular date in edition 2:
+        $this->testLinkCreation(
+            '/edit/Edition/2',
+            'Dates',
+            ['#releaseYear' => '2022'],
+            '#date_list',
+            '/^No dates set.$/',
+            '/2022/',
+        );
+        // Clear context so next call doesn't fail due to existing login:
+        $this->resetMinkSession();
+        // Set up an unpublished date in edition 6:
+        $this->testLinkCreation(
+            '/edit/Edition/6',
+            'Dates',
+            ['#releaseYear' => '-1'],
+            '#date_list',
+            '/^No dates set.$/',
+            '/Unpublished/',
+        );
+        // ...having these dates on different editions of the same item will exercise some edge cases later.
     }
 
     /**
@@ -1722,10 +1778,15 @@ class IntegrationTest extends MinkTestCase
         yield 'edition' => ['Edition', 'test', $expectedEditions];
         yield 'item' => ['Item', 'test', "1: test alternate title [alt. title for test item]\n1: test item"];
         yield 'note' => ['Note', 'test', "1: test note\n2: test note 2 (edited)"];
-        yield 'person' => [
+        yield 'person (one name)' => [
             'Person',
             'test',
             "2: test-second-edited last\n3: test-third lastname\n1: test-first test-last, extra",
+        ];
+        yield 'person (two partial names)' => [
+            'Person',
+            'tes las',
+            "2: test-second-edited last\n3: test-third lastname",
         ];
         yield 'predicate' => ['Predicate', 'test', '1: test_predicate'];
         yield 'publisher' => ['Publisher', 'test', "1: test publisher\n2: test publisher 2 (edited)"];
@@ -2050,7 +2111,7 @@ class IntegrationTest extends MinkTestCase
             . ' Translated Into: test series 1 (test language 1)'
             . ' This has been edited.'
             . ' second test materials (edited)'
-            . ' v. 1, no. 1. example issue 1 (example article 1 and 1 more item)'
+            . ' v. 1, no. 1. example issue 1 (2022; example article 1 and 1 more item)'
             . ' v. 1, no. 2. example issue 2'
             . ' User Comments No comments available. Please log in to leave a comment.',
         ];
@@ -2124,9 +2185,12 @@ class IntegrationTest extends MinkTestCase
             '/Item/2',
             'Please log in to manage your collection or post a review.'
             . ' View: Combined By Edition Combined Summary'
+            . ' Online Full Text: test full text source 1 (test series 2 edition)'
             . ' Series: test series 2 (edited) — v. 1 no. 1'
-            . ' Contents: example article 1 (second test material (edited))'
+            . ' Contents: example article 1 (second test material (edited), pages 3-6)'
             . ' example article 2 (second test material (edited))'
+            . ' Dates: Unpublished (Copy of test series 2 edition) 2022 (test series 2 edition)'
+            . ' ISBN: 9798196260513 (test series 2 edition)'
             . ' Length: 32 pages Number of Endings: 1 Errata: none -- perfection! Special Thanks: for nothing'
             . ' Known Editions Copy of test series 2 edition test series 2 edition'
             . ' Please log in to manage your collection or post a review.',
@@ -2139,14 +2203,16 @@ class IntegrationTest extends MinkTestCase
             . ' Copy of test series 2 edition'
             . ' Series: test series 2 (edited) v. 1 no. 1'
             . ' Item: example issue 1'
-            . ' Contents: example article 1'
+            . ' Contents: example article 1 (pages 3-6)'
             . ' example article 2'
-            . ' Length: 32 pages Number of Endings: 1'
+            . ' Date: Unpublished Length: 32 pages Number of Endings: 1'
             . ' test series 2 edition'
+            . ' Online Full Text: test full text source 1'
             . ' Series: test series 2 (edited) v. 1 no. 1'
             . ' Item: example issue 1'
-            . ' Contents: example article 1'
+            . ' Contents: example article 1 (pages 3-6)'
             . ' example article 2'
+            . ' Date: 2022 ISBN: 9798196260513'
             . ' Length: 32 pages Number of Endings: 1'
             . ' Please log in to manage your collection or post a review.',
         ];
@@ -2154,19 +2220,23 @@ class IntegrationTest extends MinkTestCase
             '/Item/4',
             'Please log in to manage your collection or post a review.'
             . ' View: Combined By Edition Combined Summary'
-            . ' Series: test series 2 (edited) — v. 1 no. 1'
+            . ' Online Full Text: test full text source 1 (test series 2 edition)'
+            . ' Series: test series 2 (edited) — v. 1 no. 1 — pages 3-6'
             . ' Contained In: example article 2 (second test material (edited), test note)'
             . ' Translated Into: example article 2 (test language 1)'
             . ' Adapted Into: example article 2 (second test material (edited))'
+            . ' Dates: Unpublished (Copy of test series 2 edition) 2022 (test series 2 edition)'
             . ' Length: 16 pages Errata: undetermined Special Thanks: to test suites'
             . ' Known Editions'
-            . ' Copy of test series 2 edition (in example issue 1) test series 2 edition (in example issue 1)'
+            . ' Copy of test series 2 edition (pages 3-6 in example issue 1)'
+            . ' test series 2 edition (pages 3-6 in example issue 1)'
             . ' Please log in to manage your collection or post a review.',
         ];
         yield 'item (also with parents and relationships)' => [
             '/Item/5',
             'Please log in to manage your collection or post a review.'
             . ' View: Combined By Edition Combined Summary'
+            . ' Online Full Text: test full text source 1 (test series 2 edition)'
             . ' Series: test series 2 (edited) — v. 1 no. 1'
             . ' Contains: example article 1 (second test material (edited), test note)'
             . ' Translated From: example article 1 (test language 1)'
@@ -2176,6 +2246,7 @@ class IntegrationTest extends MinkTestCase
             . ' Incorrectly Attributed test person role (according to an uncited source):'
             . ' last, test-second-edited (test note 2 (edited))'
             . ' test person role (according to an uncited source): lastname, test-third (uncredited)'
+            . ' Dates: Unpublished (Copy of test series 2 edition) 2022 (test series 2 edition)'
             . ' Length: 16 pages Errata: undetermined Special Thanks: to test suites'
             . ' Known Editions'
             . ' Copy of test series 2 edition (in example issue 1) test series 2 edition (in example issue 1)'
@@ -2199,16 +2270,19 @@ class IntegrationTest extends MinkTestCase
         ];
         yield 'parent edition' => [
             '/Edition/2',
-            'Series: test series 2 (edited) v. 1 no. 1'
+            'Online Full Text: test full text source 1'
+            . ' Series: test series 2 (edited) v. 1 no. 1'
             . ' Item: example issue 1'
-            . ' Contents: example article 1 example article 2'
+            . ' Contents: example article 1 (pages 3-6) example article 2'
+            . ' Date: 2022 ISBN: 9798196260513'
             . ' Length: 32 pages Number of Endings: 1',
         ];
         yield 'child edition' => [
             '/Edition/4',
-            'Series: test series 2 (edited) v. 1 no. 1'
+            'Online Full Text: test full text source 1'
+            . ' Series: test series 2 (edited) v. 1 no. 1 (pages 3-6)'
             . ' Item: example article 1'
-            . ' Length: 16 pages',
+            . ' Date: 2022 Length: 16 pages',
         ];
         yield 'platform' => ['/Platform/1', 'test series 1 test item'];
         yield 'tag' => [
@@ -2317,7 +2391,7 @@ class IntegrationTest extends MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testReviewApproval')]
     #[\PHPUnit\Framework\Attributes\Depends('testCommentApproval')]
     #[\PHPUnit\Framework\Attributes\Depends('testCategoryLinking')]
-    #[\PHPUnit\Framework\Attributes\Depends('testCopyEdition')]
+    #[\PHPUnit\Framework\Attributes\Depends('testUnpublishedDateBehavior')]
     #[\PHPUnit\Framework\Attributes\Depends('testSettingUpPotentialTrade')]
     #[\PHPUnit\Framework\Attributes\DataProvider('populatedRecordsProvider')]
     public function testPopulatedRecords(
@@ -2366,7 +2440,9 @@ class IntegrationTest extends MinkTestCase
         ];
         yield 'item' => [
             '/Item/1/RDF',
-            '<http://localhost/Item/1> <http://purl.org/dc/terms/title> "test item" .',
+            '<http://localhost/Item/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> '
+            . "<http://second-test-material (edited)> .\n"
+            . '<http://localhost/Item/1> <http://purl.org/dc/terms/title> "test item" .',
         ];
         yield 'edition' => [
             '/Edition/1/RDF',
@@ -2547,8 +2623,19 @@ class IntegrationTest extends MinkTestCase
         ];
         yield 'items by platform' => ['by platform', 'T test platform test platform 2 (edited)', 2];
         yield 'items by subject/tag' => ['by subject/tag', 'T test tag test tag 2 (edited)', 2];
-        yield 'items by year' => ['by year', '1952 test item (test note)', 2];
-        yield 'items with full text' => ['with full text', '/.*test series 1 test item \\(1952\\)$/', 2, true];
+        yield 'items by year' => [
+            'by year',
+            'Never Published example issue 1 (Copy of test series 2 edition) '
+            . '1952 test item (test note) 2022 example issue 1 (test series 2 edition)',
+            2,
+        ];
+        yield 'items with full text' => [
+            'with full text',
+            '/.*test full text source 1 test full text source 2 \\(edited\\) test series 1 test item \\(1952\\) '
+            . 'test series 2 \\(edited\\) v. 1, no. 1. example issue 1 \\(2022; example article 1 and 1 more item\\)$/',
+            2,
+            true,
+        ];
         yield 'items with reviews' => ['with reviews', 'test series 1 test item', 2];
         yield 'recently added items' => [
             'recently added',
@@ -2564,6 +2651,7 @@ class IntegrationTest extends MinkTestCase
             'List Links',
             '|test link type 1 Back to Top ↑ '
             . 'test link 1 https://gamebooks.org/ \\(last verified: [\d-]+\\) '
+            . 'test link type 2 \\(edited\\) Back to Top ↑ '
             . 'test link 2 \\(edited\\) This has been edited. https://dimenovels.org '
             . '\\(last verified: 2025-12-01\\)|',
             null,
@@ -2619,18 +2707,10 @@ class IntegrationTest extends MinkTestCase
         ];
         yield 'series 2' => [
             2,
-            'Missing Credits '
-            . 'example article 1, [v. 1, no. 1], [v. 1, no. 2] '
-            . 'Unspecified Creators '
-            . 'example article 1, [v. 1, no. 1], [v. 1, no. 2] '
-            . 'Missing Dates '
-            . '[v. 1, no. 1], [v. 1, no. 2] '
-            . 'Statistics '
-            . 'No date information. '
-            . 'Series contains 3 total items representing 2 different positions. '
-            . 'Series contains volume numbers from 1 to 1. '
-            . 'Volume 1 '
-            . '3 item(s) numbered from 1 to 2. Duplicate numbers: 1',
+            'Missing Credits example article 1, [v. 1, no. 1], [v. 1, no. 2] Unspecified Creators example article 1, '
+            . '[v. 1, no. 1], [v. 1, no. 2] Missing Dates [v. 1, no. 2] Statistics Series contains dates ranging from'
+            . ' -1 to 2022. Series contains 3 total items representing 2 different positions. Series contains volume '
+            . 'numbers from 1 to 1. Volume 1 3 item(s) numbered from 1 to 2. Duplicate numbers: 1',
         ];
     }
 
