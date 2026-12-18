@@ -29,8 +29,9 @@
 
 namespace GeebyDeebyLocal\Db\Service;
 
-use Laminas\Db\Sql\Expression;
-use Laminas\Db\Sql\Select;
+use GeebyDeeby\Db\Entity\Edition;
+use GeebyDeeby\Db\Entity\Series;
+use GeebyDeeby\Db\Entity\SeriesAttributesValue;
 
 /**
  * Local extensions to database service for the Series table.
@@ -50,49 +51,16 @@ class SeriesService extends \GeebyDeeby\Db\Service\SeriesService
      */
     public function getProgressStatistics(): array
     {
-        $callback = function ($select): void {
-            $select->columns(
-                [
-                    'Series_ID' => 'Series_ID',
-                    'Series_Name' => 'Series_Name',
-                    'Item_Count' => new Expression(
-                        'count(distinct(?))',
-                        ['Item_ID'],
-                        [Expression::TYPE_IDENTIFIER]
-                    ),
-                    'Complete' => new Expression(
-                        'if (Series_Description like \'%in progress%\', 0, 1)'
-                    ),
-                ]
-            );
-            $select->join(
-                ['e' => 'Editions'],
-                'Series.Series_ID = e.Series_ID',
-                [],
-                Select::JOIN_LEFT
-            );
-            $select->join(
-                ['source' => 'Series_Attributes_Values'],
-                new Expression(
-                    'Series.Series_ID = source.Series_ID '
-                    . 'AND source.Series_Attribute_ID=16'
-                ),
-                ['source' => 'Series_Attribute_Value'],
-                Select::JOIN_LEFT
-            );
-            $select->join(
-                ['status' => 'Series_Attributes_Values'],
-                new Expression(
-                    'Series.Series_ID = status.Series_ID '
-                    . 'AND status.Series_Attribute_ID=17'
-                ),
-                ['status' => 'Series_Attribute_Value'],
-                Select::JOIN_LEFT
-            );
-            $select->group(['Series.Series_ID']);
-            $select->where(['e.Parent_Edition_ID' => null]);
-            $select->order(['Series.Series_Name']);
-        };
-        return $this->seriesTable->select($callback)->toArray();
+        $dql = 'SELECT s.id AS Series_ID, s.seriesName AS Series_Name, COUNT(DISTINCT e.item) AS Item_Count, '
+            . 'sourceT.value AS source, statusT.value AS status'
+            . ' FROM ' . Series::class . ' s'
+            . ' LEFT JOIN ' . Edition::class . ' e ON s.id=e.series'
+            . ' LEFT JOIN ' . SeriesAttributesValue::class . ' sourceT ON s.id=sourceT.series AND sourceT.attribute=16'
+            . ' LEFT JOIN ' . SeriesAttributesValue::class . ' statusT ON s.id=statusT.series AND statusT.attribute=17'
+            . ' WHERE e.parentEdition IS NULL'
+            . ' GROUP BY s.id'
+            . ' ORDER BY s.seriesName';
+        $query = $this->entityManager->createQuery($dql);
+        return $query->getResult();
     }
 }
