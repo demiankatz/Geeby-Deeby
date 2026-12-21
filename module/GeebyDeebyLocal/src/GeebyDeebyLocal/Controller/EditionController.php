@@ -97,7 +97,7 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
             $itemType = $this->getDbService(MaterialTypeService::class)->getByPrimaryKey(
                 $view->item['Material_Type_ID']
             );
-            $predicate = $itemType['Material_Type_Name'] == 'Issue'
+            $predicate = $itemType->getSingularName() == 'Issue'
                 ? 'dime:IsEditionOf' : 'dime:IsRealizationOfCreativeWork';
             $edition->set($predicate, $graph->resource($itemUri));
             $itemTitle = empty($view->item['Item_AltName'])
@@ -362,10 +362,10 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
         $knownGenres = ['Detective and mystery stories'];
         $tags = $this->getDbService(ItemsTagService::class)->getTagsForItem($itemID);
         foreach ($tags as $tag) {
-            if (in_array($tag['Tag'], $knownForms)) {
+            if (in_array($tag->getTag(), $knownForms)) {
                 $modsTag = 'genre';
                 $auth = 'aat';
-            } elseif (in_array($tag['Tag'], $knownGenres)) {
+            } elseif (in_array($tag->getTag(), $knownGenres)) {
                 $modsTag = 'genre';
                 $auth = null;
             } else {
@@ -375,7 +375,7 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
                 $auth = null;
                  */
             }
-            $tag = $xml->addChild($modsTag, $tag['Tag']);
+            $tag = $xml->addChild($modsTag, $tag->getTag());
             if (!empty($auth)) {
                 $tag['authority'] = $auth;
             }
