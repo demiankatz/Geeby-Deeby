@@ -29,10 +29,10 @@
 
 namespace GeebyDeebyLocal\Db\Service;
 
+use GeebyDeeby\Db\Entity\Edition;
 use GeebyDeeby\Db\Entity\EditionEntityInterface;
+use GeebyDeeby\Db\Entity\Item;
 use GeebyDeeby\Db\Entity\SeriesEntityInterface;
-
-use function count;
 
 /**
  * Local extensions to database service for the Editions table.
@@ -55,18 +55,12 @@ class EditionService extends \GeebyDeeby\Db\Service\EditionService
      */
     public function getNumberedEditionsOfTypeFromSeries(int $typeId, SeriesEntityInterface $series): array
     {
-        $callback = function ($select) use ($typeId, $series): void {
-            $select->join(['i' => 'Items'], 'i.Item_ID = Editions.Item_ID', []);
-            $select->where(
-                [
-                    'Series_ID' => $series->getId(),
-                    'i.Material_Type_ID' => $typeId,
-                ]
-            );
-            $select->where->greaterThan('Position', 0);
-            $select->order('Position');
-        };
-        return iterator_to_array($this->editionsTable->select($callback));
+        $dql = 'SELECT e FROM ' . Edition::class . ' e INNER JOIN ' . Item::class . ' i ON i.id=e.item '
+            . 'WHERE e.series=:series AND i.materialType=:type AND e.position>0 ORDER BY e.position';
+
+        $query = $this->entityManager->createQuery($dql);
+        $query->setParameters(['series' => $series, 'type' => $typeId]);
+        return $query->getResult();
     }
 
     /**
@@ -79,19 +73,19 @@ class EditionService extends \GeebyDeeby\Db\Service\EditionService
      */
     public function hasEditionMatchingPositionAndType(EditionEntityInterface $edition, int $materialTypeId): bool
     {
-        $callback = function ($select) use ($materialTypeId, $edition): void {
-            $select->join(['i' => 'Items'], 'i.Item_ID = Editions.Item_ID', []);
-            $select->where(
-                [
-                    'Series_ID' => $edition->getSeries()->getId(),
-                    'i.Material_Type_ID' => $materialTypeId,
-                    'Position' => $edition->getPosition(),
-                    'Volume' => $edition->getVolume(),
-                    'Replacement_Number' => $edition->getReplacementNumber(),
-                ]
-            );
-        };
-        $results = $this->editionsTable->select($callback);
-        return count($results) > 0;
+        $dql = 'SELECT e FROM ' . Edition::class . ' e INNER JOIN ' . Item::class . ' i ON i.id=e.item '
+            . 'WHERE e.series=:series AND i.materialType=:type AND e.position=:position AND e.volume=:volume '
+            . 'AND e.replacementNumber=:replacementNumber';
+        $query = $this->entityManager->createQuery($dql);
+        $query->setParameters(
+            [
+                'series' => $edition->getSeries(),
+                'type' => $materialTypeId,
+                'position' => $edition->getPosition(),
+                'volume' => $edition->getVolume(),
+                'replacementNumber' => $edition->getReplacementNumber(),
+            ]
+        );
+        return null !== $query->getOneOrNullResult();
     }
 }
