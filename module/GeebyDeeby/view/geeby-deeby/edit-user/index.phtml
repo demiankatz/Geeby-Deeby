@@ -19,7 +19,7 @@
     </tr>
     <tr>
       <th scope="row"><label for="Approved">Approved:</label></th>
-      <td><input type="checkbox" id="Approved" value="1" <?=$user['Approved'] === 'y' ? 'checked="checked"' : ''?> /></td>
+      <td><input type="checkbox" id="Approved" value="1" <?=$user['Approved'] === \GeebyDeeby\Db\Entity\Enum\Approved::Yes ? 'checked="checked"' : ''?> /></td>
     </tr>
     <tr>
       <th scope="row"><label for="User_Group_ID">User Group:</label></th>
