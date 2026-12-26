@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Tag controller
+ * Tag controller.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use GeebyDeeby\Db\Service\TagsUriService;
 use function is_object;
 
 /**
- * Tag controller
+ * Tag controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -49,7 +49,7 @@ use function is_object;
 class TagController extends AbstractBase
 {
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -113,7 +113,7 @@ class TagController extends AbstractBase
     }
 
     /**
-     * Label redirect
+     * Label redirect.
      *
      * @return mixed
      */
@@ -131,7 +131,7 @@ class TagController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -147,7 +147,7 @@ class TagController extends AbstractBase
     }
 
     /**
-     * Get a view model containing a tag object (or return false if missing)
+     * Get a view model containing a tag object (or return false if missing).
      *
      * @param array $extras Extra parameters to send to view model
      *
@@ -172,7 +172,7 @@ class TagController extends AbstractBase
     }
 
     /**
-     * "Show tag" page
+     * "Show tag" page.
      *
      * @return mixed
      */
@@ -185,7 +185,7 @@ class TagController extends AbstractBase
     }
 
     /**
-     * Tag list
+     * Tag list.
      *
      * @return mixed
      */
@@ -197,7 +197,7 @@ class TagController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

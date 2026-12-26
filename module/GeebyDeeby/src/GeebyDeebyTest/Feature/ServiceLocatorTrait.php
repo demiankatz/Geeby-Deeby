@@ -43,7 +43,7 @@ use Laminas\ServiceManager\ServiceLocatorInterface;
 trait ServiceLocatorTrait
 {
     /**
-     * Service locator
+     * Service locator.
      *
      * @var ?ServiceLocatorInterface
      */

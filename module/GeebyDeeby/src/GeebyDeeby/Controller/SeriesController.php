@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Series controller
+ * Series controller.
  *
  * PHP version 8
  *
@@ -55,7 +55,7 @@ use function count;
 use function is_object;
 
 /**
- * Series controller
+ * Series controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -66,7 +66,7 @@ use function is_object;
 class SeriesController extends AbstractBase
 {
     /**
-     * Get a view model containing a series object (or return false if missing)
+     * Get a view model containing a series object (or return false if missing).
      *
      * @param array $extras Extra parameters to send to view model
      *
@@ -151,7 +151,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Check for missing data" page
+     * "Check for missing data" page.
      *
      * @return mixed
      */
@@ -169,7 +169,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Submit comment" page
+     * "Submit comment" page.
      *
      * @return mixed
      */
@@ -218,7 +218,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * Comments page
+     * Comments page.
      *
      * @return mixed
      */
@@ -230,7 +230,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Show series full text" page
+     * "Show series full text" page.
      *
      * @return mixed
      */
@@ -252,7 +252,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Show series images" page
+     * "Show series images" page.
      *
      * @return mixed
      */
@@ -270,7 +270,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Show series" page
+     * "Show series" page.
      *
      * @return mixed
      */
@@ -303,7 +303,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Show series people" page
+     * "Show series people" page.
      *
      * @return mixed
      */
@@ -319,7 +319,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Show series tags" page
+     * "Show series tags" page.
      *
      * @return mixed
      */
@@ -433,7 +433,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -455,7 +455,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * "Show item" page
+     * "Show item" page.
      *
      * @return mixed
      */
@@ -506,7 +506,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * List series action
+     * List series action.
      *
      * @return mixed
      */
@@ -520,7 +520,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * New series action
+     * New series action.
      *
      * @return ViewModel
      */
@@ -533,7 +533,7 @@ class SeriesController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

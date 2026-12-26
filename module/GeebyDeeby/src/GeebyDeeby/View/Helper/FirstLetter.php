@@ -1,7 +1,7 @@
 <?php
 
 /**
- * "First letter" view helper for displaying labels within alphabetical lists
+ * "First letter" view helper for displaying labels within alphabetical lists.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\View\Helper;
 use function strlen;
 
 /**
- * "First letter" view helper for displaying labels within alphabetical lists
+ * "First letter" view helper for displaying labels within alphabetical lists.
  *
  * @category GeebyDeeby
  * @package  View_Helpers

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit country controller
+ * Edit country controller.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use GeebyDeeby\Db\Service\CountryService;
 use GeebyDeeby\Db\Service\PredicateService;
 
 /**
- * Edit country controller
+ * Edit country controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -45,7 +45,7 @@ use GeebyDeeby\Db\Service\PredicateService;
 class EditCountryController extends AbstractBase
 {
     /**
-     * Display a list of countries
+     * Display a list of countries.
      *
      * @return mixed
      */
@@ -64,7 +64,7 @@ class EditCountryController extends AbstractBase
     }
 
     /**
-     * Operate on a single category
+     * Operate on a single category.
      *
      * @return mixed
      */
@@ -82,7 +82,7 @@ class EditCountryController extends AbstractBase
     }
 
     /**
-     * Deal with URIs
+     * Deal with URIs.
      *
      * @return mixed
      */

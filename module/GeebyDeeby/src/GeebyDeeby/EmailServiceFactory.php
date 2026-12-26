@@ -43,7 +43,7 @@ use Psr\Container\ContainerInterface;
 class EmailServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create service
+     * Create service.
      *
      * @param ContainerInterface $container Service manager
      * @param string             $name      Requested service name

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit edition controller
+ * Edit edition controller.
  *
  * PHP version 8
  *
@@ -57,7 +57,7 @@ use function is_object;
 use function strlen;
 
 /**
- * Edit edition controller
+ * Edit edition controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -68,7 +68,7 @@ use function strlen;
 class EditEditionController extends AbstractBase
 {
     /**
-     * Display a list of editions
+     * Display a list of editions.
      *
      * @return mixed
      */
@@ -132,7 +132,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Operate on a single edition
+     * Operate on a single edition.
      *
      * @return mixed
      */
@@ -252,7 +252,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Set a preferred publisher
+     * Set a preferred publisher.
      *
      * @return mixed
      */
@@ -268,7 +268,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Manage the drop-down of item alt titles
+     * Manage the drop-down of item alt titles.
      *
      * @return mixed
      */
@@ -297,7 +297,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Set a preferred item title
+     * Set a preferred item title.
      *
      * @return mixed
      */
@@ -334,7 +334,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Clear a preferred item title
+     * Clear a preferred item title.
      *
      * @return mixed
      */
@@ -378,7 +378,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Set a preferred series title
+     * Set a preferred series title.
      *
      * @return mixed
      */
@@ -420,7 +420,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Clear a preferred series title
+     * Clear a preferred series title.
      *
      * @return mixed
      */
@@ -435,7 +435,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Copy an edition
+     * Copy an edition.
      *
      * @return mixed
      */
@@ -490,7 +490,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Get next/previous links
+     * Get next/previous links.
      *
      * @return mixed
      */
@@ -508,7 +508,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Add a date
+     * Add a date.
      *
      * @return mixed
      */
@@ -531,7 +531,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Remove a date
+     * Remove a date.
      *
      * @return mixed
      */
@@ -545,7 +545,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Manage credits
+     * Manage credits.
      *
      * @return mixed
      */
@@ -590,7 +590,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Set the order of an attached credit
+     * Set the order of an attached credit.
      *
      * @return mixed
      */
@@ -617,7 +617,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Support method for fulltextAction()
+     * Support method for fulltextAction().
      *
      * @return mixed
      */
@@ -662,7 +662,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Deal with full text
+     * Deal with full text.
      *
      * @return mixed
      */
@@ -711,7 +711,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Work with ISBNs
+     * Work with ISBNs.
      *
      * @return mixed
      */
@@ -755,7 +755,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Work with OCLC numbers
+     * Work with OCLC numbers.
      *
      * @return mixed
      */
@@ -794,7 +794,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Work with product codes
+     * Work with product codes.
      *
      * @return mixed
      */
@@ -838,7 +838,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Work with images
+     * Work with images.
      *
      * @return mixed
      */
@@ -894,7 +894,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Set the order of an attached image
+     * Set the order of an attached image.
      *
      * @return mixed
      */
@@ -917,7 +917,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Deal with platforms
+     * Deal with platforms.
      *
      * @return mixed
      */
@@ -935,7 +935,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Deal with items
+     * Deal with items.
      *
      * @return mixed
      */
@@ -973,7 +973,7 @@ class EditEditionController extends AbstractBase
     }
 
     /**
-     * Set the order of an item
+     * Set the order of an item.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract controller factory
+ * Abstract controller factory.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use Psr\Container\ContainerInterface;
 
 /**
- * Abstract controller factory
+ * Abstract controller factory.
  *
  * @category GeebyDeeby
  * @package  Controller

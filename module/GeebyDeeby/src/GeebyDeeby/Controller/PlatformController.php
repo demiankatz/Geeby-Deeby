@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Platform controller
+ * Platform controller.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use GeebyDeeby\Db\Service\PlatformService;
 use function is_object;
 
 /**
- * Platform controller
+ * Platform controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -46,7 +46,7 @@ use function is_object;
 class PlatformController extends AbstractBase
 {
     /**
-     * "Show platform" page
+     * "Show platform" page.
      *
      * @return mixed
      */
@@ -65,7 +65,7 @@ class PlatformController extends AbstractBase
     }
 
     /**
-     * Platform list
+     * Platform list.
      *
      * @return mixed
      */
@@ -77,7 +77,7 @@ class PlatformController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

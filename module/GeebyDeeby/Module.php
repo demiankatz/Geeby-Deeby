@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Main Geeby-Deeby code module
+ * Main Geeby-Deeby code module.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use Laminas\Mvc\ModuleRouteListener;
 use Laminas\Mvc\MvcEvent;
 
 /**
- * Main Geeby-Deeby code module
+ * Main Geeby-Deeby code module.
  *
  * @category GeebyDeeby
  * @package  Modules
@@ -44,7 +44,7 @@ use Laminas\Mvc\MvcEvent;
 class Module
 {
     /**
-     * On bootstrap event
+     * On bootstrap event.
      *
      * @param MvcEvent $e Event object
      *

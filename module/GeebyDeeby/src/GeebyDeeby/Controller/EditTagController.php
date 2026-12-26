@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit tag controller
+ * Edit tag controller.
  *
  * PHP version 8
  *
@@ -40,7 +40,7 @@ use GeebyDeeby\Db\Service\TagsUriService;
 use GeebyDeeby\Db\Service\TagTypeService;
 
 /**
- * Edit tag controller
+ * Edit tag controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -51,7 +51,7 @@ use GeebyDeeby\Db\Service\TagTypeService;
 class EditTagController extends AbstractBase
 {
     /**
-     * Display a list of tags
+     * Display a list of tags.
      *
      * @return mixed
      */
@@ -96,7 +96,7 @@ class EditTagController extends AbstractBase
     }
 
     /**
-     * Operate on a single tag
+     * Operate on a single tag.
      *
      * @return mixed
      */
@@ -148,7 +148,7 @@ class EditTagController extends AbstractBase
     }
 
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -162,7 +162,7 @@ class EditTagController extends AbstractBase
     }
 
     /**
-     * Deal with items
+     * Deal with items.
      *
      * @return mixed
      */
@@ -234,7 +234,7 @@ class EditTagController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */
@@ -246,7 +246,7 @@ class EditTagController extends AbstractBase
     }
 
     /**
-     * Deal with URIs
+     * Deal with URIs.
      *
      * @return mixed
      */

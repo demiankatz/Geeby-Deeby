@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autowiring Factory (adapted from VuFind)
+ * Autowiring Factory (adapted from VuFind).
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use ReflectionNamedType;
 use ReflectionParameter;
 
 /**
- * Autowiring Factory (adapted from VuFind)
+ * Autowiring Factory (adapted from VuFind).
  *
  * @category GeebyDeeby
  * @package  ServiceManager

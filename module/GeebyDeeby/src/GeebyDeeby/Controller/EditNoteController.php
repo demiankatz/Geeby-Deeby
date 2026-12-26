@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit note controller
+ * Edit note controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\NoteService;
 
 /**
- * Edit note controller
+ * Edit note controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\NoteService;
 class EditNoteController extends AbstractBase
 {
     /**
-     * Display a list of notes
+     * Display a list of notes.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditNoteController extends AbstractBase
     }
 
     /**
-     * Operate on a single note
+     * Operate on a single note.
      *
      * @return mixed
      */

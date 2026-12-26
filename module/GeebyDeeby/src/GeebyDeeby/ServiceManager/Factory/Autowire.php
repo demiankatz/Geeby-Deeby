@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autowiring Attribute (adapted from VuFind)
+ * Autowiring Attribute (adapted from VuFind).
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ namespace GeebyDeeby\ServiceManager\Factory;
 use Attribute;
 
 /**
- * Autowiring Attribute (adapted from VuFind)
+ * Autowiring Attribute (adapted from VuFind).
  *
  * @category GeebyDeeby
  * @package  ServiceManager

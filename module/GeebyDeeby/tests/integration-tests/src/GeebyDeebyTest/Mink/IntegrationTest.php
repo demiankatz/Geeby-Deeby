@@ -99,7 +99,7 @@ class IntegrationTest extends MinkTestCase
     }
 
     /**
-     * Data provider for testEmptyDatabase()
+     * Data provider for testEmptyDatabase().
      *
      * @return Generator<string, array>
      */
@@ -780,7 +780,7 @@ class IntegrationTest extends MinkTestCase
     }
 
     /**
-     * Assert that a list of links contains the expected value (and, if provided, matches the expected count)
+     * Assert that a list of links contains the expected value (and, if provided, matches the expected count).
      *
      * @param TraversableElement $page              Page containing list
      * @param string             $listSelector      Selector for container containing links
@@ -2581,7 +2581,7 @@ class IntegrationTest extends MinkTestCase
     }
 
     /**
-     * Data provider for testPopulatedDatabase()
+     * Data provider for testPopulatedDatabase().
      *
      * @return Generator<string, array>
      */

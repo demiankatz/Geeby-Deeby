@@ -1,7 +1,7 @@
 <?php
 
 /**
- * List first letters as a horizontal jump menu
+ * List first letters as a horizontal jump menu.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use function count;
 use function is_array;
 
 /**
- * List first letters as a horizontal jump menu
+ * List first letters as a horizontal jump menu.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -46,7 +46,7 @@ use function is_array;
 class FirstLetterMenu
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FirstLetter $firstLetterHelper FirstLetter helper
      */
@@ -57,7 +57,7 @@ class FirstLetterMenu
     }
 
     /**
-     * Build HTML to list first letters as a horizontal jump menu
+     * Build HTML to list first letters as a horizontal jump menu.
      *
      * @param array  $list  List of values
      * @param string $index Field in list items to use for display

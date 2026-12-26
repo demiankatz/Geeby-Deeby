@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract base controller
+ * Abstract base controller.
  *
  * PHP version 8
  *
@@ -45,7 +45,7 @@ use function is_callable;
 use function is_object;
 
 /**
- * Abstract base controller
+ * Abstract base controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -58,14 +58,14 @@ use function is_object;
 class AbstractBase extends AbstractActionController
 {
     /**
-     * Service locator
+     * Service locator.
      *
      * @var ServiceLocatorInterface
      */
     protected $serviceLocator;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ServiceLocatorInterface $sm Service Manager
      */
@@ -483,7 +483,7 @@ class AbstractBase extends AbstractActionController
     }
 
     /**
-     * Get the view renderer
+     * Get the view renderer.
      *
      * @return \Laminas\View\Renderer\RendererInterface
      */
@@ -580,7 +580,7 @@ class AbstractBase extends AbstractActionController
     }
 
     /**
-     * Perform authentication
+     * Perform authentication.
      *
      * @param string $username Username
      * @param string $password Password

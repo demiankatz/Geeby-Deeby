@@ -69,7 +69,7 @@ use function is_int;
 class EditionService extends AbstractDbService
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager      $entityManager      Entity manager
      * @param PersistenceManager $persistenceManager Persistence manager

@@ -59,7 +59,7 @@ class AbstractPluginManagerFactory implements \Laminas\ServiceManager\Factory\Fa
     }
 
     /**
-     * Create service
+     * Create service.
      *
      * @param ContainerInterface $container Service manager
      * @param string             $name      Requested service name

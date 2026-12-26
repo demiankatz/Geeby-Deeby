@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Index controller
+ * Index controller.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use DateTime;
 use GeebyDeeby\Db\Service\UserService;
 
 /**
- * Index controller
+ * Index controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -44,7 +44,7 @@ use GeebyDeeby\Db\Service\UserService;
 class IndexController extends AbstractBase
 {
     /**
-     * Default home page
+     * Default home page.
      *
      * @return mixed
      */
@@ -54,7 +54,7 @@ class IndexController extends AbstractBase
     }
 
     /**
-     * Login form
+     * Login form.
      *
      * @return mixed
      */
@@ -104,7 +104,7 @@ class IndexController extends AbstractBase
     }
 
     /**
-     * Logout action
+     * Logout action.
      *
      * @return mixed
      */

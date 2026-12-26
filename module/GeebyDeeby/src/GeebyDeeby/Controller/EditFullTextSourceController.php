@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit full text source controller
+ * Edit full text source controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\FullTextSourceService;
 
 /**
- * Edit full text source controller
+ * Edit full text source controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\FullTextSourceService;
 class EditFullTextSourceController extends AbstractBase
 {
     /**
-     * Display a list of sources
+     * Display a list of sources.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditFullTextSourceController extends AbstractBase
     }
 
     /**
-     * Operate on a single source
+     * Operate on a single source.
      *
      * @return mixed
      */
