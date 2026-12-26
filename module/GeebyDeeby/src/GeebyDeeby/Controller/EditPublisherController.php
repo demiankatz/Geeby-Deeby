@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit publisher controller
+ * Edit publisher controller.
  *
  * PHP version 8
  *
@@ -41,7 +41,7 @@ use GeebyDeeby\Db\Service\SeriesPublisherService;
 use function count;
 
 /**
- * Edit publisher controller
+ * Edit publisher controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -52,7 +52,7 @@ use function count;
 class EditPublisherController extends AbstractBase
 {
     /**
-     * Display a list of platforms
+     * Display a list of platforms.
      *
      * @return mixed
      */
@@ -66,7 +66,7 @@ class EditPublisherController extends AbstractBase
     }
 
     /**
-     * Operate on a single platform
+     * Operate on a single platform.
      *
      * @return mixed
      */
@@ -93,7 +93,7 @@ class EditPublisherController extends AbstractBase
     }
 
     /**
-     * Work with addresses
+     * Work with addresses.
      *
      * @return mixed
      */
@@ -137,7 +137,7 @@ class EditPublisherController extends AbstractBase
     }
 
     /**
-     * Work with imprints
+     * Work with imprints.
      *
      * @return mixed
      */
@@ -178,7 +178,7 @@ class EditPublisherController extends AbstractBase
     }
 
     /**
-     * Deal with URIs
+     * Deal with URIs.
      *
      * @return mixed
      */

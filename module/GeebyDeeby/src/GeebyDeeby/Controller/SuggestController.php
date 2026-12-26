@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autosuggestion controller
+ * Autosuggestion controller.
  *
  * PHP version 8
  *
@@ -42,7 +42,7 @@ use GeebyDeeby\Db\Service\TagService;
 use function is_callable;
 
 /**
- * Autosuggestion controller
+ * Autosuggestion controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -76,7 +76,7 @@ class SuggestController extends AbstractBase
     }
 
     /**
-     * Default home page
+     * Default home page.
      *
      * @return mixed
      */

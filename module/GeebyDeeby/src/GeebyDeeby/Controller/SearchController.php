@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Search controller
+ * Search controller.
  *
  * PHP version 8
  *
@@ -42,7 +42,7 @@ use GeebyDeeby\Db\Service\TagService;
 use function strlen;
 
 /**
- * Search controller
+ * Search controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -112,7 +112,7 @@ class SearchController extends AbstractBase
     }
 
     /**
-     * Keyword results
+     * Keyword results.
      *
      * @return mixed
      */
@@ -131,7 +131,7 @@ class SearchController extends AbstractBase
     }
 
     /**
-     * Search results routing action
+     * Search results routing action.
      *
      * @return mixed
      */
@@ -165,7 +165,7 @@ class SearchController extends AbstractBase
     }
 
     /**
-     * ISBN search results
+     * ISBN search results.
      *
      * @return mixed
      */
@@ -178,7 +178,7 @@ class SearchController extends AbstractBase
     }
 
     /**
-     * Person results
+     * Person results.
      *
      * @return mixed
      */
@@ -193,7 +193,7 @@ class SearchController extends AbstractBase
     }
 
     /**
-     * Title results
+     * Title results.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit citation controller
+ * Edit citation controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\CitationService;
 
 /**
- * Edit citation controller
+ * Edit citation controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\CitationService;
 class EditCitationController extends AbstractBase
 {
     /**
-     * Display a list of citations
+     * Display a list of citations.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditCitationController extends AbstractBase
     }
 
     /**
-     * Operate on a single citation
+     * Operate on a single citation.
      *
      * @return mixed
      */

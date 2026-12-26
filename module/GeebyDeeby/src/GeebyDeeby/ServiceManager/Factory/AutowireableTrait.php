@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Trait to detect whether a class can be autowired (adapted from VuFind)
+ * Trait to detect whether a class can be autowired (adapted from VuFind).
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ namespace GeebyDeeby\ServiceManager\Factory;
 use ReflectionClass;
 
 /**
- * Trait to detect whether a class can be autowired (adapted from VuFind)
+ * Trait to detect whether a class can be autowired (adapted from VuFind).
  *
  * @category GeebyDeeby
  * @package  ServiceManager

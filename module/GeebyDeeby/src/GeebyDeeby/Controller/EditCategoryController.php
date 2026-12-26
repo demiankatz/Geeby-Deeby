@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit category controller
+ * Edit category controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\CategoryService;
 
 /**
- * Edit category controller
+ * Edit category controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\CategoryService;
 class EditCategoryController extends AbstractBase
 {
     /**
-     * Display a list of categories
+     * Display a list of categories.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditCategoryController extends AbstractBase
     }
 
     /**
-     * Operate on a single category
+     * Operate on a single category.
      *
      * @return mixed
      */

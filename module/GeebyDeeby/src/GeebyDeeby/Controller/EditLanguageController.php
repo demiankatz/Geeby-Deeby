@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit language controller
+ * Edit language controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\LanguageService;
 
 /**
- * Edit language controller
+ * Edit language controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\LanguageService;
 class EditLanguageController extends AbstractBase
 {
     /**
-     * Display a list of languages
+     * Display a list of languages.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditLanguageController extends AbstractBase
     }
 
     /**
-     * Operate on a single language
+     * Operate on a single language.
      *
      * @return mixed
      */

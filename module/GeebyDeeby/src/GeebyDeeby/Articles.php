@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class for managing articles
+ * Class for managing articles.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use function in_array;
 use function strlen;
 
 /**
- * Class for managing articles
+ * Class for managing articles.
  *
  * @category GeebyDeeby
  * @package  Articles
@@ -58,7 +58,7 @@ class Articles
     protected $unspacedArticles;
 
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {

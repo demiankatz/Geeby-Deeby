@@ -59,7 +59,7 @@ class ItemsCreatorsCitationService extends AbstractDbService
     }
 
     /**
-     * Given a row ID from Items_Creators, return a list of citations
+     * Given a row ID from Items_Creators, return a list of citations.
      *
      * @param int $rowID Row ID
      *

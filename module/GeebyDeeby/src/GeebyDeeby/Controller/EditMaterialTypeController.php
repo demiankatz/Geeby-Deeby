@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit material type controller
+ * Edit material type controller.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use GeebyDeeby\Db\Entity\MaterialTypeEntityInterface;
 use GeebyDeeby\Db\Service\MaterialTypeService;
 
 /**
- * Edit material type controller
+ * Edit material type controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -44,7 +44,7 @@ use GeebyDeeby\Db\Service\MaterialTypeService;
 class EditMaterialTypeController extends AbstractBase
 {
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -75,7 +75,7 @@ class EditMaterialTypeController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */

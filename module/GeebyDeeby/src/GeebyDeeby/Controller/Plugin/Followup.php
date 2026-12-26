@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Action Helper - Followup
+ * Action Helper - Followup.
  *
  * PHP version 8
  *
@@ -45,14 +45,14 @@ use Laminas\Session\Container;
 class Followup extends AbstractPlugin
 {
     /**
-     * Container for followup information
+     * Container for followup information.
      *
      * @var Container
      */
     protected $session;
 
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {

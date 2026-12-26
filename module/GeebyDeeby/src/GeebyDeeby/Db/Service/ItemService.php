@@ -275,7 +275,7 @@ class ItemService extends AbstractDbService
     }
 
     /**
-     * Get items with online full text associated with a person
+     * Get items with online full text associated with a person.
      *
      * @param int $personId Person_ID to filter by
      *

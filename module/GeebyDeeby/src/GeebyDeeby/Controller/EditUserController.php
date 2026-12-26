@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit user controller
+ * Edit user controller.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use GeebyDeeby\Db\Service\UserGroupService;
 use GeebyDeeby\Db\Service\UserService;
 
 /**
- * Edit user controller
+ * Edit user controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -46,7 +46,7 @@ use GeebyDeeby\Db\Service\UserService;
 class EditUserController extends AbstractBase
 {
     /**
-     * Display a list of users
+     * Display a list of users.
      *
      * @return mixed
      */
@@ -66,7 +66,7 @@ class EditUserController extends AbstractBase
     }
 
     /**
-     * Operate on a single user
+     * Operate on a single user.
      *
      * @return mixed
      */
@@ -119,7 +119,7 @@ class EditUserController extends AbstractBase
     }
 
     /**
-     * Display a list of groups
+     * Display a list of groups.
      *
      * @return mixed
      */
@@ -134,7 +134,7 @@ class EditUserController extends AbstractBase
     }
 
     /**
-     * Operate on a single group
+     * Operate on a single group.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * User controller
+ * User controller.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use GeebyDeeby\Db\Service\UserService;
 use function is_string;
 
 /**
- * User controller
+ * User controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -49,7 +49,7 @@ use function is_string;
 class UserController extends AbstractBase
 {
     /**
-     * Get a view model containing a user object (or return false if user missing)
+     * Get a view model containing a user object (or return false if user missing).
      *
      * @return mixed
      */
@@ -65,7 +65,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Collection have/want page
+     * Collection have/want page.
      *
      * @return mixed
      */
@@ -95,7 +95,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Potential buyers page
+     * Potential buyers page.
      *
      * @return mixed
      */
@@ -114,7 +114,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Comments page
+     * Comments page.
      *
      * @return mixed
      */
@@ -129,7 +129,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Edit account details
+     * Edit account details.
      *
      * @return mixed
      */
@@ -194,7 +194,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Extra books in collection page
+     * Extra books in collection page.
      *
      * @return mixed
      */
@@ -210,7 +210,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * "Show user" page
+     * "Show user" page.
      *
      * @return mixed
      */
@@ -227,7 +227,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * User list
+     * User list.
      *
      * @return mixed
      */
@@ -239,7 +239,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */
@@ -249,7 +249,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Reviews page
+     * Reviews page.
      *
      * @return mixed
      */
@@ -264,7 +264,7 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Potential sellers page
+     * Potential sellers page.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * View helper to group together edition data
+ * View helper to group together edition data.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use function is_callable;
 use function is_object;
 
 /**
- * View helper to group together edition data
+ * View helper to group together edition data.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -47,7 +47,7 @@ use function is_object;
 class GroupEditions
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FixTitle $fixTitleHelper FixTitle view helper.
      */
@@ -58,7 +58,7 @@ class GroupEditions
     }
 
     /**
-     * Group together edition data
+     * Group together edition data.
      *
      * @param array   $data            Data to work with
      * @param string  $groupField      Field to group data on

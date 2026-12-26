@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit item controller
+ * Edit item controller.
  *
  * PHP version 8
  *
@@ -56,7 +56,7 @@ use Throwable;
 use function count;
 
 /**
- * Edit item controller
+ * Edit item controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -67,7 +67,7 @@ use function count;
 class EditItemController extends AbstractBase
 {
     /**
-     * Display a list of items
+     * Display a list of items.
      *
      * @return mixed
      */
@@ -106,7 +106,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Operate on a single item
+     * Operate on a single item.
      *
      * @return mixed
      */
@@ -203,7 +203,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with item references
+     * Deal with item references.
      *
      * @return mixed
      */
@@ -221,7 +221,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with series references
+     * Deal with series references.
      *
      * @return mixed
      */
@@ -239,7 +239,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with person references
+     * Deal with person references.
      *
      * @return mixed
      */
@@ -257,7 +257,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with adaptations
+     * Deal with adaptations.
      *
      * @return mixed
      */
@@ -275,7 +275,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with adaptation sources
+     * Deal with adaptation sources.
      *
      * @return mixed
      */
@@ -294,7 +294,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Work with alternate titles
+     * Work with alternate titles.
      *
      * @return mixed
      */
@@ -338,7 +338,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with attached items
+     * Deal with attached items.
      *
      * @return mixed
      */
@@ -368,7 +368,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with editions
+     * Deal with editions.
      *
      * @return mixed
      */
@@ -385,7 +385,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Set the order of an attached item
+     * Set the order of an attached item.
      *
      * @return mixed
      */
@@ -414,7 +414,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Get list of creators
+     * Get list of creators.
      *
      * @return mixed
      */
@@ -448,7 +448,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Support method for creatorAction()
+     * Support method for creatorAction().
      *
      * @return mixed
      */
@@ -471,7 +471,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Add a creator
+     * Add a creator.
      *
      * @return mixed
      */
@@ -487,7 +487,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Remove a creator
+     * Remove a creator.
      *
      * @return mixed
      */
@@ -505,7 +505,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Get list of credits
+     * Get list of credits.
      *
      * @return mixed
      */
@@ -531,7 +531,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Add a credit
+     * Add a credit.
      *
      * @return mixed
      */
@@ -556,7 +556,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Remove a credit
+     * Remove a credit.
      *
      * @return mixed
      */
@@ -575,7 +575,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Set the order of an attached credit
+     * Set the order of an attached credit.
      *
      * @return mixed
      */
@@ -602,7 +602,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Work with descriptions
+     * Work with descriptions.
      *
      * @return mixed
      */
@@ -636,7 +636,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Set the order of an edition
+     * Set the order of an edition.
      *
      * @return mixed
      */
@@ -712,7 +712,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with tags
+     * Deal with tags.
      *
      * @return mixed
      */
@@ -730,7 +730,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with translations (into)
+     * Deal with translations (into).
      *
      * @return mixed
      */
@@ -748,7 +748,7 @@ class EditItemController extends AbstractBase
     }
 
     /**
-     * Deal with translation sources
+     * Deal with translation sources.
      *
      * @return mixed
      */

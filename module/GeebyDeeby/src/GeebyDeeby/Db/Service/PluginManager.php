@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database service plugin manager
+ * Database service plugin manager.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Db\Service;
 use GeebyDeeby\ServiceManager\Factory\AbstractAutowiringFactory;
 
 /**
- * Database service plugin manager
+ * Database service plugin manager.
  *
  * @category GeebyDeeby
  * @package  Db_Table
@@ -43,7 +43,7 @@ use GeebyDeeby\ServiceManager\Factory\AbstractAutowiringFactory;
 class PluginManager extends \GeebyDeeby\ServiceManager\AbstractPluginManager
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param mixed $configOrContainerInstance Config or container (for backward compatibility)
      * @param array $v3config                  Configuration settings (optional)

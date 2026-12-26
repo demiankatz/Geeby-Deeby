@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit series attribute controller
+ * Edit series attribute controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\SeriesAttributeService;
 
 /**
- * Edit series attribute controller
+ * Edit series attribute controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\SeriesAttributeService;
 class EditSeriesAttributeController extends AbstractBase
 {
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -64,7 +64,7 @@ class EditSeriesAttributeController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */

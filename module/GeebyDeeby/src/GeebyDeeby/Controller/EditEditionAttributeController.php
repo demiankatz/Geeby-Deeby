@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit edition attribute controller
+ * Edit edition attribute controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\EditionsAttributeService;
 
 /**
- * Edit edition attribute controller
+ * Edit edition attribute controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\EditionsAttributeService;
 class EditEditionAttributeController extends AbstractBase
 {
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditEditionAttributeController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */

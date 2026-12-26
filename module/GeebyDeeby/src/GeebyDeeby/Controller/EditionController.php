@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edition controller
+ * Edition controller.
  *
  * PHP version 8
  *
@@ -44,7 +44,7 @@ use GeebyDeeby\Db\Service\ItemsCreatorService;
 use function is_object;
 
 /**
- * Edition controller
+ * Edition controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -109,7 +109,7 @@ class EditionController extends AbstractBase
     }
 
     /**
-     * Get a view model containing an edition object (or return false if missing)
+     * Get a view model containing an edition object (or return false if missing).
      *
      * @param array $extras     Extra parameters to send to view model
      * @param int   $overrideId ID to use instead of the route match (optional)
@@ -147,7 +147,7 @@ class EditionController extends AbstractBase
     }
 
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -226,7 +226,7 @@ class EditionController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -242,7 +242,7 @@ class EditionController extends AbstractBase
     }
 
     /**
-     * "Show item" page
+     * "Show item" page.
      *
      * @return mixed
      */
@@ -291,7 +291,7 @@ class EditionController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GeebyDeeby Plugin Manager
+ * GeebyDeeby Plugin Manager.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use Laminas\ServiceManager\AbstractPluginManager as Base;
 use Laminas\ServiceManager\Exception\InvalidServiceException;
 
 /**
- * GeebyDeeby Plugin Manager
+ * GeebyDeeby Plugin Manager.
  *
  * @category GeebyDeeby
  * @package  ServiceManager
@@ -44,7 +44,7 @@ use Laminas\ServiceManager\Exception\InvalidServiceException;
 abstract class AbstractPluginManager extends Base
 {
     /**
-     * Validate the plugin
+     * Validate the plugin.
      *
      * Checks that the filter loaded is either a valid callback or an instance
      * of FilterInterface.

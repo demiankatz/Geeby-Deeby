@@ -59,7 +59,7 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
     protected array $setterMap = [];
 
     /**
-     * Return an array representation of the entity
+     * Return an array representation of the entity.
      *
      * @return array
      */
@@ -132,7 +132,7 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
     }
 
     /**
-     * Get primary key value for the table
+     * Get primary key value for the table.
      *
      * @return int
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ItemNotes view helper
+ * ItemNotes view helper.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use Laminas\View\Helper\EscapeHtml;
 use function count;
 
 /**
- * ItemNotes view helper
+ * ItemNotes view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -46,7 +46,7 @@ use function count;
 class ItemNotes
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FixTitle   $fixTitleHelper   FixTitle view helper
      * @param EscapeHtml $escapeHtmlHelper EscapeHtml view helper

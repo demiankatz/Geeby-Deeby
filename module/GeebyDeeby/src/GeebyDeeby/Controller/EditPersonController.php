@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit person controller
+ * Edit person controller.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use GeebyDeeby\Db\Service\PseudonymService;
 use GeebyDeeby\Db\Service\RoleService;
 
 /**
- * Edit person controller
+ * Edit person controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -48,7 +48,7 @@ use GeebyDeeby\Db\Service\RoleService;
 class EditPersonController extends AbstractBase
 {
     /**
-     * Display a list of people
+     * Display a list of people.
      *
      * @return mixed
      */
@@ -69,7 +69,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Operate on a single person
+     * Operate on a single person.
      *
      * @return mixed
      */
@@ -101,7 +101,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Deal with URIs
+     * Deal with URIs.
      *
      * @return mixed
      */
@@ -121,7 +121,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Deal with pseudonyms
+     * Deal with pseudonyms.
      *
      * @return mixed
      */
@@ -139,7 +139,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Deal with real names
+     * Deal with real names.
      *
      * @return mixed
      */
@@ -158,7 +158,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Display a list of authorities
+     * Display a list of authorities.
      *
      * @return mixed
      */
@@ -172,7 +172,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Operate on a single authority
+     * Operate on a single authority.
      *
      * @return mixed
      */
@@ -184,7 +184,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Display a list of roles
+     * Display a list of roles.
      *
      * @return mixed
      */
@@ -198,7 +198,7 @@ class EditPersonController extends AbstractBase
     }
 
     /**
-     * Operate on a single role
+     * Operate on a single role.
      *
      * @return mixed
      */

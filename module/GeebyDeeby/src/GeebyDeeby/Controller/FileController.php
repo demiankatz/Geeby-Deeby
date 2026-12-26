@@ -1,7 +1,7 @@
 <?php
 
 /**
- * File controller
+ * File controller.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use GeebyDeeby\Db\Service\FileService;
 use function count;
 
 /**
- * File controller
+ * File controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -45,7 +45,7 @@ use function count;
 class FileController extends AbstractBase
 {
     /**
-     * File list
+     * File list.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GeebyDeeby Authentication Adapter
+ * GeebyDeeby Authentication Adapter.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use GeebyDeeby\Db\Service\UserService;
 use Laminas\Authentication\Result;
 
 /**
- * GeebyDeeby Authentication Adapter
+ * GeebyDeeby Authentication Adapter.
  *
  * @category GeebyDeeby
  * @package  Authentication
@@ -44,7 +44,7 @@ use Laminas\Authentication\Result;
 class Adapter implements \Laminas\Authentication\Adapter\AdapterInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param UserService $service  Database service
      * @param string      $username Username
@@ -55,7 +55,7 @@ class Adapter implements \Laminas\Authentication\Adapter\AdapterInterface
     }
 
     /**
-     * Performs an authentication attempt
+     * Performs an authentication attempt.
      *
      * @return Result
      * @throws \Laminas\Authentication\Adapter\Exception\ExceptionInterface

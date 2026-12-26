@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database service abstract base class
+ * Database service abstract base class.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use GeebyDeeby\Db\PersistenceManager;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 
 /**
- * Database service abstract base class
+ * Database service abstract base class.
  *
  * @category GeebyDeeby
  * @package  Database
@@ -46,12 +46,12 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 abstract class AbstractDbService implements DbServiceInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager      $entityManager      Entity manager
      * @param PersistenceManager $persistenceManager Persistence manager
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(
         protected EntityManager $entityManager,
         protected PersistenceManager $persistenceManager,

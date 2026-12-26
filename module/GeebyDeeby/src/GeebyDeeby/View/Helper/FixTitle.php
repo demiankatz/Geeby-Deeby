@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Title display view helper
+ * Title display view helper.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\View\Helper;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 
 /**
- * Title display view helper
+ * Title display view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -43,11 +43,11 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 class FixTitle
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \GeebyDeeby\Articles $articles Articles object
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(protected \GeebyDeeby\Articles $articles)
     {
     }
