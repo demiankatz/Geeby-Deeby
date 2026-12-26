@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
+## 3.0.5 - TBD
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Updated dependencies.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Added missing authority ID to EditionsCreditService::getCreditsForEdition().
+
 ## 3.0.4 - 2026-09-30
 
 ### Added
