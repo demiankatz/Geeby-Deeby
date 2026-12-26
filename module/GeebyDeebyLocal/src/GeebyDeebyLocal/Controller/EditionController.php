@@ -329,10 +329,10 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
             }
             $rawExtra = trim($credit['Extra_Details']);
             if (!empty($rawExtra)) {
-                if (substr($rawExtra, 0, 1) == '(') {
+                if (substr($rawExtra, 0, 1) === '(') {
                     $mainName .= ' ' . $rawExtra;
                 } else {
-                    $extra = (substr($rawExtra, 0, 2) == ', ')
+                    $extra = (substr($rawExtra, 0, 2) === ', ')
                         ? substr($rawExtra, 2) : $rawExtra;
                 }
             }

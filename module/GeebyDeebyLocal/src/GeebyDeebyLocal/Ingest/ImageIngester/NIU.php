@@ -82,8 +82,6 @@ class NIU extends AbstractThumbIngestor
      * Given an NIU URI, extract a IIIF manifest URL.
      *
      * @param string $uri NIU URI
-     *
-     * @return string
      */
     protected function getManifestFromUri(string $uri): string
     {

@@ -167,8 +167,6 @@ class ModsExtractor
      *
      * @param string $name         First Last name
      * @param string $invertedName Last, First name
-     *
-     * @return bool
      */
     protected function nameIsInvertedName(string $name, string $invertedName): bool
     {
@@ -279,7 +277,7 @@ class ModsExtractor
                         $currentName .= ', ';
                         break;
                     case 'termsOfAddress':
-                        $currentName .= (substr($namePartStr, 0, 1) == '(')
+                        $currentName .= (substr($namePartStr, 0, 1) === '(')
                             ? ' ' : ', ';
                         break;
                     default:

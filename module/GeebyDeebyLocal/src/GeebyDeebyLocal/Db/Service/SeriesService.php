@@ -46,8 +46,6 @@ class SeriesService extends \GeebyDeeby\Db\Service\SeriesService
 {
     /**
      * Retrieve progress statistics.
-     *
-     * @return array
      */
     public function getProgressStatistics(): array
     {

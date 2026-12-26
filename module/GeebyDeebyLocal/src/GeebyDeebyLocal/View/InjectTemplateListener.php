@@ -64,7 +64,7 @@ class InjectTemplateListener extends \Laminas\Mvc\View\Http\InjectTemplateListen
         // If the template falls in the geeby-deeby-local namespace but
         // doesn't exist, inherit from geeby-deeby instead.
         if (
-            substr($template, 0, 18) == 'geeby-deeby-local/'
+            substr($template, 0, 18) === 'geeby-deeby-local/'
             && !file_exists(__DIR__ . '/../../../view/' . $template . '.phtml')
         ) {
             $parts = explode('/', $template);

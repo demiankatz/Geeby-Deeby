@@ -107,14 +107,12 @@ class IssueMaker
      *
      * @param SeriesEntityInterface $seriesObj Series entity
      * @param string                $prefix    Title prefix for issues
-     *
-     * @return bool
      */
     public function makeIssues(SeriesEntityInterface $seriesObj, string $prefix): bool
     {
         $works = $this->getDbService(EditionService::class)
             ->getNumberedEditionsOfTypeFromSeries(self::MATERIALTYPE_WORK, $seriesObj);
-        if (count($works) == 0) {
+        if (count($works) === 0) {
             $this->writeln('No eligible works.');
             return false;
         }
@@ -145,8 +143,6 @@ class IssueMaker
      *
      * @param EditionEntityInterface $workEdition Edition entity
      * @param string                 $prefix      Title prefix for issues
-     *
-     * @return bool
      */
     public function createIssueForWork(EditionEntityInterface $workEdition, string $prefix): bool
     {
@@ -200,8 +196,6 @@ class IssueMaker
      *
      * @param ItemEntityInterface    $issueItem   Item entity for new Issue
      * @param EditionEntityInterface $workEdition Edition entity for existing Work
-     *
-     * @return EditionEntityInterface
      */
     protected function createIssueEdition(
         ItemEntityInterface $issueItem,
@@ -229,8 +223,6 @@ class IssueMaker
      *
      * @param EditionEntityInterface $workEdition Edition entity
      * @param string                 $prefix      Title prefix for issues
-     *
-     * @return ItemEntityInterface
      */
     protected function createIssueItem(EditionEntityInterface $workEdition, string $prefix): ItemEntityInterface
     {
@@ -247,8 +239,6 @@ class IssueMaker
      *
      * @param EditionEntityInterface $workEdition  Edition entity for work
      * @param EditionEntityInterface $issueEdition Edition entity for issue
-     *
-     * @return bool
      */
     protected function transferEditionData(
         EditionEntityInterface $workEdition,

@@ -65,7 +65,7 @@ class PersonController extends \GeebyDeeby\Controller\PersonController
 
         // Only focus name to real person if the person is known to be real (through
         // cited attributions) or no known pseudonyms are recorded.
-        if ($isRealPerson = count($view->citations) > 0 || count($view->realNames) == 0) {
+        if ($isRealPerson = count($view->citations) > 0 || count($view->realNames) === 0) {
             $person = parent::addPrimaryResourceToGraph($graph, $view, $class);
             $person->set('rda:preferredNameForTheAgent', $authName);
             foreach ($view->pseudonyms as $pseudo) {

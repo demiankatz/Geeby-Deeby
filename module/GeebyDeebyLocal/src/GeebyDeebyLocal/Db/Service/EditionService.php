@@ -68,8 +68,6 @@ class EditionService extends \GeebyDeeby\Db\Service\EditionService
      *
      * @param EditionEntityInterface $edition        Edition entity
      * @param int                    $materialTypeId Material type ID
-     *
-     * @return bool
      */
     public function hasEditionMatchingPositionAndType(EditionEntityInterface $edition, int $materialTypeId): bool
     {

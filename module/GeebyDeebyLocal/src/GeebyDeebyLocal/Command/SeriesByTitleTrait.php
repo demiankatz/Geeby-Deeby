@@ -51,15 +51,11 @@ trait SeriesByTitleTrait
 {
     /**
      * Series table.
-     *
-     * @var SeriesService
      */
     protected SeriesService $series;
 
     /**
      * Series_AltTitles table.
-     *
-     * @var SeriesAltTitleService
      */
     protected SeriesAltTitleService $seriesAltTitles;
 
@@ -68,13 +64,11 @@ trait SeriesByTitleTrait
      *
      * @param string          $title  Title
      * @param OutputInterface $output Output interface
-     *
-     * @return ?SeriesEntityInterface
      */
     protected function getSeriesByTitle($title, OutputInterface $output): ?SeriesEntityInterface
     {
         $result = $this->series->getSeriesByName($title);
-        if (count($result) != 1) {
+        if (count($result) !== 1) {
             if (count($result) === 0) {
                 $output->writeln('No primary title match; trying alternate titles.');
                 $altResult = $this->seriesAltTitles->getByAltTitle($title);
@@ -82,7 +76,7 @@ trait SeriesByTitleTrait
                     $result = [$altResult[0]->getSeries()];
                 }
             }
-            if (count($result) != 1) {
+            if (count($result) !== 1) {
                 $output->writeln('Unexpected result count: ' . count($result));
                 return null;
             }

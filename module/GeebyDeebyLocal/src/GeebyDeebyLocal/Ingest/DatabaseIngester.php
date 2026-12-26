@@ -205,7 +205,7 @@ class DatabaseIngester extends BaseIngester
      */
     protected function ingestExistingWork($details, $editionObj, $item, $series)
     {
-        if (count($details['contents']) != 1) {
+        if (count($details['contents']) !== 1) {
             $this->writeln('FATAL: too many contents for single-part item.');
             return false;
         }
@@ -527,7 +527,7 @@ class DatabaseIngester extends BaseIngester
                 'WARNING: More specific date in database than in incoming data.'
             );
         }
-        if (count($known) == 0) {
+        if (count($known) === 0) {
             $this->writeln("Adding date: {$date}");
             $entity = $service->createEntity()
                 ->setEdition($editionObj)
@@ -549,7 +549,7 @@ class DatabaseIngester extends BaseIngester
      */
     protected function separateNameAndStreet($publisher)
     {
-        $parts = array_map('trim', explode(',', $publisher));
+        $parts = array_map(trim(...), explode(',', $publisher));
         $name = array_shift($parts);
         $skipParts = ['Publisher', 'Publishers', 'Inc.'];
         while (isset($parts[0]) && in_array($parts[0], $skipParts)) {
@@ -890,7 +890,7 @@ class DatabaseIngester extends BaseIngester
                 $id = $exactMatch->getId();
             } else {
                 $uriLookup = $tagsUris->getTagsForURI($uri);
-                if (count($uriLookup) == 0) {
+                if (count($uriLookup) === 0) {
                     $uriLookup = $tagsUris->getTagsForURI($this->switchProtocol($uri));
                 }
                 $id = $uriLookup[0]['Tag_ID'] ?? null;
@@ -993,8 +993,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param array $subjects Associative array of subject data.
      * @param array $db       Data from the database.
-     *
-     * @return bool
      */
     protected function processSubjects(array $subjects, array $db): bool
     {
@@ -1023,8 +1021,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param EditionEntityInterface $editionObj Edition object
      * @param array                  $details    Incoming details
-     *
-     * @return bool
      */
     protected function updateChildWorks(EditionEntityInterface $editionObj, array $details): bool
     {
@@ -1051,8 +1047,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param int       $item  Item ID
      * @param int|int[] $roles Role ID(s) to accept
-     *
-     * @return array
      */
     protected function getPeopleForItem(int $item, int|array $roles = self::ROLE_AUTHOR): array
     {
@@ -1073,8 +1067,6 @@ class DatabaseIngester extends BaseIngester
      * @param array  $data       Raw data
      * @param array  $options    Query results
      * @param string $titleField Name of field to examine for title
-     *
-     * @return array
      */
     protected function evaluateItemMatchTitleCandidates(
         array $data,
@@ -1099,13 +1091,13 @@ class DatabaseIngester extends BaseIngester
             $diffCount = count(
                 array_diff($authorsAndEditors, array_keys($currentCredits))
             );
-            if ($diffCount != 0) {
+            if ($diffCount !== 0) {
                 $confidence -= 20;
             }
             $intersectCount = count(
                 array_intersect($authorsAndEditors, array_keys($currentCredits))
             );
-            if ($intersectCount != count($authorsAndEditors)) {
+            if ($intersectCount !== count($authorsAndEditors)) {
                 $confidence -= 20;
             }
             if (!$this->fuzzyCompare($data['title'], $current[$titleField])) {
@@ -1146,7 +1138,7 @@ class DatabaseIngester extends BaseIngester
             $commaPos = strrpos($strippedTitle, ',');
             $semiPos = strrpos($strippedTitle, ';');
             $pos = $commaPos > $semiPos ? $commaPos : $semiPos;
-        } while (count($candidates) == 0 && $pos > 0);
+        } while (count($candidates) === 0 && $pos > 0);
         return $candidates;
     }
 
@@ -1342,7 +1334,7 @@ class DatabaseIngester extends BaseIngester
                 $count++;
             }
         }
-        return $count == 1 ? $perfect : null;
+        return $count === 1 ? $perfect : null;
     }
 
     /**
@@ -1536,12 +1528,12 @@ class DatabaseIngester extends BaseIngester
     {
         // first make sure we don't already have an issue:
         $lookup = $this->getDbService(EditionService::class)->getBySeriesAndPosition($series, $pos);
-        if (count($lookup) == 0) {
+        if (count($lookup) === 0) {
             $item = $this->getItemForNewEdition($data, self::MATERIALTYPE_ISSUE);
             $newObj = $this->createEditionInSeries($series, $item, $pos, $data);
             $this->writeln('Added edition ID ' . $newObj->getId());
             $edition = $newObj;
-        } elseif (count($lookup) == 1) {
+        } elseif (count($lookup) === 1) {
             $edition = null;
             foreach ($lookup as $current) {
                 $edition = $current;
@@ -1654,8 +1646,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param string                 $extent Extent to process.
      * @param EditionEntityInterface $ed     Edition entity to check against.
-     *
-     * @return bool
      */
     protected function processExtent(string $extent, EditionEntityInterface $ed): bool
     {
@@ -1910,7 +1900,7 @@ class DatabaseIngester extends BaseIngester
                 }
             }
             if (count($stillUnexpected) > 0) {
-                if (count($incomingList) == 0) {
+                if (count($incomingList) === 0) {
                     $this->writeln(
                         "WARNING: no incoming {$roleName}s, but {$roleName}s "
                         . 'found in database.'
@@ -1999,8 +1989,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param EditionEntityInterface $edition Edition to check
      * @param array                  $urls    URLs to check
-     *
-     * @return bool
      */
     protected function checkEditionFullTextMatch(EditionEntityInterface $edition, array $urls): bool
     {
@@ -2287,7 +2275,7 @@ class DatabaseIngester extends BaseIngester
             $actualNumber = intval(preg_replace('/[^0-9]/', '', $number));
             //$this->writeln("Comparing {$expectedNumber} to {$actualNumber}...");
             if (
-                $actualNumber == $expectedNumber
+                $actualNumber === $expectedNumber
                 && $this->checkSeriesTitle($series, $seriesName)
             ) {
                 return true;
@@ -2300,8 +2288,6 @@ class DatabaseIngester extends BaseIngester
      * Normalize a string for fuzzy comparison.
      *
      * @param string $str String to normalize.
-     *
-     * @return string
      */
     protected function fuzz(string $str): string
     {
@@ -2314,8 +2300,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param string $str1 First string to compare
      * @param string $str2 Second string to compare
-     *
-     * @return bool
      */
     protected function fuzzyCompare(string $str1, string $str2): bool
     {
@@ -2328,8 +2312,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param string $haystack Haystack
      * @param string $needle   Needle
-     *
-     * @return bool
      */
     protected function fuzzyContains(string $haystack, string $needle): bool
     {
@@ -2405,8 +2387,6 @@ class DatabaseIngester extends BaseIngester
      *
      * @param array  $series Series summary array (see getSeriesForEdition)
      * @param string $title  Title from incoming data, to be checked.
-     *
-     * @return bool
      */
     protected function checkSeriesTitle(array $series, string $title): bool
     {
@@ -2419,8 +2399,6 @@ class DatabaseIngester extends BaseIngester
      * Given an edition row object, return a summary item array.
      *
      * @param EditionEntityInterface $rowObj Edition row
-     *
-     * @return array
      */
     protected function getItemForEdition(EditionEntityInterface $rowObj): array
     {
@@ -2436,8 +2414,6 @@ class DatabaseIngester extends BaseIngester
      * Given an edition row object, return a summary series array.
      *
      * @param EditionEntityInterface $rowObj Edition row
-     *
-     * @return array
      */
     protected function getSeriesForEdition(EditionEntityInterface $rowObj): array
     {
