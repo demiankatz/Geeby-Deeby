@@ -418,7 +418,8 @@ class EditionService extends AbstractDbService
     {
         $dql = 'SELECT p.id AS Publisher_ID, p.publisherName as Publisher_Name, n.id AS Note_ID, n.note AS Note, '
             . 'pa.street AS Street, pi.imprintName AS Imprint_Name, '
-            . 'co.id AS Country_ID, co.countryName AS Country_Name, ci.id AS City_ID, ci.cityName AS City_Name '
+            . 'co.id AS Country_ID, co.countryName AS Country_Name, ci.id AS City_ID, ci.cityName AS City_Name, '
+            . 'e.id AS Edition_ID, e.editionName AS Edition_Name '
             . 'FROM ' . SeriesPublisher::class . ' sp INNER JOIN ' . Publisher::class . ' p ON sp.publisher=p.id '
             . 'INNER JOIN ' . Edition::class . ' e ON sp.id=e.preferredSeriesPublisher '
             . 'LEFT JOIN ' . PublishersAddress::class . ' pa ON sp.address=pa.id '
