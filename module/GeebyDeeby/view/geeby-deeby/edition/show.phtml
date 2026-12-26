@@ -48,7 +48,7 @@
             <a href="<?=$this->url('series', ['id' => $series['Series_ID']])?>">
               <?=$this->escapeHtml($this->fixtitle(empty($series['Series_AltName']) ? $series['Series_Name'] : $series['Series_AltName']))?>
             </a>
-            <?php if ($parent && ($parent['Volume'] > 0 || $parent['Position'] > 0 || $parent['Replacement_Number'] > 0)): ?>
+            <?php if ($parent && ($parent['Volume'] > 0 || $parent['Position'] > 0 || $parent['Replacement_Number'] > 0 || !empty($edition['Extent_In_Parent']))): ?>
               <?php if ($parent['Volume'] > 0): ?>
                 v. <?=$this->escapeHtml($parent['Volume'])?>
               <?php endif; ?>
