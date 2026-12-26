@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
-## 3.0.5 - TBD
+## 3.1.0 - TBD
 
 ### Added
 
@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ### Changed
 
+- Raised minimum PHP version to 8.3.
 - Updated code styles.
 - Updated dependencies.
 
