@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit full text attribute controller
+ * Edit full text attribute controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\EditionsFullTextAttributeService;
 
 /**
- * Edit full text attribute controller
+ * Edit full text attribute controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\EditionsFullTextAttributeService;
 class EditEditionFullTextAttributeController extends AbstractBase
 {
     /**
-     * Display a list of attributes
+     * Display a list of attributes.
      *
      * @return mixed
      */
@@ -58,7 +58,7 @@ class EditEditionFullTextAttributeController extends AbstractBase
     }
 
     /**
-     * Operate on a single attribute
+     * Operate on a single attribute.
      *
      * @return mixed
      */

@@ -51,7 +51,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 class SeriesRelationshipsValueService extends AbstractDbService
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager             $entityManager             Entity manager
      * @param PersistenceManager        $persistenceManager        Persistence manager

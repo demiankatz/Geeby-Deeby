@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Description source name view helper
+ * Description source name view helper.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeeby\View\Helper;
 
 /**
- * Description source name view helper
+ * Description source name view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -41,7 +41,7 @@ namespace GeebyDeeby\View\Helper;
 class DescriptionSource
 {
     /**
-     * Descriptions of source types
+     * Descriptions of source types.
      *
      * @var array
      */
@@ -63,7 +63,7 @@ class DescriptionSource
     }
 
     /**
-     * Get the full list of description type information
+     * Get the full list of description type information.
      *
      * @return array
      */
@@ -73,7 +73,7 @@ class DescriptionSource
     }
 
     /**
-     * Convert a raw source type into a description
+     * Convert a raw source type into a description.
      *
      * @param string $source Source type (from Items_Descriptions table)
      *

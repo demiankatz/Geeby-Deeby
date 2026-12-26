@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit tag attribute controller
+ * Edit tag attribute controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\TagsAttributeService;
 
 /**
- * Edit tag attribute controller
+ * Edit tag attribute controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\TagsAttributeService;
 class EditTagAttributeController extends AbstractBase
 {
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -64,7 +64,7 @@ class EditTagAttributeController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class for sending emails
+ * Class for sending emails.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 
 /**
- * Class for sending emails
+ * Class for sending emails.
  *
  * @category GeebyDeeby
  * @package  Email
@@ -45,14 +45,14 @@ use Symfony\Component\Mime\Email;
 class EmailService
 {
     /**
-     * Mail transport
+     * Mail transport.
      *
      * @var Mailer\MailerInterface
      */
     protected $transport;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string $transportConfig Transport configuration
      */

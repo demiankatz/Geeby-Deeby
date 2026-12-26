@@ -56,7 +56,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     public const DEFAULT_TIMEOUT = 5000;
 
     /**
-     * Mink session
+     * Mink session.
      *
      * @var ?Session
      */
@@ -70,7 +70,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     protected static $sharedSession = null;
 
     /**
-     * Get name of the current test
+     * Get name of the current test.
      *
      * @return string
      */
@@ -120,7 +120,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get the default timeout in milliseconds
+     * Get the default timeout in milliseconds.
      *
      * @return int
      */
@@ -626,7 +626,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Wait for a callback to return the expected value
+     * Wait for a callback to return the expected value.
      *
      * @param mixed    $expected    Expected value
      * @param callable $callback    Callback used to get the results
@@ -668,7 +668,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Wait for a callback to return the expected value
+     * Wait for a callback to return the expected value.
      *
      * @param mixed    $expected Expected value
      * @param callable $callback Callback
@@ -693,7 +693,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Wait for a callback to return a string containing the expected value
+     * Wait for a callback to return a string containing the expected value.
      *
      * @param string   $expected Expected value
      * @param callable $callback Callback
@@ -718,7 +718,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Wait for page load (full page or any element) to complete
+     * Wait for page load (full page or any element) to complete.
      *
      * @param Element $page    Page element
      * @param ?int    $timeout Wait timeout (in ms)
@@ -770,7 +770,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Log a warning message
+     * Log a warning message.
      *
      * @param string $consoleMsg Message to output to console
      * @param string $logMsg     Message to output to PHP error log

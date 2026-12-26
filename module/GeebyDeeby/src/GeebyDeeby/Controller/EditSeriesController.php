@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit series controller
+ * Edit series controller.
  *
  * PHP version 8
  *
@@ -52,7 +52,7 @@ use GeebyDeeby\Db\Service\SeriesTranslationService;
 use function count;
 
 /**
- * Edit series controller
+ * Edit series controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -63,7 +63,7 @@ use function count;
 class EditSeriesController extends AbstractBase
 {
     /**
-     * Display a list of series
+     * Display a list of series.
      *
      * @return mixed
      */
@@ -102,7 +102,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Operate on a single series
+     * Operate on a single series.
      *
      * @return mixed
      */
@@ -171,7 +171,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Work with categories
+     * Work with categories.
      *
      * @return mixed
      */
@@ -191,7 +191,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Work with material types
+     * Work with material types.
      *
      * @return mixed
      */
@@ -209,7 +209,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Work with alternate titles
+     * Work with alternate titles.
      *
      * @return mixed
      */
@@ -257,7 +257,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Support method for publisherAction()
+     * Support method for publisherAction().
      *
      * @return mixed
      */
@@ -292,7 +292,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Work with publishers
+     * Work with publishers.
      *
      * @return mixed
      */
@@ -345,7 +345,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Deal with items
+     * Deal with items.
      *
      * @return mixed
      */
@@ -388,7 +388,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Set the order of an item
+     * Set the order of an item.
      *
      * @return mixed
      */
@@ -472,7 +472,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Deal with translations
+     * Deal with translations.
      *
      * @return mixed
      */
@@ -490,7 +490,7 @@ class EditSeriesController extends AbstractBase
     }
 
     /**
-     * Deal with translation sources
+     * Deal with translation sources.
      *
      * @return mixed
      */

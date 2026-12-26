@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Person display view helper
+ * Person display view helper.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeeby\View\Helper;
 
 /**
- * Person display view helper
+ * Person display view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers

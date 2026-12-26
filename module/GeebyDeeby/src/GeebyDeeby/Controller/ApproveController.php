@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Approval controller
+ * Approval controller.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use GeebyDeeby\Db\Service\SeriesService;
 use GeebyDeeby\Db\Service\UserService;
 
 /**
- * Approval controller
+ * Approval controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -48,7 +48,7 @@ use GeebyDeeby\Db\Service\UserService;
 class ApproveController extends AbstractBase
 {
     /**
-     * Approve a comment
+     * Approve a comment.
      *
      * @return mixed
      */
@@ -58,7 +58,7 @@ class ApproveController extends AbstractBase
     }
 
     /**
-     * Approve a review
+     * Approve a review.
      *
      * @return mixed
      */
@@ -68,7 +68,7 @@ class ApproveController extends AbstractBase
     }
 
     /**
-     * Approve a user
+     * Approve a user.
      *
      * @return mixed
      */
@@ -109,7 +109,7 @@ class ApproveController extends AbstractBase
     }
 
     /**
-     * Main approval action
+     * Main approval action.
      *
      * @return mixed
      */
@@ -127,7 +127,7 @@ class ApproveController extends AbstractBase
     }
 
     /**
-     * Reject a comment
+     * Reject a comment.
      *
      * @return mixed
      */
@@ -137,7 +137,7 @@ class ApproveController extends AbstractBase
     }
 
     /**
-     * Reject a review
+     * Reject a review.
      *
      * @return mixed
      */
@@ -147,7 +147,7 @@ class ApproveController extends AbstractBase
     }
 
     /**
-     * Reject a user
+     * Reject a user.
      *
      * @return mixed
      */

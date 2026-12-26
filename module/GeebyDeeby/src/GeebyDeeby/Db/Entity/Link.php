@@ -106,7 +106,7 @@ class Link extends AbstractEntity implements LinkEntityInterface
     protected LinkType $linkType;
 
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {

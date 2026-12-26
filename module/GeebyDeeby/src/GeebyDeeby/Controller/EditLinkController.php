@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit link controller
+ * Edit link controller.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use GeebyDeeby\Db\Service\PeopleLinkService;
 use GeebyDeeby\Db\Service\SeriesLinkService;
 
 /**
- * Edit link controller
+ * Edit link controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -47,7 +47,7 @@ use GeebyDeeby\Db\Service\SeriesLinkService;
 class EditLinkController extends AbstractBase
 {
     /**
-     * Display a list of links
+     * Display a list of links.
      *
      * @return mixed
      */
@@ -66,7 +66,7 @@ class EditLinkController extends AbstractBase
     }
 
     /**
-     * Operate on a single link
+     * Operate on a single link.
      *
      * @return mixed
      */
@@ -96,7 +96,7 @@ class EditLinkController extends AbstractBase
     }
 
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -110,7 +110,7 @@ class EditLinkController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */
@@ -122,7 +122,7 @@ class EditLinkController extends AbstractBase
     }
 
     /**
-     * Deal with link/item links
+     * Deal with link/item links.
      *
      * @return mixed
      */
@@ -140,7 +140,7 @@ class EditLinkController extends AbstractBase
     }
 
     /**
-     * Deal with link/item links
+     * Deal with link/item links.
      *
      * @return mixed
      */
@@ -158,7 +158,7 @@ class EditLinkController extends AbstractBase
     }
 
     /**
-     * Deal with link/series links
+     * Deal with link/series links.
      *
      * @return mixed
      */

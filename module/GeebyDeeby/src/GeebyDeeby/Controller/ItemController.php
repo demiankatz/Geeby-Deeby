@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Item controller
+ * Item controller.
  *
  * PHP version 8
  *
@@ -63,7 +63,7 @@ use function count;
 use function is_object;
 
 /**
- * Item controller
+ * Item controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -107,7 +107,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Get a view model containing an item object (or return false if missing)
+     * Get a view model containing an item object (or return false if missing).
      *
      * @param array $extras Extra parameters to send to view model
      *
@@ -131,7 +131,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * "List items by year" page
+     * "List items by year" page.
      *
      * @return mixed
      */
@@ -191,7 +191,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -260,7 +260,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -276,7 +276,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * "Show item" page
+     * "Show item" page.
      *
      * @return mixed
      */
@@ -287,7 +287,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * "Show editions of item" page
+     * "Show editions of item" page.
      *
      * @return mixed
      */
@@ -394,7 +394,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * ISBN details
+     * ISBN details.
      *
      * @return mixed
      */
@@ -411,7 +411,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Item list
+     * Item list.
      *
      * @return mixed
      */
@@ -444,7 +444,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */
@@ -454,7 +454,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * New items action
+     * New items action.
      *
      * @return mixed
      */
@@ -467,7 +467,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * "Submit review" page
+     * "Submit review" page.
      *
      * @return mixed
      */
@@ -516,7 +516,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Full text page
+     * Full text page.
      *
      * @return mixed
      */
@@ -533,7 +533,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Reviews page
+     * Reviews page.
      *
      * @return mixed
      */
@@ -545,7 +545,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Edit have list action
+     * Edit have list action.
      *
      * @return mixed
      */
@@ -555,7 +555,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Edit want list action
+     * Edit want list action.
      *
      * @return mixed
      */
@@ -565,7 +565,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Edit sale/trade list action
+     * Edit sale/trade list action.
      *
      * @return mixed
      */
@@ -575,7 +575,7 @@ class ItemController extends AbstractBase
     }
 
     /**
-     * Edit a collection list
+     * Edit a collection list.
      *
      * @param string $list List to edit (have/want/extra)
      *

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit platform controller
+ * Edit platform controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\PlatformService;
 
 /**
- * Edit platform controller
+ * Edit platform controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\PlatformService;
 class EditPlatformController extends AbstractBase
 {
     /**
-     * Display a list of platforms
+     * Display a list of platforms.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditPlatformController extends AbstractBase
     }
 
     /**
-     * Operate on a single platform
+     * Operate on a single platform.
      *
      * @return mixed
      */

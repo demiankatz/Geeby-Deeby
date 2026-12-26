@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Signup controller
+ * Signup controller.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use GeebyDeeby\Crypt\PasswordHasher;
 use GeebyDeeby\Db\Service\UserService;
 
 /**
- * Signup controller
+ * Signup controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -44,7 +44,7 @@ use GeebyDeeby\Db\Service\UserService;
 class SignupController extends AbstractBase
 {
     /**
-     * Signup action
+     * Signup action.
      *
      * @return mixed
      */

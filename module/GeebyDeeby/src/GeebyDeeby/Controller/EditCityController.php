@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit city controller
+ * Edit city controller.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use GeebyDeeby\Db\Service\CityService;
 use GeebyDeeby\Db\Service\PredicateService;
 
 /**
- * Edit city controller
+ * Edit city controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -45,7 +45,7 @@ use GeebyDeeby\Db\Service\PredicateService;
 class EditCityController extends AbstractBase
 {
     /**
-     * Display a list of cities
+     * Display a list of cities.
      *
      * @return mixed
      */
@@ -59,7 +59,7 @@ class EditCityController extends AbstractBase
     }
 
     /**
-     * Operate on a single city
+     * Operate on a single city.
      *
      * @return mixed
      */
@@ -76,7 +76,7 @@ class EditCityController extends AbstractBase
     }
 
     /**
-     * Deal with URIs
+     * Deal with URIs.
      *
      * @return mixed
      */

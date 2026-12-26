@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Authentication view helper
+ * Authentication view helper.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 use Laminas\Authentication\AuthenticationService;
 
 /**
- * Authentication view helper
+ * Authentication view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -44,17 +44,17 @@ use Laminas\Authentication\AuthenticationService;
 class Auth
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param AuthenticationService $auth Auth object
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(protected AuthenticationService $auth)
     {
     }
 
     /**
-     * Gain access to the authentication service
+     * Gain access to the authentication service.
      *
      * @return string
      */

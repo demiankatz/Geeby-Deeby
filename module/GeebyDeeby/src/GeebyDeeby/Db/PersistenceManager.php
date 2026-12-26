@@ -61,7 +61,7 @@ class PersistenceManager
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager $entityManager Entity manager
      * @param ?int          $activeUserId  ID of current logged in user (or null if none)

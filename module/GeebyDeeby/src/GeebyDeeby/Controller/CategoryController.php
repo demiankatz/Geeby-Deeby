@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Category controller
+ * Category controller.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use GeebyDeeby\Db\Service\SeriesCategoryService;
 use function is_object;
 
 /**
- * Category controller
+ * Category controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -46,7 +46,7 @@ use function is_object;
 class CategoryController extends AbstractBase
 {
     /**
-     * "Show category" page
+     * "Show category" page.
      *
      * @return mixed
      */
@@ -65,7 +65,7 @@ class CategoryController extends AbstractBase
     }
 
     /**
-     * Category list
+     * Category list.
      *
      * @return mixed
      */
@@ -77,7 +77,7 @@ class CategoryController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

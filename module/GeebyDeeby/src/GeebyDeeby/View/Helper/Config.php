@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Configuration view helper
+ * Configuration view helper.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\View\Helper;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 
 /**
- * Configuration view helper
+ * Configuration view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -50,7 +50,7 @@ class Config
     protected $config;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $config Configuration
      */
@@ -62,7 +62,7 @@ class Config
     }
 
     /**
-     * Get a setting
+     * Get a setting.
      *
      * @param string $key Configuration key
      *

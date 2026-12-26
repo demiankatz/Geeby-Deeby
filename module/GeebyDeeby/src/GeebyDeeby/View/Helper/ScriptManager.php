@@ -45,14 +45,14 @@ use Laminas\View\Helper\HeadScript;
 class ScriptManager
 {
     /**
-     * Base path
+     * Base path.
      *
      * @var string
      */
     protected $basePath;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string|BasePath $basePath   BasePath view helper (or base path string)
      * @param HeadScript      $headScript HeadScript view helper
