@@ -67,12 +67,11 @@ class IIIFCommandFactory implements FactoryInterface
             throw new \Exception('Unexpected options sent to factory.');
         }
         $services = $container->get(\GeebyDeeby\Db\Service\PluginManager::class);
-        $solr = $container->get(\GeebyDeebyLocal\Ingest\SolrHarvester::class);
         $ingesters = [
             // IA currently disabled due to poor results (first image is often
             // irrelevant/misleading):
             //'InternetArchive' => new ImageIngester\InternetArchive($tables),
-            'NIU' => new ImageIngester\NIU($services, $solr),
+            'NIU' => new ImageIngester\NIU($services),
             'Stanford' => new ImageIngester\Stanford($services),
             'Villanova' => new ImageIngester\VU($services),
         ];

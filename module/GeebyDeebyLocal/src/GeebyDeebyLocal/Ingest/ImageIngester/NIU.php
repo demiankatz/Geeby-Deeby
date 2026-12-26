@@ -29,8 +29,6 @@
 
 namespace GeebyDeebyLocal\Ingest\ImageIngester;
 
-use GeebyDeebyLocal\Ingest\SolrHarvester;
-
 /**
  * Class to load NIU thumbnails into the database.
  *
@@ -74,23 +72,10 @@ class NIU extends AbstractThumbIngestor
      * Constructor
      *
      * @param \GeebyDeeby\Db\Service\PluginManager $services Database service manager
-     * @param SolrHarvester                        $solr     Solr harvester
      */
-    public function __construct($services, protected SolrHarvester $solr)
+    public function __construct($services)
     {
         parent::__construct($services);
-    }
-
-    /**
-     * Load missing images.
-     *
-     * @return void
-     */
-    public function ingestImages()
-    {
-        // Wire up output before proceeding...
-        $this->solr->setOutputInterface($this->outputInterface);
-        parent::ingestImages();
     }
 
     /**

@@ -11,10 +11,6 @@ return [
             'command' => [
                 'aliases' => [
                     'check/people' => 'GeebyDeebyLocal\Command\Check\PeopleCommand',
-                    'harvest/collection' => 'GeebyDeebyLocal\Command\Harvest\CollectionCommand',
-                    'harvest/existing' => 'GeebyDeebyLocal\Command\Harvest\ExistingCommand',
-                    'harvest/series' => 'GeebyDeebyLocal\Command\Harvest\SeriesCommand',
-                    'harvest/tiffs' => 'GeebyDeebyLocal\Command\Harvest\TIFFsCommand',
                     'ingest/directory' => 'GeebyDeebyLocal\Command\Ingest\DirectoryCommand',
                     'ingest/iiif' => 'GeebyDeebyLocal\Command\Ingest\IIIFCommand',
                     'ingest/spreadsheet' => 'GeebyDeebyLocal\Command\Ingest\SpreadsheetCommand',
@@ -23,10 +19,6 @@ return [
                 ],
                 'factories' => [
                     'GeebyDeebyLocal\Command\Check\PeopleCommand' => 'GeebyDeebyLocal\Command\Check\PeopleCommandFactory',
-                    'GeebyDeebyLocal\Command\Harvest\CollectionCommand' => 'GeebyDeebyLocal\Command\Harvest\SeriesCommandFactory',
-                    'GeebyDeebyLocal\Command\Harvest\ExistingCommand' => 'GeebyDeebyLocal\Command\Harvest\ExistingCommandFactory',
-                    'GeebyDeebyLocal\Command\Harvest\SeriesCommand' => 'GeebyDeebyLocal\Command\Harvest\SeriesCommandFactory',
-                    'GeebyDeebyLocal\Command\Harvest\TIFFsCommand' => 'GeebyDeebyLocal\Command\Harvest\TIFFsCommandFactory',
                     'GeebyDeebyLocal\Command\Ingest\DirectoryCommand' => 'GeebyDeebyLocal\Command\Ingest\DirectoryCommandFactory',
                     'GeebyDeebyLocal\Command\Ingest\IIIFCommand' => 'GeebyDeebyLocal\Command\Ingest\IIIFCommandFactory',
                     'GeebyDeebyLocal\Command\Ingest\SpreadsheetCommand' => 'GeebyDeebyLocal\Command\Ingest\SpreadsheetCommandFactory',
@@ -194,9 +186,7 @@ return [
         'factories' => [
             'GeebyDeebyLocal\Ingest\ConsoleIssueMaker' => 'GeebyDeebyLocal\Ingest\IssueMakerFactory',
             'GeebyDeebyLocal\Ingest\DatabaseIngester' => 'GeebyDeebyLocal\Ingest\DatabaseIngesterFactory',
-            'GeebyDeebyLocal\Ingest\FedoraHarvester' => 'GeebyDeebyLocal\Ingest\FedoraHarvesterFactory',
             'GeebyDeebyLocal\Ingest\IssueMaker' => 'GeebyDeebyLocal\Ingest\IssueMakerFactory',
-            'GeebyDeebyLocal\Ingest\SolrHarvester' => 'GeebyDeebyLocal\Ingest\SolrHarvesterFactory',
         ],
     ],
     'view_manager' => [
