@@ -54,11 +54,11 @@ class PublisherController extends \GeebyDeeby\Controller\PublisherController
         $view,
         $class = 'foaf:Organization'
     ) {
-        $person = parent::addPrimaryResourceToGraph($graph, $view, $class);
-        $person->set(
+        $publisher = parent::addPrimaryResourceToGraph($graph, $view, $class);
+        $publisher->set(
             'rda:preferredNameForTheAgent',
             $view->publisher['Publisher_Name']
         );
-        return $person;
+        return $publisher;
     }
 }
