@@ -68,6 +68,24 @@ class ApproveController extends AbstractBase
     }
 
     /**
+     * Send a test approval email.
+     *
+     * @return mixed
+     */
+    public function approvetestAction()
+    {
+        $view = $this->createViewModel();
+        if ($email = $this->params()->fromQuery('email')) {
+            try {
+                $this->sendApprovalEmail($email);
+            } catch (\Exception $e) {
+                $view->error = 'Problem sending email. Details: ' . $e->getMessage();
+            }
+        }
+        return $view;
+    }
+
+    /**
      * Approve a user.
      *
      * @return mixed
