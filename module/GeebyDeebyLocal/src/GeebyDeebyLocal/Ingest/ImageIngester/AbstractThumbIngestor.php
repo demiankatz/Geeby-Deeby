@@ -49,14 +49,14 @@ abstract class AbstractThumbIngestor extends BaseIngester
     use \GeebyDeebyConsole\ConsoleOutputTrait;
 
     /**
-     * Domain for full text links
+     * Domain for full text links.
      *
      * @var string
      */
     protected $domain;
 
     /**
-     * Full text source ID for this provider
+     * Full text source ID for this provider.
      *
      * @var int
      */
@@ -70,7 +70,7 @@ abstract class AbstractThumbIngestor extends BaseIngester
     protected $noteID = null;
 
     /**
-     * PID prefix
+     * PID prefix.
      *
      * @var string
      */

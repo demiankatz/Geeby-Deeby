@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Factory for Database Ingester
+ * Factory for Database Ingester.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerInterface;
 
 /**
- * Factory for Database Ingester
+ * Factory for Database Ingester.
  *
  * @category GeebyDeeby
  * @package  Ingest
@@ -44,7 +44,7 @@ use Psr\Container\ContainerInterface;
 class DatabaseIngesterFactory implements FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: ingest IIIF
+ * Console command: ingest IIIF.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Console command: ingest IIIF
+ * Console command: ingest IIIF.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -50,14 +50,14 @@ use Symfony\Component\Console\Output\OutputInterface;
 class IIIFCommand extends Command
 {
     /**
-     * Ingesters
+     * Ingesters.
      *
      * @var array
      */
     protected $ingesters;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array       $ingesters Ingesters
      * @param string|null $name      The name of the command; passing null means it

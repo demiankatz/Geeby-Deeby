@@ -41,14 +41,14 @@ namespace GeebyDeebyLocal\Ingest\ImageIngester;
 class NIU extends AbstractThumbIngestor
 {
     /**
-     * Domain for full text links
+     * Domain for full text links.
      *
      * @var string
      */
     protected $domain = 'niu.edu';
 
     /**
-     * Full text source ID for this provider
+     * Full text source ID for this provider.
      *
      * @var int
      */
@@ -62,14 +62,14 @@ class NIU extends AbstractThumbIngestor
     protected $noteID = 102;
 
     /**
-     * PID prefix
+     * PID prefix.
      *
      * @var string
      */
     protected $pidPrefix = 'dimenovels';
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \GeebyDeeby\Db\Service\PluginManager $services Database service manager
      */

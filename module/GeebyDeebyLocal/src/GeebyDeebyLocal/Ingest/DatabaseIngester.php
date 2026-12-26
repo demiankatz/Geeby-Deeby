@@ -70,14 +70,14 @@ class DatabaseIngester extends BaseIngester
     use \GeebyDeebyConsole\ConsoleOutputTrait;
 
     /**
-     * Input interface
+     * Input interface.
      *
      * @var InputInterface
      */
     protected $input;
 
     /**
-     * Question helper
+     * Question helper.
      *
      * @var object
      */
@@ -91,7 +91,7 @@ class DatabaseIngester extends BaseIngester
     protected $editionPreferences = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \GeebyDeeby\Db\Service\PluginManager $services Database service manager
      * @param \GeebyDeeby\Articles                 $articles Articles helper
@@ -171,7 +171,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Ingest existing Issue edition
+     * Ingest existing Issue edition.
      *
      * @param array  $details    Details from ModsExtractor or equivalent
      * @param object $editionObj Edition row
@@ -194,7 +194,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Ingest existing Work edition
+     * Ingest existing Work edition.
      *
      * @param array  $details    Details from ModsExtractor or equivalent
      * @param object $editionObj Edition row
@@ -228,7 +228,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Ingest existing edition
+     * Ingest existing edition.
      *
      * @param array                  $details    Details from ModsExtractor or equivalent
      * @param EditionEntityInterface $editionObj Edition row
@@ -292,7 +292,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Ingest series entry
+     * Ingest series entry.
      *
      * @param array                 $details   Details from ModsExtractor or equivalent
      * @param SeriesEntityInterface $seriesObj Series row
@@ -1151,7 +1151,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Reduce a string to alphanumeric chunks
+     * Reduce a string to alphanumeric chunks.
      *
      * @param string $str String to process
      *
@@ -1430,7 +1430,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Add a child work to an edition
+     * Add a child work to an edition.
      *
      * @param EditionEntityInterface $parentEdition Parent edition object
      * @param array                  $data          Data representing child edition
@@ -1650,7 +1650,7 @@ class DatabaseIngester extends BaseIngester
     }
 
     /**
-     * Process extent data
+     * Process extent data.
      *
      * @param string                 $extent Extent to process.
      * @param EditionEntityInterface $ed     Edition entity to check against.

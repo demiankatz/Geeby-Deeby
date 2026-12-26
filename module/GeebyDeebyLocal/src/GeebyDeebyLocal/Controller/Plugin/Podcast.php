@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Action Helper - Podcast
+ * Action Helper - Podcast.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
 use function count;
 
 /**
- * Action Helper - Podcast
+ * Action Helper - Podcast.
  *
  * @category GeebyDeeby
  * @package  Controller_Plugins
@@ -45,7 +45,7 @@ use function count;
 class Podcast extends AbstractPlugin
 {
     /**
-     * Load podcast metadata
+     * Load podcast metadata.
      *
      * @param int    $limit  Number of results to return (0 for no limit)
      * @param string $filter Category to filter by (null for no filter)

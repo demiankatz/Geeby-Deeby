@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Factory for IssueMaker
+ * Factory for IssueMaker.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerInterface;
 
 /**
- * Factory for IssueMaker
+ * Factory for IssueMaker.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -44,7 +44,7 @@ use Psr\Container\ContainerInterface;
 class IssueMakerFactory implements FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Publisher controller
+ * Publisher controller.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyLocal\Controller;
 
 /**
- * Publisher controller
+ * Publisher controller.
  *
  * @category GeebyDeeby
  * @package  Controller

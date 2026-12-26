@@ -1,7 +1,7 @@
 <?php
 
 /**
- * MODS Extractor
+ * MODS Extractor.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use function intval;
 use function strlen;
 
 /**
- * MODS Extractor
+ * MODS Extractor.
  *
  * @category GeebyDeeby
  * @package  Ingest
@@ -430,7 +430,7 @@ class ModsExtractor
     }
 
     /**
-     * Convert a title element from MODS into a string
+     * Convert a title element from MODS into a string.
      *
      * @param object $current         Simple XML object representing part of a MODS
      * record.

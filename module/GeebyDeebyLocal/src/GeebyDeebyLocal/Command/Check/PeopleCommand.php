@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: check people headings
+ * Console command: check people headings.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Console command: check people headings
+ * Console command: check people headings.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -53,7 +53,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class PeopleCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param PeopleUriService $service The PeopleURIs database service
      * @param string|null      $name    The name of the command; passing null means it

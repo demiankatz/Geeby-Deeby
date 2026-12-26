@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Item controller
+ * Item controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeebyLocal\Controller;
 use GeebyDeeby\Db\Service\MaterialTypeService;
 
 /**
- * Item controller
+ * Item controller.
  *
  * @category GeebyDeeby
  * @package  Controller

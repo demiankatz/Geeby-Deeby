@@ -41,14 +41,14 @@ namespace GeebyDeebyLocal\Ingest\ImageIngester;
 class Stanford extends AbstractThumbIngestor
 {
     /**
-     * Domain for full text links
+     * Domain for full text links.
      *
      * @var string
      */
     protected $domain = 'stanford.edu';
 
     /**
-     * Full text source ID for this provider
+     * Full text source ID for this provider.
      *
      * @var int
      */

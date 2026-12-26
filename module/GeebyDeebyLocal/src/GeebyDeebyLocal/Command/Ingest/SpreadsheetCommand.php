@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: ingest spreadsheet
+ * Console command: ingest spreadsheet.
  *
  * PHP version 8
  *
@@ -41,7 +41,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use function count;
 
 /**
- * Console command: ingest spreadsheet
+ * Console command: ingest spreadsheet.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -58,7 +58,7 @@ class SpreadsheetCommand extends Command
     use \GeebyDeebyLocal\Command\SeriesByTitleTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param SeriesService         $series     Series database service
      * @param SeriesAltTitleService $seriesAlts SeriesAltTitles database service

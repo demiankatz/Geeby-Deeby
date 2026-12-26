@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Person controller
+ * Person controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeebyLocal\Controller;
 use function count;
 
 /**
- * Person controller
+ * Person controller.
  *
  * @category GeebyDeeby
  * @package  Controller

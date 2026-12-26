@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edition controller
+ * Edition controller.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use GeebyDeeby\Db\Service\PeopleUriService;
 use function in_array;
 
 /**
- * Edition controller
+ * Edition controller.
  *
  * @category GeebyDeeby
  * @package  Controller

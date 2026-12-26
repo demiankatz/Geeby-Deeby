@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: make issues
+ * Console command: make issues.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Console command: make issues
+ * Console command: make issues.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -53,7 +53,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class IssuesCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ConsoleIssueMaker $issueMaker    Issue maker
      * @param SeriesService     $seriesService Series table

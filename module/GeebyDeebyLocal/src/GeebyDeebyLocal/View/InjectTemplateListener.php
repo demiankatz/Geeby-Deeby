@@ -44,7 +44,7 @@ use Laminas\View\Model\ModelInterface as ViewModel;
 class InjectTemplateListener extends \Laminas\Mvc\View\Http\InjectTemplateListener
 {
     /**
-     * Inject a template into the view model, if none present
+     * Inject a template into the view model, if none present.
      *
      * Template is derived from the controller found in the route match, and,
      * optionally, the action, if present.

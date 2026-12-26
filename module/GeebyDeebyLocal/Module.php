@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Geeby-Deeby local code module
+ * Geeby-Deeby local code module.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use Laminas\Mvc\View\Http\InjectTemplateListener as LaminasInjectTemplateListene
 use Laminas\ServiceManager\Factory\InvokableFactory;
 
 /**
- * Geeby-Deeby local code module
+ * Geeby-Deeby local code module.
  *
  * @category GeebyDeeby
  * @package  Modules
@@ -46,7 +46,7 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
 class Module
 {
     /**
-     * On bootstrap event
+     * On bootstrap event.
      *
      * @param MvcEvent $event Event object
      *

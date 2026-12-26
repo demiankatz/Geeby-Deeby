@@ -41,14 +41,14 @@ namespace GeebyDeebyLocal\Ingest\ImageIngester;
 class VU extends AbstractThumbIngestor
 {
     /**
-     * Domain for full text links
+     * Domain for full text links.
      *
      * @var string
      */
     protected $domain = 'villanova.edu';
 
     /**
-     * Full text source ID for this provider
+     * Full text source ID for this provider.
      *
      * @var int
      */
@@ -62,7 +62,7 @@ class VU extends AbstractThumbIngestor
     protected $noteID = 103;
 
     /**
-     * PID prefix
+     * PID prefix.
      *
      * @var string
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Podcast controller
+ * Podcast controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeebyLocal\Controller;
 use Laminas\Feed\Writer\Feed;
 
 /**
- * Podcast controller
+ * Podcast controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use Laminas\Feed\Writer\Feed;
 class PodcastController extends \GeebyDeeby\Controller\AbstractBase
 {
     /**
-     * About page
+     * About page.
      *
      * @return mixed
      */
@@ -55,7 +55,7 @@ class PodcastController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * RSS feed
+     * RSS feed.
      *
      * @return mixed
      */
@@ -68,7 +68,7 @@ class PodcastController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * Mittie's Storytime
+     * Mittie's Storytime.
      *
      * @return mixed
      */
@@ -82,7 +82,7 @@ class PodcastController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * Professor M
+     * Professor M.
      *
      * @return mixed
      */
@@ -97,7 +97,7 @@ class PodcastController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * Show information about an episode
+     * Show information about an episode.
      *
      * @return mixed
      */
@@ -123,7 +123,7 @@ class PodcastController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * Generate RSS feed
+     * Generate RSS feed.
      *
      * @return Feed
      */

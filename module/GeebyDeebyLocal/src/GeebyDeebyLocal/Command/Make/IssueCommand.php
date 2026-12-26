@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: make issue from edition
+ * Console command: make issue from edition.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Console command: make issue from edition
+ * Console command: make issue from edition.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -53,7 +53,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class IssueCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ConsoleIssueMaker $issueMaker     Issue maker
      * @param EditionService    $editionService Edition service

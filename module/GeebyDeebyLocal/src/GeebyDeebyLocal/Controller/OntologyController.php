@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Ontology controller
+ * Ontology controller.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyLocal\Controller;
 
 /**
- * Ontology controller
+ * Ontology controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -41,7 +41,7 @@ namespace GeebyDeebyLocal\Controller;
 class OntologyController extends \GeebyDeeby\Controller\AbstractBase
 {
     /**
-     * About page
+     * About page.
      *
      * @return mixed
      */

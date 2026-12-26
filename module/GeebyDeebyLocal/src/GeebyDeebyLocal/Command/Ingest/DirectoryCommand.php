@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: ingest directory
+ * Console command: ingest directory.
  *
  * PHP version 8
  *
@@ -42,7 +42,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use function is_object;
 
 /**
- * Console command: ingest directory
+ * Console command: ingest directory.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -57,7 +57,7 @@ use function is_object;
 class DirectoryCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param SeriesService    $seriesService  Series database service
      * @param EditionService   $editionService Edition database service

@@ -50,14 +50,14 @@ use function count;
 trait SeriesByTitleTrait
 {
     /**
-     * Series table
+     * Series table.
      *
      * @var SeriesService
      */
     protected SeriesService $series;
 
     /**
-     * Series_AltTitles table
+     * Series_AltTitles table.
      *
      * @var SeriesAltTitleService
      */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Index controller
+ * Index controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeebyLocal\Controller;
 use function is_callable;
 
 /**
- * Search controller
+ * Search controller.
  *
  * @category GeebyDeeby
  * @package  Controller

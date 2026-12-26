@@ -59,7 +59,7 @@ abstract class BaseIngester
     public const TAGTYPE_LC = 1;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \GeebyDeeby\Db\Service\PluginManager $services Database service manager
      */

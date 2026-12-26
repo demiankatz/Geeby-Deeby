@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Series controller
+ * Series controller.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyLocal\Controller;
 
 /**
- * Series controller
+ * Series controller.
  *
  * @category GeebyDeeby
  * @package  Controller

@@ -64,14 +64,14 @@ class IssueMaker
     public const MATERIALTYPE_ISSUE = 2;
 
     /**
-     * Last message sent to writeln()
+     * Last message sent to writeln().
      *
      * @var string
      */
     protected $lastMessage = '';
 
     /**
-     * Process a status message
+     * Process a status message.
      *
      * @param string $msg Message
      *
@@ -83,7 +83,7 @@ class IssueMaker
     }
 
     /**
-     * Get the last message
+     * Get the last message.
      *
      * @return string
      */
@@ -93,7 +93,7 @@ class IssueMaker
     }
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param DbServiceManager $services DB service plugin manager
      * @param Articles         $articles Articles helper
@@ -103,7 +103,7 @@ class IssueMaker
     }
 
     /**
-     * Make issues
+     * Make issues.
      *
      * @param SeriesEntityInterface $seriesObj Series entity
      * @param string                $prefix    Title prefix for issues
@@ -243,7 +243,7 @@ class IssueMaker
     }
 
     /**
-     * Transfer relevant data from work edition to issue edition
+     * Transfer relevant data from work edition to issue edition.
      *
      * @param EditionEntityInterface $workEdition  Edition entity for work
      * @param EditionEntityInterface $issueEdition Edition entity for issue

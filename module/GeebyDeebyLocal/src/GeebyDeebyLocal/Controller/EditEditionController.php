@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit Edition controller
+ * Edit Edition controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeebyLocal\Controller;
 use GeebyDeeby\Db\Service\EditionService;
 
 /**
- * Edit Edition controller
+ * Edit Edition controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\EditionService;
 class EditEditionController extends \GeebyDeeby\Controller\EditEditionController
 {
     /**
-     * Convert to an issue
+     * Convert to an issue.
      *
      * @return mixed
      */
