@@ -191,6 +191,16 @@ return [
                             ],
                         ],
                     ],
+                    'approvetest' => [
+                        'type'    => 'Literal',
+                        'options' => [
+                            'route'    => '/ApproveTest',
+                            'defaults' => [
+                                'controller'    => 'Approve',
+                                'action'        => 'approvetest',
+                            ],
+                        ],
+                    ],
                     'category' => [
                         'type'    => 'Segment',
                         'options' => [

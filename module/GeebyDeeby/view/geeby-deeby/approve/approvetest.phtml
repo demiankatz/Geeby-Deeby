@@ -1,0 +1,8 @@
+<?php $this->layout()->title = 'Test Approval Email' ?>
+<?php if ($this->error): ?>
+  <div class="alert alert-error"><?=$this->escapeHtml($this->error)?></div>
+<?php endif; ?>
+<form>
+  <label for="email">Recipient:</label> <input type="text" id="email" name="email">
+  <input type="submit">
+</form>
