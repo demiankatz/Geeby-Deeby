@@ -61,7 +61,7 @@ class ItemController extends \GeebyDeeby\Controller\ItemController
      */
     protected function addPrimaryResourceToGraph($graph, $view, $class = [])
     {
-        $articleHelper = $this->serviceLocator->get('GeebyDeeby\Articles');
+        $articleHelper = $this->serviceLocator->get(\GeebyDeeby\Articles::class);
         $item = parent::addPrimaryResourceToGraph($graph, $view, $class);
         $item->set(
             'rda:preferredTitleForTheResource',

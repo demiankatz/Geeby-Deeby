@@ -2022,7 +2022,7 @@ class DatabaseIngester extends BaseIngester
     /**
      * Given a list of editions, make the user pick one.
      *
-     * @param \Iterable $children List of editions to check.
+     * @param \Iterator $children List of editions to check.
      * @param array     $urls     URLs identifying the desired edition; if a
      * match is found, the selection menu will be automatically bypassed.
      *

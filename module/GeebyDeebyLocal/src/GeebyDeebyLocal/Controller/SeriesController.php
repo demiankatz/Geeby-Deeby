@@ -51,7 +51,7 @@ class SeriesController extends \GeebyDeeby\Controller\SeriesController
      */
     protected function addPrimaryResourceToGraph($graph, $view, $class = [])
     {
-        $articleHelper = $this->serviceLocator->get('GeebyDeeby\Articles');
+        $articleHelper = $this->serviceLocator->get(\GeebyDeeby\Articles::class);
         $class[] = 'dime:Series';
         $series = parent::addPrimaryResourceToGraph($graph, $view, $class);
         foreach ($view->items as $item) {

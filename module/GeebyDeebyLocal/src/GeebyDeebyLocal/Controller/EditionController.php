@@ -89,7 +89,7 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
      */
     protected function addPrimaryResourceToGraph($graph, $view, $class = [])
     {
-        $articleHelper = $this->serviceLocator->get('GeebyDeeby\Articles');
+        $articleHelper = $this->serviceLocator->get(\GeebyDeeby\Articles::class);
         $class[] = 'dime:Edition';
         $edition = parent::addPrimaryResourceToGraph($graph, $view, $class);
         if (!empty($view->item)) {
@@ -210,7 +210,7 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
      */
     protected function addModsTitle($xml, $title)
     {
-        [$article, $body] = $this->serviceLocator->get('GeebyDeeby\Articles')
+        [$article, $body] = $this->serviceLocator->get(\GeebyDeeby\Articles::class)
             ->separateArticle($title, false);
         if (!empty($article)) {
             $xml->nonSort = $article;
@@ -226,7 +226,7 @@ class EditionController extends \GeebyDeeby\Controller\EditionController
      * Add date details to an XML object.
      *
      * @param \SimpleXMLElement $xml   The MODS document
-     * @param \Iterable         $dates Date information to analyze
+     * @param \Iterator         $dates Date information to analyze
      *
      * @return void
      */
