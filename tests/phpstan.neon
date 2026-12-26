@@ -2,6 +2,18 @@ parameters:
     paths:
         - %currentWorkingDirectory%/module
     tmpDir: %currentWorkingDirectory%/.phpstan_cache
+    ignoreErrors:
+        # every parameter and return needs a native or docblock type; array value types are not required yet
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
     level: 1
+    checkFunctionNameCase: true
+    checkMissingTypehints: true
     parallel:
         processTimeout: 600.0
+
+rules:
+    - PHPStan\Rules\Functions\MissingFunctionParameterTypehintRule
+    - PHPStan\Rules\Functions\MissingFunctionReturnTypehintRule
+    - PHPStan\Rules\Methods\MissingMethodParameterTypehintRule
+    - PHPStan\Rules\Methods\MissingMethodReturnTypehintRule

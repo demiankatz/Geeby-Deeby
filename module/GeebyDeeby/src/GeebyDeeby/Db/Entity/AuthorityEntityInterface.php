@@ -42,15 +42,11 @@ interface AuthorityEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the authority.
-     *
-     * @return string
      */
     public function getAuthorityName(): string;
 
@@ -58,8 +54,6 @@ interface AuthorityEntityInterface extends EntityInterface
      * Set the name of the authority.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setAuthorityName(string $name): static;
 }

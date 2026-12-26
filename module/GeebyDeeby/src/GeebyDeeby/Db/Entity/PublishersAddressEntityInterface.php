@@ -42,15 +42,11 @@ interface PublishersAddressEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface;
 
@@ -58,15 +54,11 @@ interface PublishersAddressEntityInterface extends EntityInterface
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static;
 
     /**
      * Get associated country.
-     *
-     * @return CountryEntityInterface
      */
     public function getCountry(): CountryEntityInterface;
 
@@ -74,15 +66,11 @@ interface PublishersAddressEntityInterface extends EntityInterface
      * Set associated country.
      *
      * @param int|CountryEntityInterface $country Associated country entity or ID
-     *
-     * @return static
      */
     public function setCountry(int|CountryEntityInterface $country): static;
 
     /**
      * Get associated city.
-     *
-     * @return ?CityEntityInterface
      */
     public function getCity(): ?CityEntityInterface;
 
@@ -90,15 +78,11 @@ interface PublishersAddressEntityInterface extends EntityInterface
      * Set associated city.
      *
      * @param int|CityEntityInterface|null $city Associated city entity or ID
-     *
-     * @return static
      */
     public function setCity(int|CityEntityInterface|null $city): static;
 
     /**
      * Get the street associated with the address.
-     *
-     * @return ?string
      */
     public function getStreet(): ?string;
 
@@ -106,8 +90,6 @@ interface PublishersAddressEntityInterface extends EntityInterface
      * Set the street associated with the address.
      *
      * @param ?string $street New street
-     *
-     * @return static
      */
     public function setStreet(?string $street): static;
 }

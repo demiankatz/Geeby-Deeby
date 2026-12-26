@@ -45,8 +45,6 @@ class CityService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return CityEntityInterface
      */
     public function createEntity(): CityEntityInterface
     {
@@ -57,8 +55,6 @@ class CityService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?CityEntityInterface
      */
     public function getByPrimaryKey(int $id): ?CityEntityInterface
     {
@@ -69,8 +65,6 @@ class CityService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param CityEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(CityEntityInterface $entity): ?string
     {

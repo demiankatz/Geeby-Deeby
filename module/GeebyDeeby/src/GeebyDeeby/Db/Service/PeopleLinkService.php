@@ -49,8 +49,6 @@ class PeopleLinkService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PeopleLinkEntityInterface
      */
     public function createEntity(): PeopleLinkEntityInterface
     {
@@ -98,8 +96,6 @@ class PeopleLinkService extends AbstractDbService
      *
      * @param int|LinkEntityInterface   $link   Link ID or entity
      * @param int|PersonEntityInterface $person Person ID or entity
-     *
-     * @return ?PeopleLinkEntityInterface
      */
     public function getForLinkAndPerson(
         int|LinkEntityInterface $link,

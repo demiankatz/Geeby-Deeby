@@ -50,8 +50,6 @@ class ItemsFileService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsFileEntityInterface
      */
     public function createEntity(): ItemsFileEntityInterface
     {
@@ -80,8 +78,6 @@ class ItemsFileService extends AbstractDbService
      * Get a list of files for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getFilesForItem(int $itemID): array
     {
@@ -100,8 +96,6 @@ class ItemsFileService extends AbstractDbService
      *
      * @param int|FileEntityInterface $file File ID or entity
      * @param int|ItemEntityInterface $item Item ID or entity
-     *
-     * @return ?ItemsFileEntityInterface
      */
     public function getForFileAndItem(
         int|FileEntityInterface $file,

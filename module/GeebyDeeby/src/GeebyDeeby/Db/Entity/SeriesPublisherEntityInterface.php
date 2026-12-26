@@ -42,15 +42,11 @@ interface SeriesPublisherEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface;
 
@@ -58,15 +54,11 @@ interface SeriesPublisherEntityInterface extends EntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static;
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface;
 
@@ -74,15 +66,11 @@ interface SeriesPublisherEntityInterface extends EntityInterface
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static;
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface;
 
@@ -90,15 +78,11 @@ interface SeriesPublisherEntityInterface extends EntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static;
 
     /**
      * Get associated imprint (if any).
-     *
-     * @return ?PublishersImprintEntityInterface
      */
     public function getImprint(): ?PublishersImprintEntityInterface;
 
@@ -106,15 +90,11 @@ interface SeriesPublisherEntityInterface extends EntityInterface
      * Set associated imprint (if any).
      *
      * @param int|PublishersImprintEntityInterface|null $imprint Associated imprint entity or ID (null for none)
-     *
-     * @return static
      */
     public function setImprint(int|PublishersImprintEntityInterface|null $imprint): static;
 
     /**
      * Get associated address (if any).
-     *
-     * @return ?PublishersAddressEntityInterface
      */
     public function getAddress(): ?PublishersAddressEntityInterface;
 
@@ -122,8 +102,6 @@ interface SeriesPublisherEntityInterface extends EntityInterface
      * Set associated address (if any).
      *
      * @param int|PublishersAddressEntityInterface|null $address Associated address entity or ID (null for none)
-     *
-     * @return static
      */
     public function setAddress(int|PublishersAddressEntityInterface|null $address): static;
 }

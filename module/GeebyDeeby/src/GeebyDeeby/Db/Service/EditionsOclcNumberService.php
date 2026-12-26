@@ -46,8 +46,6 @@ class EditionsOclcNumberService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsOclcNumberEntityInterface
      */
     public function createEntity(): EditionsOclcNumberEntityInterface
     {
@@ -60,8 +58,6 @@ class EditionsOclcNumberService extends AbstractDbService
      * Retrieve a row by its primary key.
      *
      * @param int $id Identifier to retrieve
-     *
-     * @return ?EditionsOclcNumberEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsOclcNumberEntityInterface
     {

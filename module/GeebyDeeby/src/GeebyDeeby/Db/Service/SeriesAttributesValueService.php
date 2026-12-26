@@ -47,8 +47,6 @@ class SeriesAttributesValueService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesAttributesValueEntityInterface
      */
     public function createEntity(): SeriesAttributesValueEntityInterface
     {
@@ -61,8 +59,6 @@ class SeriesAttributesValueService extends AbstractDbService
      * Get a list of attributes for the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getAttributesForSeries(int $seriesID): array
     {
@@ -81,8 +77,6 @@ class SeriesAttributesValueService extends AbstractDbService
      * Delete existing attributes associated with the provided series.
      *
      * @param int|SeriesEntityInterface $series Series entity or ID
-     *
-     * @return void
      */
     public function deleteBySeries(int|SeriesEntityInterface $series): void
     {

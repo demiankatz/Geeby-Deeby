@@ -42,8 +42,6 @@ interface PseudonymEntityInterface extends EntityInterface
 {
     /**
      * Get associated real person.
-     *
-     * @return PersonEntityInterface
      */
     public function getRealPerson(): PersonEntityInterface;
 
@@ -51,15 +49,11 @@ interface PseudonymEntityInterface extends EntityInterface
      * Set associated real person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setRealPerson(int|PersonEntityInterface $person): static;
 
     /**
      * Get associated pseudo-person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPseudoPerson(): PersonEntityInterface;
 
@@ -67,8 +61,6 @@ interface PseudonymEntityInterface extends EntityInterface
      * Set associated pseudo-person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPseudoPerson(int|PersonEntityInterface $person): static;
 }

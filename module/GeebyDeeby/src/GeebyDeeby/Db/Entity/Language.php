@@ -46,8 +46,6 @@ class Language extends AbstractEntity implements LanguageEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Language_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Language extends AbstractEntity implements LanguageEntityInterface
 
     /**
      * Language name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Language_Name', type: 'text', length: 255, nullable: false)]
     protected string $languageName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Language extends AbstractEntity implements LanguageEntityInterface
 
     /**
      * Get the language name.
-     *
-     * @return string
      */
     public function getLanguageName(): string
     {
@@ -86,8 +78,6 @@ class Language extends AbstractEntity implements LanguageEntityInterface
      * Set the language name.
      *
      * @param string $language New language name
-     *
-     * @return static
      */
     public function setLanguageName(string $language): static
     {

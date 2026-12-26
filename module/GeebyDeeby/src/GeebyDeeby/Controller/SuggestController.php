@@ -56,8 +56,6 @@ class SuggestController extends AbstractBase
      * Format an array into a suggestion, assuming the array has an ID field and a display field.
      *
      * @param EntityInterface|array $suggestion Suggestion to format
-     *
-     * @return string
      */
     protected function formatSuggestionArray(EntityInterface|array $suggestion): string
     {

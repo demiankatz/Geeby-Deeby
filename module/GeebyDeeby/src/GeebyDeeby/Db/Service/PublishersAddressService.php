@@ -47,8 +47,6 @@ class PublishersAddressService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PublishersAddressEntityInterface
      */
     public function createEntity(): PublishersAddressEntityInterface
     {
@@ -61,8 +59,6 @@ class PublishersAddressService extends AbstractDbService
      * Get a list of addresses for the specified publisher.
      *
      * @param int $pubID Publisher ID
-     *
-     * @return array
      */
     public function getAddressesForPublisher(int $pubID): array
     {

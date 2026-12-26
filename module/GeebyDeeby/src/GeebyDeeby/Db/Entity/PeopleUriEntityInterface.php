@@ -42,15 +42,11 @@ interface PeopleUriEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface;
 
@@ -58,15 +54,11 @@ interface PeopleUriEntityInterface extends EntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static;
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface;
 
@@ -74,15 +66,11 @@ interface PeopleUriEntityInterface extends EntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static;
 
     /**
      * Get the URI associated with the person.
-     *
-     * @return string
      */
     public function getUri(): string;
 
@@ -90,8 +78,6 @@ interface PeopleUriEntityInterface extends EntityInterface
      * Set the URI associated with the person.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static;
 }

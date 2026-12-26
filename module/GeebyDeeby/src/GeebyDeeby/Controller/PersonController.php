@@ -176,7 +176,7 @@ class PersonController extends AbstractBase
         if ($extra === 'New') {
             return $this->forwardTo(__NAMESPACE__ . '\Person', 'new');
         }
-        $bios = (strtolower($extra) == 'bios');
+        $bios = (strtolower($extra) === 'bios');
         return $this->createViewModel(
             [
                 'bioMode' => $bios,
@@ -187,8 +187,6 @@ class PersonController extends AbstractBase
 
     /**
      * New people action.
-     *
-     * @return ViewModel
      */
     public function newAction(): ViewModel
     {

@@ -53,8 +53,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -67,8 +65,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Person.
-     *
-     * @var Person
      */
     #[ORM\Id]
     #[ORM\JoinColumn(name: 'Person_ID', referencedColumnName: 'Person_ID', options: ['default' => 0])]
@@ -77,8 +73,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Role.
-     *
-     * @var Role
      */
     #[ORM\Id]
     #[ORM\JoinColumn(name: 'Role_ID', referencedColumnName: 'Role_ID', options: ['default' => 0])]
@@ -87,8 +81,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -101,16 +93,12 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Position.
-     *
-     * @var ?int
      */
     #[ORM\Column(name: 'Position', type: 'integer', nullable: true)]
     protected ?int $position;
 
     /**
      * Map of database field => setter for use by populateFromArray().
-     *
-     * @var array
      */
     protected array $setterMap = [
         'Edition_ID' => 'setEdition',
@@ -122,8 +110,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Get associated edition.
-     *
-     * @return EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -134,8 +120,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface $edition): static
     {
@@ -151,8 +135,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface
     {
@@ -163,8 +145,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static
     {
@@ -180,8 +160,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Get associated role.
-     *
-     * @return RoleEntityInterface
      */
     public function getRole(): RoleEntityInterface
     {
@@ -192,8 +170,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * Set associated role.
      *
      * @param int|RoleEntityInterface $role Associated role entity or ID
-     *
-     * @return static
      */
     public function setRole(int|RoleEntityInterface $role): static
     {
@@ -209,8 +185,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -221,8 +195,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {
@@ -238,8 +210,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
 
     /**
      * Get position in credits.
-     *
-     * @return ?int
      */
     public function getPosition(): ?int
     {
@@ -250,8 +220,6 @@ class EditionsCredit extends AbstractEntity implements EditionsCreditEntityInter
      * Set position in credits.
      *
      * @param ?int $position Position in credits
-     *
-     * @return static
      */
     public function setPosition(?int $position): static
     {

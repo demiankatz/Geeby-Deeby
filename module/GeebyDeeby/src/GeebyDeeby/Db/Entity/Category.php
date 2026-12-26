@@ -46,8 +46,6 @@ class Category extends AbstractEntity implements CategoryEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Category_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,24 +54,18 @@ class Category extends AbstractEntity implements CategoryEntityInterface
 
     /**
      * Category name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Category', type: 'text', length: 255, nullable: false)]
     protected string $categoryName;
 
     /**
      * Category description.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Description', type: 'text', length: 65535, nullable: true)]
     protected ?string $description;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -82,8 +74,6 @@ class Category extends AbstractEntity implements CategoryEntityInterface
 
     /**
      * Get the name of the category.
-     *
-     * @return string
      */
     public function getCategoryName(): string
     {
@@ -94,8 +84,6 @@ class Category extends AbstractEntity implements CategoryEntityInterface
      * Set the name of the category.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setCategoryName(string $name): static
     {
@@ -105,8 +93,6 @@ class Category extends AbstractEntity implements CategoryEntityInterface
 
     /**
      * Get a description of the category.
-     *
-     * @return ?string
      */
     public function getDescription(): ?string
     {
@@ -117,8 +103,6 @@ class Category extends AbstractEntity implements CategoryEntityInterface
      * Set the description.
      *
      * @param ?string $description New description
-     *
-     * @return static
      */
     public function setDescription(?string $description): static
     {

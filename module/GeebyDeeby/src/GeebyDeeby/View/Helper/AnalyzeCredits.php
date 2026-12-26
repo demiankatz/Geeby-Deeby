@@ -218,7 +218,7 @@ class AnalyzeCredits
             $notes = [];
             // If credit count doesn't match edition count, then different
             // editions have different attributions.
-            $creditCountMismatch = count($credits) != count($editions);
+            $creditCountMismatch = count($credits) !== count($editions);
             foreach ($credits as $credit) {
                 if ($creditCountMismatch) {
                     $note = ($this->fixTitleHelper)($credit['Edition_Name'] ?? '');

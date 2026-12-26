@@ -51,8 +51,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -65,8 +63,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
 
     /**
      * Edition attribute.
-     *
-     * @var EditionsAttribute
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -79,16 +75,12 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
 
     /**
      * Attribute value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Editions_Attribute_Value', type: 'text', length: 16777215, nullable: false)]
     protected string $value;
 
     /**
      * Map of database field => setter for use by populateFromArray().
-     *
-     * @var array
      */
     protected array $setterMap = [
         'Edition_ID' => 'setEdition',
@@ -98,8 +90,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -110,8 +100,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -127,8 +115,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
 
     /**
      * Get associated attribute.
-     *
-     * @return ?EditionsAttributeEntityInterface
      */
     public function getAttribute(): EditionsAttributeEntityInterface
     {
@@ -139,8 +125,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
      * Set associated attribute.
      *
      * @param int|EditionsAttributeEntityInterface $attribute Associated edition entity or ID
-     *
-     * @return static
      */
     public function setAttribute(int|EditionsAttributeEntityInterface|null $attribute): static
     {
@@ -156,8 +140,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
 
     /**
      * Get the value of the attribute.
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -168,8 +150,6 @@ class EditionsAttributesValue extends AbstractEntity implements EditionsAttribut
      * Set the value of the attribute.
      *
      * @param string $value New value
-     *
-     * @return static
      */
     public function setValue(string $value): static
     {

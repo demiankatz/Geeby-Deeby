@@ -42,8 +42,6 @@ interface ItemsTagEntityInterface extends EntityInterface
 {
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsTagEntityInterface extends EntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get associated tag.
-     *
-     * @return TagEntityInterface
      */
     public function getTag(): TagEntityInterface;
 
@@ -67,8 +61,6 @@ interface ItemsTagEntityInterface extends EntityInterface
      * Set associated tag.
      *
      * @param int|TagEntityInterface $tag Associated tag entity or ID
-     *
-     * @return static
      */
     public function setTag(int|TagEntityInterface $tag): static;
 }

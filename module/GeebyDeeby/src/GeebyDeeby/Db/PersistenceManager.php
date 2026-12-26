@@ -78,8 +78,6 @@ class PersistenceManager
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void
     {
@@ -95,8 +93,6 @@ class PersistenceManager
      * Delete an entity.
      *
      * @param EntityInterface $entity Entity to persist
-     *
-     * @return void
      */
     public function deleteEntity(EntityInterface $entity): void
     {
@@ -113,8 +109,6 @@ class PersistenceManager
      *
      * @param EntityInterface $entity Entity being logged
      * @param string          $extras Extra details to add to log message
-     *
-     * @return string
      */
     protected function getLogMessage(EntityInterface $entity, string $extras = ''): string
     {
@@ -138,8 +132,6 @@ class PersistenceManager
      *
      * @param EntityInterface $entity Entity being logged
      * @param string          $extras Extra details to add to log message
-     *
-     * @return void
      */
     protected function logActivity(EntityInterface $entity, string $extras = ''): void
     {

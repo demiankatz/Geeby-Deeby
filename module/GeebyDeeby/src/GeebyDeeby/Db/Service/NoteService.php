@@ -45,8 +45,6 @@ class NoteService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return NoteEntityInterface
      */
     public function createEntity(): NoteEntityInterface
     {
@@ -57,8 +55,6 @@ class NoteService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?NoteEntityInterface
      */
     public function getByPrimaryKey(int $id): ?NoteEntityInterface
     {
@@ -69,8 +65,6 @@ class NoteService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param NoteEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(NoteEntityInterface $entity): ?string
     {
@@ -95,8 +89,6 @@ class NoteService extends AbstractDbService
      *
      * @param string $query The user query.
      * @param ?int   $limit Limit on returned rows (null for no limit).
-     *
-     * @return array
      */
     public function getSuggestions(string $query, ?int $limit = null): array
     {

@@ -42,8 +42,6 @@ interface ItemsLinkEntityInterface extends EntityInterface
 {
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsLinkEntityInterface extends EntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get associated link.
-     *
-     * @return LinkEntityInterface
      */
     public function getLink(): LinkEntityInterface;
 
@@ -67,8 +61,6 @@ interface ItemsLinkEntityInterface extends EntityInterface
      * Set associated link.
      *
      * @param int|LinkEntityInterface $link Associated link entity or ID
-     *
-     * @return static
      */
     public function setLink(int|LinkEntityInterface $link): static;
 }

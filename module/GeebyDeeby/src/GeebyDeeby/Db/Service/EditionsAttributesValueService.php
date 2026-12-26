@@ -49,8 +49,6 @@ class EditionsAttributesValueService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsAttributesValueEntityInterface
      */
     public function createEntity(): EditionsAttributesValueEntityInterface
     {
@@ -63,8 +61,6 @@ class EditionsAttributesValueService extends AbstractDbService
      * Get a list of attributes for the specified edition.
      *
      * @param int $editionID Edition ID
-     *
-     * @return array
      */
     public function getAttributesForEdition(int $editionID): array
     {
@@ -84,8 +80,6 @@ class EditionsAttributesValueService extends AbstractDbService
      *
      * @param int|int[] $itemID      Item ID (or array of IDs)
      * @param ?int      $attributeID Attribute ID filter (null for all attributes)
-     *
-     * @return array
      */
     public function getAttributesForItem(int|array $itemID, ?int $attributeID = null): array
     {
@@ -111,8 +105,6 @@ class EditionsAttributesValueService extends AbstractDbService
      * Delete existing attributes associated with the provided edition.
      *
      * @param int|EditionEntityInterface $edition Edition entity or ID
-     *
-     * @return void
      */
     public function deleteByEdition(int|EditionEntityInterface $edition): void
     {

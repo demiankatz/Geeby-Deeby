@@ -45,8 +45,6 @@ class TagsAttributeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return TagsAttributeEntityInterface
      */
     public function createEntity(): TagsAttributeEntityInterface
     {
@@ -57,8 +55,6 @@ class TagsAttributeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?TagsAttributeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?TagsAttributeEntityInterface
     {
@@ -69,8 +65,6 @@ class TagsAttributeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param TagsAttributeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(TagsAttributeEntityInterface $entity): ?string
     {

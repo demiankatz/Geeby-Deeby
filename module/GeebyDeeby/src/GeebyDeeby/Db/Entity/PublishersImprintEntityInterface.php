@@ -42,15 +42,11 @@ interface PublishersImprintEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface;
 
@@ -58,15 +54,11 @@ interface PublishersImprintEntityInterface extends EntityInterface
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static;
 
     /**
      * Get the name of the imprint.
-     *
-     * @return string
      */
     public function getImprintName(): string;
 
@@ -74,8 +66,6 @@ interface PublishersImprintEntityInterface extends EntityInterface
      * Set the name of the imprint.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setImprintName(string $name): static;
 }

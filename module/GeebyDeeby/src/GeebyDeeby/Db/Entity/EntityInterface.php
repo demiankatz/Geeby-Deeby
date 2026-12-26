@@ -51,8 +51,6 @@ interface EntityInterface
      * Given an array of database field name => value, populate the entity.
      *
      * @param array $values Values to populate.
-     *
-     * @return static
      */
     public function populateFromArray(array $values): static;
 

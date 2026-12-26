@@ -51,8 +51,6 @@ class EditionsPlatformService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsPlatformEntityInterface
      */
     public function createEntity(): EditionsPlatformEntityInterface
     {
@@ -65,8 +63,6 @@ class EditionsPlatformService extends AbstractDbService
      * Get editions for the specified platform.
      *
      * @param int $platformID Platform ID
-     *
-     * @return array
      */
     public function getItemsForPlatform(int $platformID): array
     {
@@ -125,8 +121,6 @@ class EditionsPlatformService extends AbstractDbService
      *
      * @param int|EditionEntityInterface  $edition  Edition entity or ID
      * @param int|PlatformEntityInterface $platform Platform entity or ID
-     *
-     * @return ?EditionsPlatformEntityInterface
      */
     public function getByEditionAndPlatform(
         int|EditionEntityInterface $edition,

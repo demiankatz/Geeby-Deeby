@@ -97,7 +97,7 @@ class GroupEditions
         $edCount = count($editions);
         $final = [];
         foreach ($grouped as $value => $details) {
-            $showEds = (count($editionsByGroup[$value]) != $edCount && $edCount > 1);
+            $showEds = (count($editionsByGroup[$value]) !== $edCount && $edCount > 1);
             $notes = [];
             foreach ($details as $detail) {
                 // Use entity interface where appropriate:

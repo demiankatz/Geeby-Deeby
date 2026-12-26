@@ -45,8 +45,6 @@ class LinkTypeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return LinkTypeEntityInterface
      */
     public function createEntity(): LinkTypeEntityInterface
     {
@@ -57,8 +55,6 @@ class LinkTypeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?LinkTypeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?LinkTypeEntityInterface
     {
@@ -69,8 +65,6 @@ class LinkTypeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param LinkTypeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(LinkTypeEntityInterface $entity): ?string
     {

@@ -153,8 +153,6 @@ class AbstractBase extends AbstractActionController
      * @param string $assignTo    View variable to assign list to
      * @param string $tpl         Template to use in AJAX mode
      * @param string $permission  Permission to check
-     *
-     * @return ViewModel
      */
     protected function getGenericList(
         string $serviceName,
@@ -183,8 +181,6 @@ class AbstractBase extends AbstractActionController
      * Is the type a database entity?
      *
      * @param ReflectionParameter $param Parameter to check
-     *
-     * @return bool
      */
     protected function isEntityType(ReflectionParameter $param): bool
     {
@@ -204,8 +200,6 @@ class AbstractBase extends AbstractActionController
      * Is the type a nullable int?
      *
      * @param ReflectionParameter $param Parameter to check
-     *
-     * @return bool
      */
     protected function isNullableIntType(ReflectionParameter $param): bool
     {
@@ -314,8 +308,6 @@ class AbstractBase extends AbstractActionController
      *
      * @param string $serviceName Database service to load item from
      * @param string $assignTo    Variable to assign form data to
-     *
-     * @return ViewModel
      */
     protected function showGenericItem(string $serviceName, string $assignTo): ViewModel
     {
@@ -349,8 +341,6 @@ class AbstractBase extends AbstractActionController
      * @param array  $assignMap   Map of POST fields => object properties for saving
      * @param string $assignTo    Variable to assign form data to (for showing form)
      * @param string $permission  Permission to check
-     *
-     * @return array
      */
     protected function handleGenericItem(
         string $serviceName,

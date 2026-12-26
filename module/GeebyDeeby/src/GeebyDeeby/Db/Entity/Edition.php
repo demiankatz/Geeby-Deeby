@@ -55,8 +55,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Edition_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -65,16 +63,12 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Edition name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Edition_Name', type: 'text', length: 255, nullable: false)]
     protected string $editionName;
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -87,8 +81,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Series.
-     *
-     * @var ?Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
@@ -101,32 +93,24 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Volume.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Volume', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $volume = 0;
 
     /**
      * Position.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Position', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $position = 0;
 
     /**
      * Replacement number.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Replacement_Number', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $replacementNumber = 0;
 
     /**
      * Preferred item alternate name.
-     *
-     * @var ?ItemsAltTitle
      */
     #[ORM\JoinColumn(
         name: 'Preferred_Item_AltName_ID',
@@ -139,8 +123,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Preferred series alternate name.
-     *
-     * @var ?SeriesAltTitle
      */
     #[ORM\JoinColumn(
         name: 'Preferred_Series_AltName_ID',
@@ -153,32 +135,24 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Length.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Edition_Length', type: 'text', length: 255, nullable: true)]
     protected ?string $length;
 
     /**
      * Endings count.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Edition_Endings', type: 'text', length: 255, nullable: true)]
     protected ?string $endings;
 
     /**
      * Description.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Edition_Description', type: 'text', length: 65535, nullable: true)]
     protected ?string $description;
 
     /**
      * Preferred series/publisher link.
-     *
-     * @var ?SeriesPublisher
      */
     #[ORM\JoinColumn(
         name: 'Preferred_Series_Publisher_ID',
@@ -191,8 +165,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Parent edition.
-     *
-     * @var ?Edition
      */
     #[ORM\JoinColumn(
         name: 'Parent_Edition_ID',
@@ -205,32 +177,24 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Position in parent.
-     *
-     * @var ?int
      */
     #[ORM\Column(name: 'Position_In_Parent', type: 'integer', nullable: true, options: ['default' => null])]
     protected ?int $positionInParent = null;
 
     /**
      * Endings count.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Extent_In_Parent', type: 'text', length: 65535, nullable: true)]
     protected ?string $extentInParent;
 
     /**
      * Display order within item.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Item_Display_Order', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $itemDisplayOrder = 0;
 
     /**
      * Map of database field => setter for use by populateFromArray().
-     *
-     * @var array
      */
     protected array $setterMap = [
         'Edition_Description' => 'setDescription',
@@ -253,8 +217,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -263,8 +225,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the name of the Edition.
-     *
-     * @return string
      */
     public function getEditionName(): string
     {
@@ -275,8 +235,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set the name of the Edition.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setEditionName(string $name): static
     {
@@ -286,8 +244,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -298,8 +254,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -315,8 +269,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get associated series (if any).
-     *
-     * @return ?SeriesEntityInterface
      */
     public function getSeries(): ?SeriesEntityInterface
     {
@@ -327,8 +279,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set associated series (if any).
      *
      * @param int|SeriesEntityInterface|null $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface|null $series): static
     {
@@ -344,8 +294,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get volume number.
-     *
-     * @return int
      */
     public function getVolume(): int
     {
@@ -356,8 +304,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set volume number.
      *
      * @param int $volume Volume number
-     *
-     * @return static
      */
     public function setVolume(int $volume): static
     {
@@ -367,8 +313,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get position in series.
-     *
-     * @return int
      */
     public function getPosition(): int
     {
@@ -379,8 +323,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set position in series.
      *
      * @param int $position Position in series
-     *
-     * @return static
      */
     public function setPosition(int $position): static
     {
@@ -390,8 +332,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get replacement number (to disambiguate items in same position).
-     *
-     * @return int
      */
     public function getReplacementNumber(): int
     {
@@ -402,8 +342,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set replacement number (to disambiguate items in same position).
      *
      * @param int $number Replacement number
-     *
-     * @return static
      */
     public function setReplacementNumber(int $number): static
     {
@@ -413,8 +351,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get preferred item alternate title (if any).
-     *
-     * @return ?ItemsAltTitleEntityInterface
      */
     public function getPreferredItemAlternateTitle(): ?ItemsAltTitleEntityInterface
     {
@@ -425,8 +361,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set preferred item alternate title (if any).
      *
      * @param int|ItemsAltTitleEntityInterface|null $altTitle Preferred alternate title
-     *
-     * @return static
      */
     public function setPreferredItemAlternateTitle(int|ItemsAltTitleEntityInterface|null $altTitle): static
     {
@@ -442,8 +376,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get preferred series alternate title (if any).
-     *
-     * @return ?SeriesAltTitleEntityInterface
      */
     public function getPreferredSeriesAlternateTitle(): ?SeriesAltTitleEntityInterface
     {
@@ -454,8 +386,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set preferred series alternate title (if any).
      *
      * @param int|SeriesAltTitleEntityInterface|null $altTitle Preferred alternate title
-     *
-     * @return static
      */
     public function setPreferredSeriesAlternateTitle(int|SeriesAltTitleEntityInterface|null $altTitle): static
     {
@@ -471,8 +401,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the length of the edition.
-     *
-     * @return ?string
      */
     public function getLength(): ?string
     {
@@ -483,8 +411,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set the length of the edition.
      *
      * @param ?string $length New length value (null to clear)
-     *
-     * @return static
      */
     public function setLength(?string $length): static
     {
@@ -494,8 +420,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the ending count of the edition.
-     *
-     * @return ?string
      */
     public function getEndings(): ?string
     {
@@ -506,8 +430,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set the ending count of the edition.
      *
      * @param ?string $endings New ending count value (null to clear)
-     *
-     * @return static
      */
     public function setEndings(?string $endings): static
     {
@@ -517,8 +439,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the description of the edition.
-     *
-     * @return ?string
      */
     public function getDescription(): ?string
     {
@@ -529,8 +449,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set the description of the edition.
      *
      * @param ?string $desc New description.
-     *
-     * @return static
      */
     public function setDescription(?string $desc): static
     {
@@ -540,8 +458,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the link to the preferred publisher (if any).
-     *
-     * @return ?SeriesPublisherEntityInterface
      */
     public function getPreferredPublisher(): ?SeriesPublisherEntityInterface
     {
@@ -552,8 +468,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set the link to the preferred publisher (if any).
      *
      * @param int|SeriesPublisherEntityInterface|null $publisher New publisher link (null for none)
-     *
-     * @return static
      */
     public function setPreferredPublisher(int|SeriesPublisherEntityInterface|null $publisher): static
     {
@@ -569,8 +483,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get parent edition (if any).
-     *
-     * @return ?EditionEntityInterface
      */
     public function getParentEdition(): ?EditionEntityInterface
     {
@@ -581,8 +493,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set parent edition (if any).
      *
      * @param int|EditionEntityInterface|null $parent New parent edition (null for none)
-     *
-     * @return static
      */
     public function setParentEdition(int|EditionEntityInterface|null $parent): static
     {
@@ -598,8 +508,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get position in parent edition.
-     *
-     * @return ?int
      */
     public function getPositionInParent(): ?int
     {
@@ -610,8 +518,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set position in parent edition.
      *
      * @param int $position Position in parent edition
-     *
-     * @return static
      */
     public function setPositionInParent(?int $position): static
     {
@@ -621,8 +527,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the extent of this edition inside its parent.
-     *
-     * @return ?string
      */
     public function getExtentInParent(): ?string
     {
@@ -633,8 +537,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set the extent of this edition inside its parent.
      *
      * @param ?string $extent New extent
-     *
-     * @return static
      */
     public function setExtentInParent(?string $extent): static
     {
@@ -644,8 +546,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get display order within the edition list in the item.
-     *
-     * @return int
      */
     public function getItemDisplayOrder(): int
     {
@@ -656,8 +556,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
      * Set display order within the edition list in the item.
      *
      * @param int $position Position in item
-     *
-     * @return static
      */
     public function setItemDisplayOrder(int $position): static
     {
@@ -667,8 +565,6 @@ class Edition extends AbstractEntity implements EditionEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

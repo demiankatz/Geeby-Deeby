@@ -51,8 +51,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\JoinColumn(
         name: 'Edition_ID',
@@ -75,16 +71,12 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * OCLC number.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'OCLC_Number', type: 'text', length: 255, nullable: false)]
     protected string $oclcNumber;
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -97,8 +89,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +97,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -119,8 +107,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -136,8 +122,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * Get the value of the OCLC number.
-     *
-     * @return ?string
      */
     public function getOclcNumber(): ?string
     {
@@ -148,8 +132,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
      * Set the value of the OCLC number.
      *
      * @param ?string $oclcNumber New OCLC number
-     *
-     * @return static
      */
     public function setOclcNumber(?string $oclcNumber): static
     {
@@ -159,8 +141,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -171,8 +151,6 @@ class EditionsOclcNumber extends AbstractEntity implements EditionsOclcNumberEnt
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

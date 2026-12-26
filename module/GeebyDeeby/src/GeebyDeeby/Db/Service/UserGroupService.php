@@ -45,8 +45,6 @@ class UserGroupService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return UserGroupEntityInterface
      */
     public function createEntity(): UserGroupEntityInterface
     {
@@ -57,8 +55,6 @@ class UserGroupService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?UserGroupEntityInterface
      */
     public function getByPrimaryKey(int $id): ?UserGroupEntityInterface
     {
@@ -69,8 +65,6 @@ class UserGroupService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param UserGroupEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(UserGroupEntityInterface $entity): ?string
     {

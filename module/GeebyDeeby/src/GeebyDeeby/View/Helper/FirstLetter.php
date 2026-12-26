@@ -58,6 +58,6 @@ class FirstLetter
             '',
             iconv('utf-8', 'ascii//TRANSLIT', $firstUtf)
         );
-        return strlen($first) == 1 ? $first : $firstUtf;
+        return strlen($first) === 1 ? $first : $firstUtf;
     }
 }

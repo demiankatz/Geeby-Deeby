@@ -53,8 +53,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
@@ -67,8 +65,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * User.
-     *
-     * @var User
      */
     #[ORM\JoinColumn(
         name: 'User_ID',
@@ -81,16 +77,12 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Review text.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Review', type: 'text', length: 65535, nullable: false)]
     protected string $review;
 
     /**
      * Has the review been approved?
-     *
-     * @var Approved
      */
     #[ORM\Column(
         name: 'Approved',
@@ -103,16 +95,12 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Date added.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'Added', type: 'date', nullable: false, options: ['default' => '2004-09-23'])]
     protected ?DateTime $added;
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -123,8 +111,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -140,8 +126,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Get associated user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {
@@ -152,8 +136,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
      * Set associated user.
      *
      * @param int|UserEntityInterface $user Associated user entity or ID
-     *
-     * @return static
      */
     public function setUser(int|UserEntityInterface $user): static
     {
@@ -169,8 +151,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Get the text of the review.
-     *
-     * @return string
      */
     public function getReview(): string
     {
@@ -181,8 +161,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
      * Set the text of the review.
      *
      * @param string $review Review text
-     *
-     * @return static
      */
     public function setReview(string $review): static
     {
@@ -192,8 +170,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Is the review approved?
-     *
-     * @return bool
      */
     public function isApproved(): bool
     {
@@ -204,8 +180,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
      * Set whether the review is approved.
      *
      * @param bool $approved Is the review approved?
-     *
-     * @return static
      */
     public function setIsApproved(bool $approved): static
     {
@@ -215,8 +189,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
 
     /**
      * Get the date the review was added.
-     *
-     * @return DateTime
      */
     public function getAddedDate(): DateTime
     {
@@ -227,8 +199,6 @@ class SeriesReview extends AbstractEntity implements SeriesReviewEntityInterface
      * Set the date the review was added.
      *
      * @param string|DateTime $date Last login date
-     *
-     * @return static
      */
     public function setAddedDate(string|DateTime $date): static
     {

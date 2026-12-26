@@ -46,8 +46,6 @@ class LinkType extends AbstractEntity implements LinkTypeEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Link_Type_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class LinkType extends AbstractEntity implements LinkTypeEntityInterface
 
     /**
      * Link type name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Link_Type', type: 'text', length: 255, nullable: false)]
     protected string $linkTypeName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class LinkType extends AbstractEntity implements LinkTypeEntityInterface
 
     /**
      * Get the name of the link type.
-     *
-     * @return string
      */
     public function getLinkTypeName(): string
     {
@@ -86,8 +78,6 @@ class LinkType extends AbstractEntity implements LinkTypeEntityInterface
      * Set the name of the link type.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setLinkTypeName(string $name): static
     {

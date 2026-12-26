@@ -54,8 +54,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -68,8 +66,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * User.
-     *
-     * @var User
      */
     #[ORM\JoinColumn(
         name: 'User_ID',
@@ -82,16 +78,12 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Review text.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Review', type: 'text', length: 65535, nullable: false)]
     protected string $review;
 
     /**
      * Has the review been approved?
-     *
-     * @var Approved
      */
     #[ORM\Column(
         name: 'Approved',
@@ -104,16 +96,12 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Date added.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'Added', type: 'date', nullable: false, options: ['default' => '2004-09-23'])]
     protected ?DateTime $added;
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -124,8 +112,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -141,8 +127,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Get associated user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {
@@ -153,8 +137,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
      * Set associated user.
      *
      * @param int|UserEntityInterface $user Associated user entity or ID
-     *
-     * @return static
      */
     public function setUser(int|UserEntityInterface $user): static
     {
@@ -170,8 +152,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Get the text of the review.
-     *
-     * @return string
      */
     public function getReview(): string
     {
@@ -182,8 +162,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
      * Set the text of the review.
      *
      * @param string $review Review text
-     *
-     * @return static
      */
     public function setReview(string $review): static
     {
@@ -193,8 +171,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Is the review approved?
-     *
-     * @return bool
      */
     public function isApproved(): bool
     {
@@ -205,8 +181,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
      * Set whether the review is approved.
      *
      * @param bool $approved Is the review approved?
-     *
-     * @return static
      */
     public function setIsApproved(bool $approved): static
     {
@@ -216,8 +190,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
 
     /**
      * Get the date the review was added.
-     *
-     * @return DateTime
      */
     public function getAddedDate(): DateTime
     {
@@ -228,8 +200,6 @@ class ItemsReview extends AbstractEntity implements ItemsReviewEntityInterface
      * Set the date the review was added.
      *
      * @param string|DateTime $date Last login date
-     *
-     * @return static
      */
     public function setAddedDate(string|DateTime $date): static
     {

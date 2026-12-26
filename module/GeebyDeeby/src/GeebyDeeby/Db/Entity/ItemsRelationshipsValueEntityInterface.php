@@ -42,8 +42,6 @@ interface ItemsRelationshipsValueEntityInterface extends EntityInterface
 {
     /**
      * Get subject item.
-     *
-     * @return ItemEntityInterface
      */
     public function getSubject(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsRelationshipsValueEntityInterface extends EntityInterface
      * Set subject item.
      *
      * @param int|ItemEntityInterface $item Subject item entity or ID
-     *
-     * @return static
      */
     public function setSubject(int|ItemEntityInterface $item): static;
 
     /**
      * Get relationship.
-     *
-     * @return ItemsRelationshipEntityInterface
      */
     public function getRelationship(): ItemsRelationshipEntityInterface;
 
@@ -67,15 +61,11 @@ interface ItemsRelationshipsValueEntityInterface extends EntityInterface
      * Set relationship.
      *
      * @param int|ItemsRelationshipEntityInterface $relationship Relationship entity or ID
-     *
-     * @return static
      */
     public function setRelationship(int|ItemsRelationshipEntityInterface $relationship): static;
 
     /**
      * Get object item.
-     *
-     * @return ItemEntityInterface
      */
     public function getObject(): ItemEntityInterface;
 
@@ -83,8 +73,6 @@ interface ItemsRelationshipsValueEntityInterface extends EntityInterface
      * Set object item.
      *
      * @param int|ItemEntityInterface $item Object item entity or ID
-     *
-     * @return static
      */
     public function setObject(int|ItemEntityInterface $item): static;
 }

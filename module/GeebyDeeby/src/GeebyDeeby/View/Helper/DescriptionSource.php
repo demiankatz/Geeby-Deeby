@@ -42,8 +42,6 @@ class DescriptionSource
 {
     /**
      * Descriptions of source types.
-     *
-     * @var array
      */
     protected array $descriptionTypes = [
         'User' => 'User Summary',
@@ -54,8 +52,6 @@ class DescriptionSource
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -64,8 +60,6 @@ class DescriptionSource
 
     /**
      * Get the full list of description type information.
-     *
-     * @return array
      */
     public function getList(): array
     {
@@ -76,8 +70,6 @@ class DescriptionSource
      * Convert a raw source type into a description.
      *
      * @param string $source Source type (from Items_Descriptions table)
-     *
-     * @return string
      */
     public function getName(string $source): string
     {

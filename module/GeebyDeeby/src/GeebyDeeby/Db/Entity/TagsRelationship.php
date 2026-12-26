@@ -46,8 +46,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Tags_Relationship_ID', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -56,56 +54,42 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Relationship name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Tags_Relationship_Name', type: 'string', length: 255, nullable: false)]
     protected string $relationshipName;
 
     /**
      * RDF property.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Tags_Relationship_RDF_Property', type: 'string', length: 255, nullable: true)]
     protected ?string $rdfProperty;
 
     /**
      * Display priority.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Display_Priority', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $displayPriority = 0;
 
     /**
      * Inverse relationship name.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Tags_Inverse_Relationship_Name', type: 'string', length: 255, nullable: true)]
     protected ?string $inverseRelationshipName;
 
     /**
      * RDF property.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Tags_Inverse_Relationship_RDF_Property', type: 'string', length: 255, nullable: true)]
     protected ?string $inverseRdfProperty;
 
     /**
      * Inverse display priority.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Inverse_Display_Priority', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $inverseDisplayPriority = 0;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -114,8 +98,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Get the name of the relationship.
-     *
-     * @return string
      */
     public function getRelationshipName(): string
     {
@@ -126,8 +108,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
      * Set the name of the relationship.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setRelationshipName(string $name): static
     {
@@ -137,8 +117,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Get the RDF property (or null if none).
-     *
-     * @return ?string
      */
     public function getRdfProperty(): ?string
     {
@@ -149,8 +127,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
      * Set the RDF property (or null if none).
      *
      * @param ?string $property New RDF property (or null to clear)
-     *
-     * @return static
      */
     public function setRdfProperty(?string $property): static
     {
@@ -160,8 +136,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Get the display priority.
-     *
-     * @return int
      */
     public function getDisplayPriority(): int
     {
@@ -172,8 +146,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
      * Set the display priority.
      *
      * @param int $priority New display priority
-     *
-     * @return static
      */
     public function setDisplayPriority(int $priority): static
     {
@@ -183,8 +155,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Get the name of the inverse version of the relationship (null if none).
-     *
-     * @return ?string
      */
     public function getInverseRelationshipName(): ?string
     {
@@ -195,8 +165,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
      * Set the name of the inverse version of the relationship (null if none).
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setInverseRelationshipName(?string $name): static
     {
@@ -206,8 +174,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Get the RDF property of the inverse version of the relationship (or null if none).
-     *
-     * @return ?string
      */
     public function getInverseRdfProperty(): ?string
     {
@@ -218,8 +184,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
      * Set the RDF property of the inverse version of the relationship (or null if none).
      *
      * @param ?string $property New RDF property (or null to clear)
-     *
-     * @return static
      */
     public function setInverseRdfProperty(?string $property): static
     {
@@ -229,8 +193,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
 
     /**
      * Get the display priority of the inverse version of the relationship.
-     *
-     * @return int
      */
     public function getInverseDisplayPriority(): int
     {
@@ -241,8 +203,6 @@ class TagsRelationship extends AbstractEntity implements TagsRelationshipEntityI
      * Set the display priority of the inverse version of the relationship.
      *
      * @param int $priority New display priority
-     *
-     * @return static
      */
     public function setInverseDisplayPriority(int $priority): static
     {

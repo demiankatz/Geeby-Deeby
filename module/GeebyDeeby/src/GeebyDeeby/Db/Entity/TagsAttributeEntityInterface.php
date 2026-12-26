@@ -42,15 +42,11 @@ interface TagsAttributeEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the attribute.
-     *
-     * @return string
      */
     public function getAttributeName(): string;
 
@@ -58,15 +54,11 @@ interface TagsAttributeEntityInterface extends EntityInterface
      * Set the name of the attribute.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setAttributeName(string $name): static;
 
     /**
      * Get the RDF property (or null if none).
-     *
-     * @return ?string
      */
     public function getRdfProperty(): ?string;
 
@@ -74,15 +66,11 @@ interface TagsAttributeEntityInterface extends EntityInterface
      * Set the RDF property (or null if none).
      *
      * @param ?string $property New RDF property (or null to clear)
-     *
-     * @return static
      */
     public function setRdfProperty(?string $property): static;
 
     /**
      * Does this attribute allow HTML?
-     *
-     * @return bool
      */
     public function allowsHtml(): bool;
 
@@ -90,15 +78,11 @@ interface TagsAttributeEntityInterface extends EntityInterface
      * Set whether this attribute allows HTML.
      *
      * @param bool $state New state
-     *
-     * @return static
      */
     public function setAllowsHtml(bool $state): static;
 
     /**
      * Get the display priority.
-     *
-     * @return int
      */
     public function getDisplayPriority(): int;
 
@@ -106,8 +90,6 @@ interface TagsAttributeEntityInterface extends EntityInterface
      * Set the display priority.
      *
      * @param int $priority New display priority
-     *
-     * @return static
      */
     public function setDisplayPriority(int $priority): static;
 }

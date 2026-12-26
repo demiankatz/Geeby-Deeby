@@ -56,8 +56,6 @@ class ItemsCreatorService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsCreatorEntityInterface
      */
     public function createEntity(): ItemsCreatorEntityInterface
     {
@@ -70,8 +68,6 @@ class ItemsCreatorService extends AbstractDbService
      * Retrieve an entity by its primary key.
      *
      * @param int $id Primary key
-     *
-     * @return ?ItemsCreatorEntityInterface
      */
     public function getByPrimaryKey(int $id): ?ItemsCreatorEntityInterface
     {
@@ -83,13 +79,11 @@ class ItemsCreatorService extends AbstractDbService
      *
      * @param int    $personID Person ID
      * @param string $sort     Type of sorting (series/title/year)
-     *
-     * @return array
      */
     public function getCitationsForPerson(int $personID, string $sort = 'series'): array
     {
         // Special case: bringing series into the mix makes things more complex:
-        if ($sort == 'series') {
+        if ($sort === 'series') {
             return $this->getSeriesCitationsForPerson($personID);
         }
         return $this->getItemCitationsForPerson($personID, $sort);
@@ -100,8 +94,6 @@ class ItemsCreatorService extends AbstractDbService
      *
      * @param int    $personID Person ID
      * @param string $sort     Type of sorting (title or year)
-     *
-     * @return array
      */
     public function getItemCitationsForPerson(int $personID, string $sort = 'title'): array
     {
@@ -133,8 +125,6 @@ class ItemsCreatorService extends AbstractDbService
      * series.
      *
      * @param int $personID Person ID
-     *
-     * @return array
      */
     public function getSeriesCitationsForPerson(int $personID): array
     {
@@ -163,8 +153,6 @@ class ItemsCreatorService extends AbstractDbService
      * Given an item identifier, return a list of creators.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getCreatorsForItem(int $itemID): array
     {
@@ -187,8 +175,6 @@ class ItemsCreatorService extends AbstractDbService
      * @param int|ItemEntityInterface   $item   Item entity or ID
      * @param int|PersonEntityInterface $person Person entity or ID
      * @param int|RoleEntityInterface   $role   Role entity or ID
-     *
-     * @return ?ItemsCreatorEntityInterface
      */
     public function getByItemAndPersonAndRole(
         int|ItemEntityInterface $item,

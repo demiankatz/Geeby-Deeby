@@ -51,8 +51,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * Full text source.
-     *
-     * @var FullTextSource
      */
     #[ORM\JoinColumn(
         name: 'Full_Text_Source_ID',
@@ -75,8 +71,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\JoinColumn(
         name: 'Edition_ID',
@@ -89,16 +83,12 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * URL.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Full_Text_URL', type: 'text', length: 255, nullable: false)]
     protected string $url;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +97,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -119,8 +107,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -136,8 +122,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * Get associated full text source id.
-     *
-     * @return FullTextSourceEntityInterface
      */
     public function getFullTextSource(): FullTextSourceEntityInterface
     {
@@ -148,8 +132,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
      * Set associated full text source id.
      *
      * @param int|FullTextSourceEntityInterface $fts Associated full text source entity or ID
-     *
-     * @return static
      */
     public function setFullTextSource(int|FullTextSourceEntityInterface $fts): static
     {
@@ -165,8 +147,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
 
     /**
      * Get the URL of the full text resource.
-     *
-     * @return string
      */
     public function getUrl(): string
     {
@@ -177,8 +157,6 @@ class EditionsFullText extends AbstractEntity implements EditionsFullTextEntityI
      * Set the URL of the full text resource.
      *
      * @param string $url New url.
-     *
-     * @return static
      */
     public function setUrl(string $url): static
     {
