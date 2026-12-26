@@ -46,8 +46,6 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Predicate_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,24 +54,18 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
 
     /**
      * Predicate name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Predicate', type: 'string', length: 2048, nullable: false)]
     protected string $predicate;
 
     /**
      * Predicate abbreviation.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Predicate_Abbrev', type: 'string', length: 256, nullable: false)]
     protected string $abbreviation;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -82,8 +74,6 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
 
     /**
      * Get the predicate.
-     *
-     * @return string
      */
     public function getPredicate(): string
     {
@@ -94,8 +84,6 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
      * Set the predicate.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setPredicate(string $name): static
     {
@@ -105,8 +93,6 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
 
     /**
      * Get the abbreviation.
-     *
-     * @return string
      */
     public function getAbbreviation(): string
     {
@@ -117,8 +103,6 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
      * Set the abbreviation.
      *
      * @param string $abbrev New abbreviation
-     *
-     * @return static
      */
     public function setAbbreviation(string $abbrev): static
     {
@@ -128,8 +112,6 @@ class Predicate extends AbstractEntity implements PredicateEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

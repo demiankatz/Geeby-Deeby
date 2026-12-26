@@ -53,8 +53,6 @@ class SeriesService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesEntityInterface
      */
     public function createEntity(): SeriesEntityInterface
     {
@@ -67,8 +65,6 @@ class SeriesService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?SeriesEntityInterface
      */
     public function getByPrimaryKey(int $id): ?SeriesEntityInterface
     {
@@ -79,8 +75,6 @@ class SeriesService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param SeriesEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(SeriesEntityInterface $entity): ?string
     {
@@ -120,8 +114,6 @@ class SeriesService extends AbstractDbService
      *
      * @param string $query The user query.
      * @param ?int   $limit Limit on returned rows (null for no limit).
-     *
-     * @return array
      */
     public function getSuggestions(string $query, ?int $limit = null): array
     {
@@ -152,8 +144,6 @@ class SeriesService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {
@@ -170,8 +160,6 @@ class SeriesService extends AbstractDbService
      *
      * @param int $page     Result page to load
      * @param int $pageSize Result count per page
-     *
-     * @return Paginator
      */
     public function getNewSeriesPaginator(int $page = 1, int $pageSize = 50): Paginator
     {
@@ -194,8 +182,6 @@ class SeriesService extends AbstractDbService
      * @param int  $itemID                Item ID
      * @param bool $includePosition       Should we include position information?
      * @param bool $includeParentPosition Should we include information about parent edition(s)?
-     *
-     * @return array
      */
     public function getSeriesForItem(
         int $itemID,

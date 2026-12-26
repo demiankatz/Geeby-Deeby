@@ -42,8 +42,6 @@ interface CollectionEntityInterface extends EntityInterface
 {
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface;
 
@@ -51,15 +49,11 @@ interface CollectionEntityInterface extends EntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static;
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -67,15 +61,11 @@ interface CollectionEntityInterface extends EntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get associated user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface;
 
@@ -83,15 +73,11 @@ interface CollectionEntityInterface extends EntityInterface
      * Set associated user.
      *
      * @param int|UserEntityInterface $user Associated user entity or ID
-     *
-     * @return static
      */
     public function setUser(int|UserEntityInterface $user): static;
 
     /**
      * Get collection status (have, want, or extra).
-     *
-     * @return string
      */
     public function getStatus(): string;
 
@@ -99,15 +85,11 @@ interface CollectionEntityInterface extends EntityInterface
      * Set collection status (have, want, or extra).
      *
      * @param string $status New status
-     *
-     * @return static
      */
     public function setStatus(string $status): static;
 
     /**
      * Get the note associated with the collection entry.
-     *
-     * @return ?string
      */
     public function getNote(): ?string;
 
@@ -115,8 +97,6 @@ interface CollectionEntityInterface extends EntityInterface
      * Set the note associated with the collection entry.
      *
      * @param ?string $note New note (null to clear)
-     *
-     * @return static
      */
     public function setNote(?string $note): static;
 }

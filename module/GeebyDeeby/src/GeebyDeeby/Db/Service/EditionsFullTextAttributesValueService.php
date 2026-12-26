@@ -48,8 +48,6 @@ class EditionsFullTextAttributesValueService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsFullTextAttributesValueEntityInterface
      */
     public function createEntity(): EditionsFullTextAttributesValueEntityInterface
     {
@@ -85,8 +83,6 @@ class EditionsFullTextAttributesValueService extends AbstractDbService
      * Delete existing attributes associated with the provided edition full text entry.
      *
      * @param int|EditionsFullTextEntityInterface $eft Edition full text entity or ID
-     *
-     * @return void
      */
     public function deleteByEditionFullText(int|EditionsFullTextEntityInterface $eft): void
     {

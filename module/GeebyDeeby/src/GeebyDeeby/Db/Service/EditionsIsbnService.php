@@ -47,8 +47,6 @@ class EditionsIsbnService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsIsbnEntityInterface
      */
     public function createEntity(): EditionsIsbnEntityInterface
     {
@@ -61,8 +59,6 @@ class EditionsIsbnService extends AbstractDbService
      * Retrieve a row by its primary key.
      *
      * @param int $id Identifier to retrieve
-     *
-     * @return ?EditionsIsbnEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsIsbnEntityInterface
     {
@@ -106,8 +102,6 @@ class EditionsIsbnService extends AbstractDbService
      * Find items matching an ISBN search query.
      *
      * @param string $q Query
-     *
-     * @return array
      */
     public function searchForItems(string $q): array
     {

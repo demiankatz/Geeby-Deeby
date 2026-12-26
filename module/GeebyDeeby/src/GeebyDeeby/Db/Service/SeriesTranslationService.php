@@ -48,8 +48,6 @@ class SeriesTranslationService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesTranslationEntityInterface
      */
     public function createEntity(): SeriesTranslationEntityInterface
     {
@@ -62,8 +60,6 @@ class SeriesTranslationService extends AbstractDbService
      * Get a list of series translated from the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getTranslatedFrom(int $seriesID): array
     {
@@ -82,8 +78,6 @@ class SeriesTranslationService extends AbstractDbService
      * Get a list of series translated into the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getTranslatedInto(int $seriesID): array
     {
@@ -103,8 +97,6 @@ class SeriesTranslationService extends AbstractDbService
      *
      * @param int|SeriesEntityInterface $source     Source series ID or entity
      * @param int|SeriesEntityInterface $translated Translated series ID or entity
-     *
-     * @return ?SeriesTranslationEntityInterface
      */
     public function getBySourceSeriesAndTranslatedSeries(
         int|SeriesEntityInterface $source,

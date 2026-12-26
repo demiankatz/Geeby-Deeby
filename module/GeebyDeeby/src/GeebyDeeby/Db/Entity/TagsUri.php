@@ -51,8 +51,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', options: ['unsigned' => true], nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * Tag.
-     *
-     * @var Tag
      */
     #[ORM\JoinColumn(name: 'Tag_ID', referencedColumnName: 'Tag_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Tag::class)]
@@ -70,8 +66,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * Predicate.
-     *
-     * @var Predicate
      */
     #[ORM\JoinColumn(name: 'Predicate_ID', referencedColumnName: 'Predicate_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Predicate::class)]
@@ -79,16 +73,12 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * URI.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'URI', type: 'string', length: 2048, nullable: false)]
     protected string $uri;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -97,8 +87,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * Get associated tag.
-     *
-     * @return TagEntityInterface
      */
     public function getTag(): TagEntityInterface
     {
@@ -109,8 +97,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
      * Set associated tag.
      *
      * @param int|TagEntityInterface $tag Associated tag entity or ID
-     *
-     * @return static
      */
     public function setTag(int|TagEntityInterface $tag): static
     {
@@ -126,8 +112,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface
     {
@@ -138,8 +122,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static
     {
@@ -155,8 +137,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
 
     /**
      * Get the URI associated with the tag.
-     *
-     * @return string
      */
     public function getUri(): string
     {
@@ -167,8 +147,6 @@ class TagsUri extends AbstractEntity implements TagsUriEntityInterface
      * Set the URI associated with the tag.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static
     {

@@ -51,8 +51,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\JoinColumn(
         name: 'Edition_ID',
@@ -75,40 +71,30 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Image path.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Image_Path', type: 'text', length: 255, nullable: true)]
     protected ?string $imagePath = null;
 
     /**
      * Thumb path.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Thumb_Path', type: 'text', length: 255, nullable: true)]
     protected ?string $thumbPath = null;
 
     /**
      * IIIF URI.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'IIIF_URI', type: 'text', length: 255, nullable: true)]
     protected ?string $iiifUri = null;
 
     /**
      * Position.
-     *
-     * @var ?int
      */
     #[ORM\Column(name: 'Position', type: 'integer', nullable: true, options: ['default' => null])]
     protected ?int $position = null;
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -121,8 +107,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -131,8 +115,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -143,8 +125,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -160,8 +140,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get image path.
-     *
-     * @return ?string
      */
     public function getImagePath(): ?string
     {
@@ -172,8 +150,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
      * Set image path.
      *
      * @param ?string $path New path
-     *
-     * @return static
      */
     public function setImagePath(?string $path): static
     {
@@ -183,8 +159,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get thumb path.
-     *
-     * @return ?string
      */
     public function getThumbPath(): ?string
     {
@@ -195,8 +169,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
      * Set thumb path.
      *
      * @param ?string $path New path
-     *
-     * @return static
      */
     public function setThumbPath(?string $path): static
     {
@@ -206,8 +178,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get IIIF URI.
-     *
-     * @return ?string
      */
     public function getIiifUri(): ?string
     {
@@ -218,8 +188,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
      * Set IIIF URI.
      *
      * @param ?string $uri New URI
-     *
-     * @return static
      */
     public function setIiifUri(?string $uri): static
     {
@@ -229,8 +197,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get position in credits.
-     *
-     * @return ?int
      */
     public function getPosition(): ?int
     {
@@ -241,8 +207,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
      * Set position in credits.
      *
      * @param ?int $position Position in credits
-     *
-     * @return static
      */
     public function setPosition(?int $position): static
     {
@@ -252,8 +216,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -264,8 +226,6 @@ class EditionsImage extends AbstractEntity implements EditionsImageEntityInterfa
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

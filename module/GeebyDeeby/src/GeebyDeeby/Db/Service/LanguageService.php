@@ -45,8 +45,6 @@ class LanguageService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return LanguageEntityInterface
      */
     public function createEntity(): LanguageEntityInterface
     {
@@ -57,8 +55,6 @@ class LanguageService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?LanguageEntityInterface
      */
     public function getByPrimaryKey(int $id): ?LanguageEntityInterface
     {
@@ -69,8 +65,6 @@ class LanguageService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param LanguageEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(LanguageEntityInterface $entity): ?string
     {

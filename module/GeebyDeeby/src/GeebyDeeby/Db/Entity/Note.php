@@ -46,8 +46,6 @@ class Note extends AbstractEntity implements NoteEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Note_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Note extends AbstractEntity implements NoteEntityInterface
 
     /**
      * Note name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Note', type: 'text', length: 255, nullable: false)]
     protected string $note;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Note extends AbstractEntity implements NoteEntityInterface
 
     /**
      * Get the note.
-     *
-     * @return string
      */
     public function getNote(): string
     {
@@ -86,8 +78,6 @@ class Note extends AbstractEntity implements NoteEntityInterface
      * Set the note.
      *
      * @param string $note New note
-     *
-     * @return static
      */
     public function setNote(string $note): static
     {
@@ -97,8 +87,6 @@ class Note extends AbstractEntity implements NoteEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

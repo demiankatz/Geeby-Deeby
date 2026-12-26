@@ -3,5 +3,13 @@ parameters:
         - %currentWorkingDirectory%/module
     tmpDir: %currentWorkingDirectory%/.phpstan_cache
     level: 1
+    checkFunctionNameCase: true
+    checkMissingTypehints: true
     parallel:
         processTimeout: 600.0
+
+rules:
+    - PHPStan\Rules\Functions\MissingFunctionParameterTypehintRule
+    - PHPStan\Rules\Functions\MissingFunctionReturnTypehintRule
+    - PHPStan\Rules\Methods\MissingMethodParameterTypehintRule
+    - PHPStan\Rules\Methods\MissingMethodReturnTypehintRule

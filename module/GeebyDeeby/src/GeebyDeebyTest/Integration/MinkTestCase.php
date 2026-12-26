@@ -27,6 +27,8 @@
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
+declare(strict_types=1);
+
 namespace GeebyDeebyTest\Integration;
 
 use Behat\Mink\Element\Element;
@@ -71,8 +73,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get name of the current test.
-     *
-     * @return string
      */
     protected function getTestName(): string
     {
@@ -83,8 +83,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Go to the specified Geeby-Deeby page.
      *
      * @param string $path Path to load.
-     *
-     * @return TraversableElement
      */
     protected function goToPage(string $path = ''): TraversableElement
     {
@@ -111,8 +109,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the snooze multiplier.
-     *
-     * @return float
      */
     protected function getSnoozeMultiplier(): float
     {
@@ -121,8 +117,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the default timeout in milliseconds.
-     *
-     * @return int
      */
     protected function getDefaultTimeout(): int
     {
@@ -155,8 +149,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a Mink session.
-     *
-     * @return Session
      */
     protected function getMinkSession(): Session
     {
@@ -175,8 +167,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param bool $clearLocalStorage   Should we clear out local storage as part of reset?
      * @param bool $clearSessionStorage Should we clear out session storage as part of reset?
-     *
-     * @return void
      */
     protected function resetMinkSession(bool $clearLocalStorage = true, bool $clearSessionStorage = true): void
     {
@@ -210,8 +200,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Shut down the Mink session.
      *
      * @param bool $clearLocalStorage Should we clear out local storage as part of shutdown?
-     *
-     * @return void
      */
     protected function stopMinkSession(bool $clearLocalStorage = true): void
     {
@@ -456,8 +444,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page     Page containing element
      * @param string  $selector Selector targeting element
-     *
-     * @return ?string
      */
     protected function getSelectedOption(Element $page, string $selector): ?string
     {
@@ -593,8 +579,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param Element $page     Page element (not currently used)
      * @param string  $selector CSS selector
      *
-     * @return void
-     *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkFieldIsValid(Element $page, string $selector): void
@@ -611,8 +595,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page     Page element (not currently used)
      * @param string  $selector CSS selector
-     *
-     * @return void
      *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
@@ -774,8 +756,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param string $consoleMsg Message to output to console
      * @param string $logMsg     Message to output to PHP error log
-     *
-     * @return void
      */
     protected function logWarning(string $consoleMsg, string $logMsg = ''): void
     {
@@ -791,8 +771,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param TraversableElement $page     Page element
      * @param string             $username Username
      * @param string             $password Password
-     *
-     * @return void
      */
     protected function logIn(TraversableElement $page, string $username, string $password = 'password'): void
     {
@@ -807,8 +785,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param TraversableElement $page Page containing form
      * @param array              $data Data to enter into the form (indexed by selector)
-     *
-     * @return string
      */
     protected function populateForm(TraversableElement $page, array $data): string
     {
@@ -822,8 +798,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Clear the browser's local storage.
-     *
-     * @return void
      */
     protected function clearBrowserLocalStorage(): void
     {
@@ -832,8 +806,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Clear the browser's session storage.
-     *
-     * @return void
      */
     protected function clearBrowserSessionStorage(): void
     {
@@ -848,8 +820,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -863,8 +833,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -901,8 +869,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard tear-down.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

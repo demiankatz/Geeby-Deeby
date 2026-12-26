@@ -42,8 +42,6 @@ interface PeopleLinkEntityInterface extends EntityInterface
 {
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface;
 
@@ -51,15 +49,11 @@ interface PeopleLinkEntityInterface extends EntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static;
 
     /**
      * Get associated link.
-     *
-     * @return LinkEntityInterface
      */
     public function getLink(): LinkEntityInterface;
 
@@ -67,8 +61,6 @@ interface PeopleLinkEntityInterface extends EntityInterface
      * Set associated link.
      *
      * @param int|LinkEntityInterface $link Associated link entity or ID
-     *
-     * @return static
      */
     public function setLink(int|LinkEntityInterface $link): static;
 }

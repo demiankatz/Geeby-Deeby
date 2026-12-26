@@ -48,8 +48,6 @@ class CountriesUriService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return CountriesUriEntityInterface
      */
     public function createEntity(): CountriesUriEntityInterface
     {
@@ -62,8 +60,6 @@ class CountriesUriService extends AbstractDbService
      * Get a list of countries for the specified URI.
      *
      * @param string $uri URI
-     *
-     * @return array
      */
     public function getCountriesForURI(string $uri): array
     {
@@ -82,8 +78,6 @@ class CountriesUriService extends AbstractDbService
      * Get a list of URIs for the specified country.
      *
      * @param int|CountryEntityInterface $country Country entity or ID
-     *
-     * @return array
      */
     public function getURIsForCountry(int|CountryEntityInterface $country): array
     {
@@ -101,8 +95,6 @@ class CountriesUriService extends AbstractDbService
      *
      * @param int    $countryId Country ID
      * @param string $uri       URI
-     *
-     * @return ?CountriesUriEntityInterface
      */
     public function getByCountryAndUri(int $countryId, string $uri): ?CountriesUriEntityInterface
     {

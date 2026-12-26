@@ -50,8 +50,6 @@ class ItemsTranslationService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsTranslationEntityInterface
      */
     public function createEntity(): ItemsTranslationEntityInterface
     {
@@ -66,8 +64,6 @@ class ItemsTranslationService extends AbstractDbService
      * @param bool   $includeLang Should we also load language information?
      * @param string $joinField   Name of ItemsTranslation field to join on
      * @param string $whereField  Name of ItemsTranslation field to select on
-     *
-     * @return string
      */
     protected function getTranslationDql(bool $includeLang, string $joinField, string $whereField): string
     {
@@ -91,8 +87,6 @@ class ItemsTranslationService extends AbstractDbService
      *
      * @param int  $itemID      Item ID
      * @param bool $includeLang Should we also load language information?
-     *
-     * @return array
      */
     public function getTranslatedFrom(int $itemID, bool $includeLang = false): array
     {
@@ -107,8 +101,6 @@ class ItemsTranslationService extends AbstractDbService
      *
      * @param int  $itemID      Item ID
      * @param bool $includeLang Should we also load language information?
-     *
-     * @return array
      */
     public function getTranslatedInto(int $itemID, bool $includeLang = false): array
     {
@@ -123,8 +115,6 @@ class ItemsTranslationService extends AbstractDbService
      *
      * @param int|ItemEntityInterface $source     Source item ID or entity
      * @param int|ItemEntityInterface $translated Translated item ID or entity
-     *
-     * @return ?ItemsTranslationEntityInterface
      */
     public function getBySourceItemAndTranslatedItem(
         int|ItemEntityInterface $source,

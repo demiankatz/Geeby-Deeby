@@ -51,8 +51,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -65,8 +63,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
 
     /**
      * Series attribute.
-     *
-     * @var SeriesAttribute
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -79,16 +75,12 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
 
     /**
      * Attribute value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Series_Attribute_Value', type: 'text', length: 16777215, nullable: false)]
     protected string $value;
 
     /**
      * Get associated series.
-     *
-     * @return ?SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -99,8 +91,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface|null $series): static
     {
@@ -116,8 +106,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
 
     /**
      * Get associated attribute.
-     *
-     * @return ?SeriesAttributeEntityInterface
      */
     public function getAttribute(): SeriesAttributeEntityInterface
     {
@@ -128,8 +116,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
      * Set associated attribute.
      *
      * @param int|SeriesAttributeEntityInterface $attribute Associated series entity or ID
-     *
-     * @return static
      */
     public function setAttribute(int|SeriesAttributeEntityInterface|null $attribute): static
     {
@@ -145,8 +131,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
 
     /**
      * Get the value of the attribute.
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -157,8 +141,6 @@ class SeriesAttributesValue extends AbstractEntity implements SeriesAttributesVa
      * Set the value of the attribute.
      *
      * @param string $value New value
-     *
-     * @return static
      */
     public function setValue(string $value): static
     {

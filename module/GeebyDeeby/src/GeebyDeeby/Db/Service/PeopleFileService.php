@@ -50,8 +50,6 @@ class PeopleFileService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PeopleFileEntityInterface
      */
     public function createEntity(): PeopleFileEntityInterface
     {
@@ -64,8 +62,6 @@ class PeopleFileService extends AbstractDbService
      * Get a list of people for the specified file.
      *
      * @param int $fileID File ID
-     *
-     * @return array
      */
     public function getPeopleForFile(int $fileID): array
     {
@@ -80,8 +76,6 @@ class PeopleFileService extends AbstractDbService
      * Get a list of files for the specified person.
      *
      * @param int $personID Person ID
-     *
-     * @return array
      */
     public function getFilesForPerson(int $personID): array
     {
@@ -100,8 +94,6 @@ class PeopleFileService extends AbstractDbService
      *
      * @param int|FileEntityInterface   $file   File ID or entity
      * @param int|PersonEntityInterface $person Person ID or entity
-     *
-     * @return ?PeopleFileEntityInterface
      */
     public function getForFileAndPerson(
         int|FileEntityInterface $file,

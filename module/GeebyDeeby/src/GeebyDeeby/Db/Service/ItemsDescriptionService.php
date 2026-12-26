@@ -46,8 +46,6 @@ class ItemsDescriptionService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsDescriptionEntityInterface
      */
     public function createEntity(): ItemsDescriptionEntityInterface
     {
@@ -76,8 +74,6 @@ class ItemsDescriptionService extends AbstractDbService
      *
      * @param int|ItemEntityInterface $item   Item ID or entity
      * @param string                  $source Source
-     *
-     * @return ?ItemsDescriptionEntityInterface
      */
     public function getByItemAndSource(
         int|ItemEntityInterface $item,

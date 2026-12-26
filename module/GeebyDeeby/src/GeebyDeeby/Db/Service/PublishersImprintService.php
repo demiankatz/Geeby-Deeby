@@ -45,8 +45,6 @@ class PublishersImprintService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PublishersImprintEntityInterface
      */
     public function createEntity(): PublishersImprintEntityInterface
     {
@@ -59,8 +57,6 @@ class PublishersImprintService extends AbstractDbService
      * Get a list of imprints for the specified publisher.
      *
      * @param int $pubID Publisher ID
-     *
-     * @return array
      */
     public function getImprintsForPublisher(int $pubID): array
     {

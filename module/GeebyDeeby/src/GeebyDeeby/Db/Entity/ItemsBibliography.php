@@ -51,8 +51,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
 
     /**
      * Source item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -65,8 +63,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
 
     /**
      * Bibliography item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Bib_Item_ID',
@@ -79,8 +75,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
 
     /**
      * Get the subject item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -91,8 +85,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
      * Set the subject item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -108,8 +100,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
 
     /**
      * Get item about the subject item.
-     *
-     * @return ItemEntityInterface
      */
     public function getBibliographyItem(): ItemEntityInterface
     {
@@ -120,8 +110,6 @@ class ItemsBibliography extends AbstractEntity implements ItemsBibliographyEntit
      * Set item about the subject item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setBibliographyItem(int|ItemEntityInterface $item): static
     {

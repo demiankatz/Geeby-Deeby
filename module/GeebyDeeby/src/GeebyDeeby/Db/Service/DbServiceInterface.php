@@ -44,8 +44,6 @@ interface DbServiceInterface
 {
     /**
      * Create an empty entity.
-     *
-     * @return EntityInterface
      */
     public function createEntity(): EntityInterface;
 
@@ -53,8 +51,6 @@ interface DbServiceInterface
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void;
 }

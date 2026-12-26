@@ -46,8 +46,6 @@ class Authority extends AbstractEntity implements AuthorityEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Authority_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Authority extends AbstractEntity implements AuthorityEntityInterface
 
     /**
      * Authority name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Authority_Name', type: 'text', length: 255, nullable: false)]
     protected string $authorityName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Authority extends AbstractEntity implements AuthorityEntityInterface
 
     /**
      * Get the name of the authority.
-     *
-     * @return string
      */
     public function getAuthorityName(): string
     {
@@ -86,8 +78,6 @@ class Authority extends AbstractEntity implements AuthorityEntityInterface
      * Set the name of the authority.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setAuthorityName(string $name): static
     {

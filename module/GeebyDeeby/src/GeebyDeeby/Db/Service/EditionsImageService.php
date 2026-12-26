@@ -50,8 +50,6 @@ class EditionsImageService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsImageEntityInterface
      */
     public function createEntity(): EditionsImageEntityInterface
     {
@@ -64,8 +62,6 @@ class EditionsImageService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?EditionsImageEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsImageEntityInterface
     {
@@ -74,8 +70,6 @@ class EditionsImageService extends AbstractDbService
 
     /**
      * Get a list of thumbnails attached to multiple editions.
-     *
-     * @return array
      */
     public function getDuplicateThumbs(): array
     {
@@ -89,8 +83,6 @@ class EditionsImageService extends AbstractDbService
      * Get edition information matching a particular thumbnail path.
      *
      * @param string $thumb Thumb path
-     *
-     * @return array
      */
     public function getEditionsForThumb(string $thumb): array
     {
@@ -122,8 +114,6 @@ class EditionsImageService extends AbstractDbService
      * Get a list of images for the specified edition (or its immediate parent).
      *
      * @param int $editionID Edition ID
-     *
-     * @return array
      */
     public function getImagesForEditionOrParentEdition(int $editionID): array
     {
@@ -142,8 +132,6 @@ class EditionsImageService extends AbstractDbService
      * Get a list of images for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getImagesForItem(int $itemID): array
     {
@@ -169,8 +157,6 @@ class EditionsImageService extends AbstractDbService
      *
      * @param int  $seriesID        Series ID
      * @param bool $groupByMaterial Should we group results by material type?
-     *
-     * @return array
      */
     public function getImagesForSeries(int $seriesID, bool $groupByMaterial = true): array
     {

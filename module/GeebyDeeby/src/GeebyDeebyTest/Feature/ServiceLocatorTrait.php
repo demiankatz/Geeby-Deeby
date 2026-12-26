@@ -51,8 +51,6 @@ trait ServiceLocatorTrait
 
     /**
      * Get the service locator.
-     *
-     * @return ServiceLocatorInterface
      */
     protected function getServiceLocator(): ServiceLocatorInterface
     {

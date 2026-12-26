@@ -65,8 +65,6 @@ class IconButton
      * @param string $action          Javascript for button to execute
      * @param string $label           Screen reader label
      * @param array  $extraAttributes Extra attributes to include in button tag
-     *
-     * @return string
      */
     public function __invoke(string $type, string $action, string $label, array $extraAttributes = []): string
     {

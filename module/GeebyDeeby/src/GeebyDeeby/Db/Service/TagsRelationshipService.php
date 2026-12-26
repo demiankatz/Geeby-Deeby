@@ -47,8 +47,6 @@ class TagsRelationshipService extends AbstractDbService
 
     /**
      * Create an empty entity.
-     *
-     * @return TagsRelationshipEntityInterface
      */
     public function createEntity(): TagsRelationshipEntityInterface
     {
@@ -59,8 +57,6 @@ class TagsRelationshipService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?TagsRelationshipEntityInterface
      */
     public function getByPrimaryKey(int $id): ?TagsRelationshipEntityInterface
     {
@@ -71,8 +67,6 @@ class TagsRelationshipService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param TagsRelationshipEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(TagsRelationshipEntityInterface $entity): ?string
     {

@@ -48,8 +48,6 @@ class TagsUriService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return TagsUriEntityInterface
      */
     public function createEntity(): TagsUriEntityInterface
     {
@@ -62,8 +60,6 @@ class TagsUriService extends AbstractDbService
      * Get a list of tags for the specified URI.
      *
      * @param string $uri URI
-     *
-     * @return array
      */
     public function getTagsForURI(string $uri): array
     {
@@ -82,8 +78,6 @@ class TagsUriService extends AbstractDbService
      * Get a list of URIs for the specified tag.
      *
      * @param int|TagEntityInterface $tag Tag entity or ID
-     *
-     * @return array
      */
     public function getURIsForTag(int|TagEntityInterface $tag): array
     {
@@ -101,8 +95,6 @@ class TagsUriService extends AbstractDbService
      *
      * @param int    $tagId Tag ID
      * @param string $uri   URI
-     *
-     * @return ?TagsUriEntityInterface
      */
     public function getByTagAndUri(int $tagId, string $uri): ?TagsUriEntityInterface
     {

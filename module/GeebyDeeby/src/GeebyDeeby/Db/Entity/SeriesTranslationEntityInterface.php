@@ -42,8 +42,6 @@ interface SeriesTranslationEntityInterface extends EntityInterface
 {
     /**
      * Get source series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSourceSeries(): SeriesEntityInterface;
 
@@ -51,15 +49,11 @@ interface SeriesTranslationEntityInterface extends EntityInterface
      * Set source series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSourceSeries(int|SeriesEntityInterface $series): static;
 
     /**
      * Get translated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getTranslatedSeries(): SeriesEntityInterface;
 
@@ -67,8 +61,6 @@ interface SeriesTranslationEntityInterface extends EntityInterface
      * Set translated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setTranslatedSeries(int|SeriesEntityInterface $series): static;
 }

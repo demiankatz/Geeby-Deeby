@@ -42,8 +42,6 @@ interface SeriesCategoryEntityInterface extends EntityInterface
 {
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface;
 
@@ -51,15 +49,11 @@ interface SeriesCategoryEntityInterface extends EntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static;
 
     /**
      * Get associated category.
-     *
-     * @return CategoryEntityInterface
      */
     public function getCategory(): CategoryEntityInterface;
 
@@ -67,8 +61,6 @@ interface SeriesCategoryEntityInterface extends EntityInterface
      * Set associated category.
      *
      * @param int|CategoryEntityInterface $category Associated category entity or ID
-     *
-     * @return static
      */
     public function setCategory(int|CategoryEntityInterface $category): static;
 }

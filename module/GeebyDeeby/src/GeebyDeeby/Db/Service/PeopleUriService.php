@@ -48,8 +48,6 @@ class PeopleUriService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PeopleUriEntityInterface
      */
     public function createEntity(): PeopleUriEntityInterface
     {
@@ -62,8 +60,6 @@ class PeopleUriService extends AbstractDbService
      * Get a list of people for the specified URI.
      *
      * @param string $uri URI
-     *
-     * @return array
      */
     public function getPeopleForURI(string $uri): array
     {
@@ -82,8 +78,6 @@ class PeopleUriService extends AbstractDbService
      * Get a list of URIs for the specified person.
      *
      * @param int|PersonEntityInterface $person Person entity or ID
-     *
-     * @return array
      */
     public function getURIsForPerson(int|PersonEntityInterface $person): array
     {
@@ -101,8 +95,6 @@ class PeopleUriService extends AbstractDbService
      *
      * @param int    $personId Person ID
      * @param string $uri      URI
-     *
-     * @return ?PeopleUriEntityInterface
      */
     public function getByPersonAndUri(int $personId, string $uri): ?PeopleUriEntityInterface
     {
@@ -117,8 +109,6 @@ class PeopleUriService extends AbstractDbService
      * Get a list of people joined with URIs.
      *
      * @param ?string $startFrom Start retrieving with this last name (null to start at beginning)
-     *
-     * @return array
      */
     public function getPeopleWithURIs(?string $startFrom = null): array
     {

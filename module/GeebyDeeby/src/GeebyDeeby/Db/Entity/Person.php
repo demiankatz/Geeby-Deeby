@@ -50,8 +50,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Person_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -60,40 +58,30 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * First name.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'First_Name', type: 'text', length: 255, nullable: true)]
     protected ?string $firstName;
 
     /**
      * Last name.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Last_Name', type: 'text', length: 255, nullable: true)]
     protected ?string $lastName;
 
     /**
      * Extra details.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Extra_Details', type: 'text', length: 255, nullable: true)]
     protected ?string $extraDetails;
 
     /**
      * Biography.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Biography', type: 'text', length: 65535, nullable: true)]
     protected ?string $biography;
 
     /**
      * Authority source.
-     *
-     * @var ?Authority
      */
     #[ORM\JoinColumn(
         name: 'Authority_ID',
@@ -106,8 +94,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -116,8 +102,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {
@@ -127,8 +111,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get first name.
-     *
-     * @return string
      */
     public function getFirstName(): string
     {
@@ -139,8 +121,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
      * Set first name.
      *
      * @param string $name New value
-     *
-     * @return static
      */
     public function setFirstName(string $name): static
     {
@@ -150,8 +130,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get last name.
-     *
-     * @return string
      */
     public function getLastName(): string
     {
@@ -162,8 +140,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
      * Set last name.
      *
      * @param string $name New value
-     *
-     * @return static
      */
     public function setLastName(string $name): static
     {
@@ -173,8 +149,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get extra details.
-     *
-     * @return string
      */
     public function getExtraDetails(): string
     {
@@ -185,8 +159,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
      * Set extra details.
      *
      * @param string $details New value
-     *
-     * @return static
      */
     public function setExtraDetails(string $details): static
     {
@@ -196,8 +168,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get biography.
-     *
-     * @return string
      */
     public function getBiography(): string
     {
@@ -208,8 +178,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
      * Set biography.
      *
      * @param string $bio New value
-     *
-     * @return static
      */
     public function setBiography(string $bio): static
     {
@@ -219,8 +187,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
 
     /**
      * Get associated authority (if any).
-     *
-     * @return ?AuthorityEntityInterface
      */
     public function getAuthority(): ?AuthorityEntityInterface
     {
@@ -231,8 +197,6 @@ class Person extends AbstractEntity implements PersonEntityInterface
      * Set associated authority.
      *
      * @param null|int|AuthorityEntityInterface $authority Associated authority entity or ID, or null
-     *
-     * @return static
      */
     public function setAuthority(null|int|AuthorityEntityInterface $authority): static
     {

@@ -71,8 +71,6 @@ class FormatReleaseDate
      *
      * @param array|EditionsReleaseDateEntityInterface $date        Date information
      * @param bool                                     $showEdition Show edition information
-     *
-     * @return string
      */
     public function __invoke(array|EditionsReleaseDateEntityInterface $date, bool $showEdition = false): string
     {

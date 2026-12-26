@@ -42,8 +42,6 @@ interface EditionsAttributesValueEntityInterface extends EntityInterface
 {
     /**
      * Get associated edition.
-     *
-     * @return EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface;
 
@@ -51,15 +49,11 @@ interface EditionsAttributesValueEntityInterface extends EntityInterface
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface $edition): static;
 
     /**
      * Get associated attribute.
-     *
-     * @return EditionsAttributeEntityInterface
      */
     public function getAttribute(): EditionsAttributeEntityInterface;
 
@@ -67,15 +61,11 @@ interface EditionsAttributesValueEntityInterface extends EntityInterface
      * Set associated attribute.
      *
      * @param int|EditionsAttributeEntityInterface $attribute Associated attribute entity or ID
-     *
-     * @return static
      */
     public function setAttribute(int|EditionsAttributeEntityInterface $attribute): static;
 
     /**
      * Get the value of the attribute.
-     *
-     * @return string
      */
     public function getValue(): string;
 
@@ -83,8 +73,6 @@ interface EditionsAttributesValueEntityInterface extends EntityInterface
      * Set the value of the attribute.
      *
      * @param string $value New value
-     *
-     * @return static
      */
     public function setValue(string $value): static;
 }

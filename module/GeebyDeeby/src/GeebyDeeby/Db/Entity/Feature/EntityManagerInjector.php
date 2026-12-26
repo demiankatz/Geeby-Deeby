@@ -51,8 +51,6 @@ class EntityManagerInjector
      *
      * @param AbstractEntity    $entity Entity to populate
      * @param PostLoadEventArgs $args   Event arguments
-     *
-     * @return void
      */
     public function postLoad(AbstractEntity $entity, PostLoadEventArgs $args): void
     {

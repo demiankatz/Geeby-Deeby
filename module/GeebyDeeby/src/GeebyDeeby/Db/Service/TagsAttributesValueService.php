@@ -47,8 +47,6 @@ class TagsAttributesValueService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return TagsAttributesValueEntityInterface
      */
     public function createEntity(): TagsAttributesValueEntityInterface
     {
@@ -61,8 +59,6 @@ class TagsAttributesValueService extends AbstractDbService
      * Get a list of attributes for the specified tag.
      *
      * @param int $tagID Tag ID
-     *
-     * @return array
      */
     public function getAttributesForTag(int $tagID): array
     {
@@ -81,8 +77,6 @@ class TagsAttributesValueService extends AbstractDbService
      * Delete existing attributes associated with the provided tag.
      *
      * @param int|TagEntityInterface $tag Tag entity or ID
-     *
-     * @return void
      */
     public function deleteByTag(int|TagEntityInterface $tag): void
     {

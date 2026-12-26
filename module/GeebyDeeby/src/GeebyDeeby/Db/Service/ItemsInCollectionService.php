@@ -49,8 +49,6 @@ class ItemsInCollectionService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsInCollectionEntityInterface
      */
     public function createEntity(): ItemsInCollectionEntityInterface
     {
@@ -61,8 +59,6 @@ class ItemsInCollectionService extends AbstractDbService
 
     /**
      * Get a list of all collections.
-     *
-     * @return array
      */
     public function getAllCollections(): array
     {
@@ -78,8 +74,6 @@ class ItemsInCollectionService extends AbstractDbService
      * Get a list of collections for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getCollectionsForItem(int $itemID): array
     {
@@ -99,8 +93,6 @@ class ItemsInCollectionService extends AbstractDbService
      * Get a list of items for the specified collection.
      *
      * @param int $collectionID Item ID
-     *
-     * @return array
      */
     public function getItemsForCollection(int $collectionID): array
     {
@@ -120,8 +112,6 @@ class ItemsInCollectionService extends AbstractDbService
      * Delete all of the contents of the specified collection.
      *
      * @param int $collectionId ID of item representing collection
-     *
-     * @return void
      */
     public function deleteCollection(int $collectionId): void
     {
@@ -137,8 +127,6 @@ class ItemsInCollectionService extends AbstractDbService
      * @param int|ItemEntityInterface $collection Container item ID or entity
      * @param int|ItemEntityInterface $item       Contained item ID or entity
      * @param ?int                    $pos        Position to match (null for first match of $collection + $item)
-     *
-     * @return ?ItemsInCollectionEntityInterface
      */
     public function getByCollectionItemAndItemAndPosition(
         int|ItemEntityInterface $collection,

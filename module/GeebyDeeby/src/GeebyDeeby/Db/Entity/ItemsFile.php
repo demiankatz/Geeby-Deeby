@@ -51,8 +51,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -65,8 +63,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
 
     /**
      * File.
-     *
-     * @var File
      */
     #[ORM\JoinColumn(
         name: 'File_ID',
@@ -79,8 +75,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -91,8 +85,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -108,8 +100,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
 
     /**
      * Get associated file.
-     *
-     * @return FileEntityInterface
      */
     public function getFile(): FileEntityInterface
     {
@@ -120,8 +110,6 @@ class ItemsFile extends AbstractEntity implements ItemsFileEntityInterface
      * Set associated file.
      *
      * @param int|FileEntityInterface $file Associated file entity or ID
-     *
-     * @return static
      */
     public function setFile(int|FileEntityInterface $file): static
     {

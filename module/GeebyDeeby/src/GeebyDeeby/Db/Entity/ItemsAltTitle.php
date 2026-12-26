@@ -51,8 +51,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', nullable: false)]
     #[ORM\Id]
@@ -61,16 +59,12 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Item alternate name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Item_AltName', type: 'text', length: 65535, nullable: false)]
     protected string $altName;
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -83,8 +77,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -97,8 +89,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +97,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Get the alternate name associated with the item.
-     *
-     * @return string
      */
     public function getAltName(): string
     {
@@ -119,8 +107,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
      * Set the alternate name associated with the item.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setAltName(string $name): static
     {
@@ -130,8 +116,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -142,8 +126,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -159,8 +141,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -171,8 +151,6 @@ class ItemsAltTitle extends AbstractEntity implements ItemsAltTitleEntityInterfa
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

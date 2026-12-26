@@ -62,8 +62,6 @@ abstract class AbstractDbService implements DbServiceInterface
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void
     {
@@ -74,8 +72,6 @@ abstract class AbstractDbService implements DbServiceInterface
      * Delete an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function deleteEntity(EntityInterface $entity): void
     {

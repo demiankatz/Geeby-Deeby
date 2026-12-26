@@ -48,8 +48,6 @@ class ItemsAdaptationService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsAdaptationEntityInterface
      */
     public function createEntity(): ItemsAdaptationEntityInterface
     {
@@ -62,8 +60,6 @@ class ItemsAdaptationService extends AbstractDbService
      * Get a list of items adapted from the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getAdaptedFrom(int $itemID): array
     {
@@ -83,8 +79,6 @@ class ItemsAdaptationService extends AbstractDbService
      * Get a list of items adapted into the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getAdaptedInto(int $itemID): array
     {
@@ -105,8 +99,6 @@ class ItemsAdaptationService extends AbstractDbService
      *
      * @param int|ItemEntityInterface $source  Source item ID or entity
      * @param int|ItemEntityInterface $adapted Adapted item ID or entity
-     *
-     * @return ?ItemsAdaptationEntityInterface
      */
     public function getBySourceItemAndAdaptedItem(
         int|ItemEntityInterface $source,

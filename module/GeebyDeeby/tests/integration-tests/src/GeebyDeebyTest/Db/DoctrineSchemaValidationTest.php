@@ -27,6 +27,8 @@
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
 
+declare(strict_types=1);
+
 namespace GeebyDeebyTest\Db;
 
 use Doctrine\ORM\EntityManager;
@@ -50,8 +52,6 @@ final class DoctrineSchemaValidationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -64,8 +64,6 @@ final class DoctrineSchemaValidationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test schema validation.
-     *
-     * @return void
      */
     public function testSchemaValidation(): void
     {

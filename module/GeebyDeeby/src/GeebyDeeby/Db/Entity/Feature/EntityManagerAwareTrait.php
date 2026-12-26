@@ -45,15 +45,11 @@ trait EntityManagerAwareTrait
 {
     /**
      * Entity manager.
-     *
-     * @var ?EntityManager
      */
     protected ?EntityManager $entityManager = null;
 
     /**
      * Get the entity manager.
-     *
-     * @return EntityManager
      */
     public function getEntityManager(): EntityManager
     {
@@ -67,8 +63,6 @@ trait EntityManagerAwareTrait
      * Set the entity manager.
      *
      * @param EntityManager $entityManager Entity manager
-     *
-     * @return static
      */
     public function setEntityManager(EntityManager $entityManager): static
     {

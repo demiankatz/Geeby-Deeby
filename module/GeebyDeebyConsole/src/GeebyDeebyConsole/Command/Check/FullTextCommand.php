@@ -112,8 +112,6 @@ class FullTextCommand extends Command
      *
      * @param int    $id  Sequence ID of full text URL
      * @param string $url New URL
-     *
-     * @return void
      */
     protected function updateUrl(int $id, string $url): void
     {

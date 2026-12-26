@@ -27,6 +27,8 @@
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
+declare(strict_types=1);
+
 namespace GeebyDeebyTest\Mink;
 
 use Behat\Mink\Element\Element;
@@ -47,7 +49,7 @@ use function is_string;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class IntegrationTest extends MinkTestCase
+final class IntegrationTest extends MinkTestCase
 {
     use ServiceLocatorTrait;
 
@@ -59,8 +61,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $linkText        Text of link to click on resulting page (null to skip clicking)
      * @param ?int   $containerIndex  Index of paragraph containing link (null to search whole page)
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     protected function assertPageContent(
         string $expectedMessage,
@@ -84,8 +84,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $expectedMessage Expected RDF content
      * @param string $path            URL path to visit initially.
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     protected function assertRdfContent(
         string $expectedMessage,
@@ -146,8 +144,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $expectedMessage Expected message on resulting page
      * @param ?int   $containerIndex  Index of paragraph containing link (null to search whole page)
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emptyDatabaseProvider')]
     public function testEmptyDatabase(
@@ -165,8 +161,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $username User to approve
      * @param ?int   $groupId  Group to apply (null for no group)
      * @param ?int   $personId Person ID to link
-     *
-     * @return void
      */
     protected function approveUserWithDirectDatabaseAccess(
         string $username,
@@ -203,8 +197,6 @@ class IntegrationTest extends MinkTestCase
      * @param string  $username Username to create
      * @param string  $password Password of new user
      * @param ?string $email    Email address of user (null for none)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('createUserProvider')]
     public function testCreateUser(string $username, string $password = 'password', ?string $email = null): void
@@ -241,8 +233,6 @@ class IntegrationTest extends MinkTestCase
      *
      * @param string $username User to approve
      * @param ?int   $group    Group to assign user to (null for none)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCreateUser')]
     #[\PHPUnit\Framework\Attributes\DataProvider('userApprovalProvider')]
@@ -274,8 +264,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test that an admin can approve a pending user.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testUserApproval')]
     public function testUserApprovalByAdmin(): void
@@ -307,8 +295,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test that an admin can delete a user.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testUserApprovalByAdmin')]
     public function testDeleteUser(): void
@@ -787,7 +773,6 @@ class IntegrationTest extends MinkTestCase
      * @param string             $expectedLink      Link text we expect to find in the list
      * @param ?int               $expectedLinkCount Expected count of links (or null to skip check)
      *
-     * @return void
      * @throws \Exception
      */
     protected function assertLinkListIsCorrect(
@@ -813,8 +798,6 @@ class IntegrationTest extends MinkTestCase
      * @param string  $listSelector      Selector for container listing all values
      * @param ?string $expectedDisplay   Expected display value for created item (null defaults to first $data element)
      * @param int     $expectedLinkCount Expected number of links in container after item creation
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testUserApproval')]
     #[\PHPUnit\Framework\Attributes\DataProvider('populateDataProvider')]
@@ -837,8 +820,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test linking categories to a series.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     public function testCategoryLinking(): void
@@ -852,8 +833,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test creating container items using volume/number numbering.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     public function testBuildingIssues(): void
@@ -885,8 +864,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test inserting articles into container items.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBuildingIssues')]
     public function testBuildingArticles(): void
@@ -1032,8 +1009,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $listSelector    Selector for container listing all values
      * @param string $expectedDisplay Expected display value for edited item
      * @param bool   $inModal         Do we expect the edit screen to be in a modal?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     #[\PHPUnit\Framework\Attributes\DataProvider('editExistingDataProvider')]
@@ -1076,8 +1051,6 @@ class IntegrationTest extends MinkTestCase
      * Test setting custom attributes.
      *
      * @param string $type Type of item to set attributes on
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     #[\PHPUnit\Framework\Attributes\DataProvider('setAttributesProvider')]
@@ -1108,8 +1081,6 @@ class IntegrationTest extends MinkTestCase
      *
      * @param int  $type  Expected default material type ID.
      * @param bool $logIn Do we need to log in?
-     *
-     * @return void
      */
     protected function assertDefaultMaterialType(int $type, bool $logIn = false): void
     {
@@ -1123,8 +1094,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting a default material type.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEditExistingData')]
     public function testSetDefaultMaterialType(): void
@@ -1168,8 +1137,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $path            URL path to check
      * @param string $expectedMessage Content expected on page
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     #[\PHPUnit\Framework\Attributes\DataProvider('emptyLinkListsProvider')]
@@ -1570,8 +1537,6 @@ class IntegrationTest extends MinkTestCase
      * @param Element $page     Page containing container
      * @param string  $selector Selector containing text to check
      * @param ?string $regex    Regular expression to match (or null to skip check)
-     *
-     * @return void
      */
     protected function assertOptionalRegexInContainer(Element $page, string $selector, ?string $regex): void
     {
@@ -1619,8 +1584,6 @@ class IntegrationTest extends MinkTestCase
      * @param ?string $beforeContainerRegex Regular expression to check in container before linking data (null to skip)
      * @param ?string $afterContainerRegex  Regular expression to check in container after linking data (null to skip)
      * @param string  $submitSelector       Selector for submit button
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBuildingArticles')]
     #[\PHPUnit\Framework\Attributes\Depends('testSetDefaultMaterialType')]
@@ -1666,8 +1629,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test adding an extent to an edition.
-     *
-     * @return void
      */
     public function testSetExtentInParent(): void
     {
@@ -1680,8 +1641,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test copying an edition (including children for completeness).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     public function testCopyEdition(): void
@@ -1699,8 +1658,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting up a regular date and the special "unpublished" date on two editions of the same item.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCopyEdition')]
     public function testUnpublishedDateBehavior(): void
@@ -1730,8 +1687,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting custom full text link attributes.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     public function testSetFullTextAttributes(): void
@@ -1749,8 +1704,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting a creator citation.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     public function testSetCreatorCitation(): void
@@ -1805,8 +1758,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $type     Suggestion type
      * @param string $query    Query
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     #[\PHPUnit\Framework\Attributes\DataProvider('suggestionsProvider')]
@@ -1824,7 +1775,6 @@ class IntegrationTest extends MinkTestCase
      * @param TraversableElement $page     Page being examined
      * @param string             $expected Expected control text
      *
-     * @return void
      * @throws \Exception
      */
     protected function assertControls(TraversableElement $page, string $expected): void
@@ -1851,8 +1801,6 @@ class IntegrationTest extends MinkTestCase
      *
      * @param string $subPage          Subpage of item page to test.
      * @param string $controlsSelector Selector for button bar to use for testing.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('collectionBehaviorProvider')]
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
@@ -1887,8 +1835,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting up collections for two different users to facilitate a potential trade.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     public function testSettingUpPotentialTrade(): void
@@ -1916,8 +1862,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test submitting an item review.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     public function testReviewSubmission(): void
@@ -1945,8 +1889,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test approving an item review.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testReviewSubmission')]
     public function testReviewApproval(): void
@@ -1968,8 +1910,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test submitting a series comment.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
     public function testCommentSubmission(): void
@@ -1997,8 +1937,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test approving a series comment.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCommentSubmission')]
     public function testCommentApproval(): void
@@ -2020,8 +1958,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting the advanced publisher controls.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     public function testSetPublisherDetails(): void
@@ -2043,8 +1979,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test setting a preferred publisher on an edition.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSetPublisherDetails')]
     public function testSetPreferredPublisher(): void
@@ -2384,8 +2318,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $path            URL path to check
      * @param string $expectedMessage Content expected on page
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSetPreferredPublisher')]
     #[\PHPUnit\Framework\Attributes\Depends('testReviewApproval')]
@@ -2464,8 +2396,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $path            URL path to check
      * @param string $expectedContent Expected RDF content
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulatedRecords')]
     #[\PHPUnit\Framework\Attributes\DataProvider('populatedRecordsRdfProvider')]
@@ -2523,8 +2453,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $query               Search query
      * @param string $expected            Expected results
      * @param string $expectedWithCredits Expected results with credits enabled (null to skip credit check)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     #[\PHPUnit\Framework\Attributes\DataProvider('searchProvider')]
@@ -2561,8 +2489,6 @@ class IntegrationTest extends MinkTestCase
      *
      * @param int     $personId           ID of person to check
      * @param ?string $firstExpectedTitle First expected title on full text list (null for none expected)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('personFullTextProvider')]
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
@@ -2668,8 +2594,6 @@ class IntegrationTest extends MinkTestCase
      * @param string $expectedMessage Expected message on resulting page
      * @param ?int   $containerIndex  Index of paragraph containing link (null to search whole page)
      * @param bool   $regExMatch      Should we do a string match (false), or a regex match (true)?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('populatedDatabaseProvider')]
     #[\PHPUnit\Framework\Attributes\Depends('testSetAttributes')]
@@ -2719,8 +2643,6 @@ class IntegrationTest extends MinkTestCase
      *
      * @param int    $seriesId Series to check
      * @param string $expected Expected page content
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('seriesCheckPageProvider')]
     #[\PHPUnit\Framework\Attributes\Depends('testBuildingArticles')]
@@ -2732,8 +2654,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test self-service account editing.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testUserApproval')]
     public function testUserAccountManipulation(): void
@@ -2784,8 +2704,6 @@ class IntegrationTest extends MinkTestCase
 
     /**
      * Test preferred title behavior.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testLinkCreation')]
     public function testPreferredTitles(): void
@@ -2859,8 +2777,6 @@ class IntegrationTest extends MinkTestCase
      *
      * @param string $path            URL path to check
      * @param string $expectedMessage Content expected on page
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPopulatedRecords')]
     #[\PHPUnit\Framework\Attributes\DataProvider('cleanupTaskProvider')]

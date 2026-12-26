@@ -42,8 +42,6 @@ interface EditionsReleaseDateEntityInterface extends EntityInterface
 {
     /**
      * Get associated edition.
-     *
-     * @return EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface;
 
@@ -51,15 +49,11 @@ interface EditionsReleaseDateEntityInterface extends EntityInterface
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface $edition): static;
 
     /**
      * Get year (or -1 for unpublished).
-     *
-     * @return int
      */
     public function getYear(): int;
 
@@ -67,15 +61,11 @@ interface EditionsReleaseDateEntityInterface extends EntityInterface
      * Set year.
      *
      * @param int $year Year (or -1 for unpublished)
-     *
-     * @return static
      */
     public function setYear(int $year): static;
 
     /**
      * Get month (or 0 for unspecified).
-     *
-     * @return int
      */
     public function getMonth(): int;
 
@@ -83,15 +73,11 @@ interface EditionsReleaseDateEntityInterface extends EntityInterface
      * Set month.
      *
      * @param int $month Month (or 0 for unspecified)
-     *
-     * @return static
      */
     public function setMonth(int $month): static;
 
     /**
      * Get day (or 0 for unspecified).
-     *
-     * @return int
      */
     public function getDay(): int;
 
@@ -99,15 +85,11 @@ interface EditionsReleaseDateEntityInterface extends EntityInterface
      * Set day.
      *
      * @param int $day Day (or 0 for unspecified)
-     *
-     * @return static
      */
     public function setDay(int $day): static;
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface;
 
@@ -115,8 +97,6 @@ interface EditionsReleaseDateEntityInterface extends EntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static;
 }

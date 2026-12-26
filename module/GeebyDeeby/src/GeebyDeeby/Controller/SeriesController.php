@@ -92,8 +92,6 @@ class SeriesController extends AbstractBase
      * Process the raw item stats retrieved from the database.
      *
      * @param array $results Raw stats
-     *
-     * @return array
      */
     protected function analyzeItemStats(array $results): array
     {
@@ -521,8 +519,6 @@ class SeriesController extends AbstractBase
 
     /**
      * New series action.
-     *
-     * @return ViewModel
      */
     public function newAction(): ViewModel
     {

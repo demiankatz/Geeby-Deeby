@@ -48,8 +48,6 @@ class ItemsAltTitleService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsAltTitleEntityInterface
      */
     public function createEntity(): ItemsAltTitleEntityInterface
     {
@@ -62,8 +60,6 @@ class ItemsAltTitleService extends AbstractDbService
      * Get a list of alternate titles for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getAltTitles(int $itemID): array
     {
@@ -80,8 +76,6 @@ class ItemsAltTitleService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?ItemsAltTitleEntityInterface
      */
     public function getByPrimaryKey(int $id): ?ItemsAltTitleEntityInterface
     {
@@ -92,8 +86,6 @@ class ItemsAltTitleService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {
@@ -111,8 +103,6 @@ class ItemsAltTitleService extends AbstractDbService
      *
      * @param int    $itemId Item ID
      * @param string $altId  Alt title sequence ID
-     *
-     * @return ?ItemsAltTitleEntityInterface
      */
     public function getByItemAndId(int $itemId, string $altId): ?ItemsAltTitleEntityInterface
     {
@@ -128,8 +118,6 @@ class ItemsAltTitleService extends AbstractDbService
      *
      * @param int|ItemEntityInterface $item  Item entity or ID
      * @param string                  $title Alt title
-     *
-     * @return ?ItemsAltTitleEntityInterface
      */
     public function getByItemAndTitle(int|ItemEntityInterface $item, string $title): ?ItemsAltTitleEntityInterface
     {

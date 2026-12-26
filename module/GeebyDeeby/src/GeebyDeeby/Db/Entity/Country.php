@@ -46,8 +46,6 @@ class Country extends AbstractEntity implements CountryEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Country_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Country extends AbstractEntity implements CountryEntityInterface
 
     /**
      * Country name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Country_Name', type: 'text', length: 255, nullable: false)]
     protected string $countryName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Country extends AbstractEntity implements CountryEntityInterface
 
     /**
      * Get the name of the country.
-     *
-     * @return string
      */
     public function getCountryName(): string
     {
@@ -86,8 +78,6 @@ class Country extends AbstractEntity implements CountryEntityInterface
      * Set the name of the country.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setCountryName(string $name): static
     {

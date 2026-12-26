@@ -46,8 +46,6 @@ class Citation extends AbstractEntity implements CitationEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Citation_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Citation extends AbstractEntity implements CitationEntityInterface
 
     /**
      * Citation name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Citation', type: 'text', length: 65535, nullable: false)]
     protected string $citationName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Citation extends AbstractEntity implements CitationEntityInterface
 
     /**
      * Get the name of the citation.
-     *
-     * @return string
      */
     public function getCitationName(): string
     {
@@ -86,8 +78,6 @@ class Citation extends AbstractEntity implements CitationEntityInterface
      * Set the name of the citation.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setCitationName(string $name): static
     {

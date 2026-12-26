@@ -53,8 +53,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'User_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -63,40 +61,30 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Username.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Username', type: 'text', length: 255, nullable: false)]
     protected string $username;
 
     /**
      * Password hash.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Password_Hash', type: 'text', length: 255, nullable: false)]
     protected string $passwordHash;
 
     /**
      * Full name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Name', type: 'text', length: 255, nullable: false)]
     protected string $name;
 
     /**
      * Email address.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Address', type: 'text', length: 255, nullable: true)]
     protected ?string $address;
 
     /**
      * Associated person.
-     *
-     * @var ?Person
      */
     #[ORM\JoinColumn(
         name: 'Person_ID',
@@ -109,8 +97,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Associated user group.
-     *
-     * @var ?UserGroup
      */
     #[ORM\JoinColumn(
         name: 'User_Group_ID',
@@ -123,24 +109,18 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Join reason.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Join_Reason', type: 'text', length: 65535, nullable: true, options: ['default' => null])]
     protected ?string $joinReason = null;
 
     /**
      * Last login date/time.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'Last_Login', type: 'datetime', nullable: true)]
     protected ?DateTime $lastLogin = null;
 
     /**
      * Has the user been approved?
-     *
-     * @var Approved
      */
     #[ORM\Column(
         name: 'Approved',
@@ -153,8 +133,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -163,8 +141,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get username.
-     *
-     * @return string
      */
     public function getUsername(): string
     {
@@ -175,8 +151,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set username.
      *
      * @param string $username Username
-     *
-     * @return static
      */
     public function setUsername(string $username): static
     {
@@ -186,8 +160,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get password hash.
-     *
-     * @return string
      */
     public function getPasswordHash(): string
     {
@@ -198,8 +170,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set password hash.
      *
      * @param string $hash Password hash
-     *
-     * @return static
      */
     public function setPasswordHash(string $hash): static
     {
@@ -209,8 +179,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get name.
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -221,8 +189,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set name.
      *
      * @param string $name Name
-     *
-     * @return static
      */
     public function setName(string $name): static
     {
@@ -232,8 +198,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get address.
-     *
-     * @return string
      */
     public function getAddress(): string
     {
@@ -244,8 +208,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set address.
      *
      * @param string $address Address
-     *
-     * @return static
      */
     public function setAddress(string $address): static
     {
@@ -267,8 +229,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface|null $person Associated person entity or ID (null for none)
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface|null $person): static
     {
@@ -296,8 +256,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set associated user group.
      *
      * @param int|UserGroupEntityInterface|null $group Associated user group entity or ID (null for none)
-     *
-     * @return static
      */
     public function setUserGroup(int|UserGroupEntityInterface|null $group): static
     {
@@ -313,8 +271,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get join reason.
-     *
-     * @return string
      */
     public function getJoinReason(): string
     {
@@ -325,8 +281,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set join reason.
      *
      * @param string $reason Join reason
-     *
-     * @return static
      */
     public function setJoinReason(string $reason): static
     {
@@ -336,8 +290,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Get the date and time the user last logged in.
-     *
-     * @return DateTime
      */
     public function getLastLoginDate(): DateTime
     {
@@ -348,8 +300,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set the date and time the user last logged in.
      *
      * @param string|DateTime $date Last login date
-     *
-     * @return static
      */
     public function setLastLoginDate(string|DateTime $date): static
     {
@@ -359,8 +309,6 @@ class User extends AbstractEntity implements UserEntityInterface
 
     /**
      * Is the user approved?
-     *
-     * @return bool
      */
     public function isApproved(): bool
     {
@@ -371,8 +319,6 @@ class User extends AbstractEntity implements UserEntityInterface
      * Set whether the user is approved.
      *
      * @param bool $approved Is the user approved?
-     *
-     * @return static
      */
     public function setIsApproved(bool $approved): static
     {

@@ -51,8 +51,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
 
     /**
      * Person.
-     *
-     * @var Person
      */
     #[ORM\JoinColumn(
         name: 'Person_ID',
@@ -65,8 +63,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
 
     /**
      * Link.
-     *
-     * @var Link
      */
     #[ORM\JoinColumn(
         name: 'Link_ID',
@@ -79,8 +75,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
 
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface
     {
@@ -91,8 +85,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static
     {
@@ -108,8 +100,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
 
     /**
      * Get associated link.
-     *
-     * @return LinkEntityInterface
      */
     public function getLink(): LinkEntityInterface
     {
@@ -120,8 +110,6 @@ class PeopleLink extends AbstractEntity implements PeopleLinkEntityInterface
      * Set associated link.
      *
      * @param int|LinkEntityInterface $link Associated link entity or ID
-     *
-     * @return static
      */
     public function setLink(int|LinkEntityInterface $link): static
     {
