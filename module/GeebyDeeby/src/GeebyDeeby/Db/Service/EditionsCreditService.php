@@ -29,6 +29,7 @@
 
 namespace GeebyDeeby\Db\Service;
 
+use GeebyDeeby\Db\Entity\Authority;
 use GeebyDeeby\Db\Entity\Edition;
 use GeebyDeeby\Db\Entity\EditionEntityInterface;
 use GeebyDeeby\Db\Entity\EditionsCredit;
@@ -171,11 +172,13 @@ class EditionsCreditService extends AbstractDbService
     {
         $dql = 'SELECT ec.position AS Position, n.id AS Note_ID, n.note AS Note, '
             . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate, '
-            . 'p.id AS Person_ID, p.firstName AS First_Name, p.lastName AS Last_Name, p.extraDetails AS Extra_Details '
+            . 'p.id AS Person_ID, p.firstName AS First_Name, p.lastName AS Last_Name, p.extraDetails AS Extra_Details, '
+            . ' pa.id AS Authority_ID '
             . 'FROM ' . EditionsCredit::class . ' ec '
             . 'INNER JOIN ' . Role::class . ' r ON ec.role=r.id '
             . 'LEFT JOIN ' . Note::class . ' n ON ec.note=n.id '
             . 'INNER JOIN ' . Person::class . ' p ON ec.person=p.id '
+            . 'LEFT JOIN ' . Authority::class . ' pa ON p.authority=pa.id '
             . 'WHERE ec.edition = :edition '
             . 'ORDER BY r.roleName, ec.position, p.lastName, p.firstName, p.extraDetails';
         $query = $this->entityManager->createQuery($dql);
