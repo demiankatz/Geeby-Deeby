@@ -65,8 +65,7 @@ class PersonController extends \GeebyDeeby\Controller\PersonController
 
         // Only focus name to real person if the person is known to be real (through
         // cited attributions) or no known pseudonyms are recorded.
-        $isRealPerson = count($view->citations) > 0 || count($view->realNames) == 0;
-        if ($isRealPerson) {
+        if ($isRealPerson = count($view->citations) > 0 || count($view->realNames) == 0) {
             $person = parent::addPrimaryResourceToGraph($graph, $view, $class);
             $person->set('rda:preferredNameForTheAgent', $authName);
             foreach ($view->pseudonyms as $pseudo) {
@@ -80,6 +79,7 @@ class PersonController extends \GeebyDeeby\Controller\PersonController
         $id = $view->person['Person_ID'];
         $uri = $this->getServerUrl('person', ['id' => $id]) . '#name';
         $name = $graph->resource($uri, 'skos:Concept');
+        $person ??= $name;
         if ($isRealPerson) {
             $name->add('foaf:focus', $person);
         }
@@ -90,6 +90,6 @@ class PersonController extends \GeebyDeeby\Controller\PersonController
         }
         $name->set('rdfs:label', $authName);
 
-        return $person ?? $name;
+        return $person;
     }
 }
