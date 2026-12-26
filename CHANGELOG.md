@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file, in reverse 
 ### Fixed
 
 - Added missing authority ID to EditionsCreditService::getCreditsForEdition().
+- Missing edition name labels in publisher summary on item screen.
 
 ## 3.0.4 - 2026-09-30
 
