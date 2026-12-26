@@ -70,7 +70,7 @@ class ItemController extends \GeebyDeeby\Controller\ItemController
         $itemType = $this->getDbService(MaterialTypeService::class)->getByPrimaryKey(
             $view->item['Material_Type_ID']
         );
-        $relationship = ($itemType['Material_Type_Name'] == 'Issue')
+        $relationship = ($itemType->getSingularName() == 'Issue')
             ? 'dime:HasEdition' : 'dime:HasRealizationOfCreativeWork';
         foreach ($view->editions as $edition) {
             $editionUri = $this->getServerUrl('edition', ['id' => $edition['Edition_ID']]);
