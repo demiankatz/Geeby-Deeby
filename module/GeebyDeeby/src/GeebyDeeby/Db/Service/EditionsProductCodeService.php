@@ -46,8 +46,6 @@ class EditionsProductCodeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsProductCodeEntityInterface
      */
     public function createEntity(): EditionsProductCodeEntityInterface
     {
@@ -60,8 +58,6 @@ class EditionsProductCodeService extends AbstractDbService
      * Retrieve a row by its primary key.
      *
      * @param int $id Identifier to retrieve
-     *
-     * @return ?EditionsProductCodeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsProductCodeEntityInterface
     {

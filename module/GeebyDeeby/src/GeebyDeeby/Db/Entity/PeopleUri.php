@@ -51,8 +51,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', options: ['unsigned' => true], nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * Person.
-     *
-     * @var Person
      */
     #[ORM\JoinColumn(name: 'Person_ID', referencedColumnName: 'Person_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Person::class)]
@@ -70,8 +66,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * Predicate.
-     *
-     * @var Predicate
      */
     #[ORM\JoinColumn(name: 'Predicate_ID', referencedColumnName: 'Predicate_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Predicate::class)]
@@ -79,16 +73,12 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * URI.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'URI', type: 'string', length: 2048, nullable: false)]
     protected string $uri;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -97,8 +87,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface
     {
@@ -109,8 +97,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static
     {
@@ -126,8 +112,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface
     {
@@ -138,8 +122,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static
     {
@@ -155,8 +137,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
 
     /**
      * Get the URI associated with the person.
-     *
-     * @return string
      */
     public function getUri(): string
     {
@@ -167,8 +147,6 @@ class PeopleUri extends AbstractEntity implements PeopleUriEntityInterface
      * Set the URI associated with the person.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static
     {

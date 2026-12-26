@@ -46,8 +46,6 @@ class TagType extends AbstractEntity implements TagTypeEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Tag_Type_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class TagType extends AbstractEntity implements TagTypeEntityInterface
 
     /**
      * Tag type name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Tag_Type', type: 'text', length: 255, nullable: false)]
     protected string $tagTypeName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class TagType extends AbstractEntity implements TagTypeEntityInterface
 
     /**
      * Get the name of the tag type.
-     *
-     * @return string
      */
     public function getTagTypeName(): string
     {
@@ -86,8 +78,6 @@ class TagType extends AbstractEntity implements TagTypeEntityInterface
      * Set the name of the tag type.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setTagTypeName(string $name): static
     {

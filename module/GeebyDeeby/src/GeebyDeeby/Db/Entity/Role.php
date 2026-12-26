@@ -46,8 +46,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Role_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Role extends AbstractEntity implements RoleEntityInterface
 
     /**
      * Role name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Role_Name', type: 'text', length: 255, nullable: false)]
     protected string $roleName;
 
     /**
      * Item creator predicate.
-     *
-     * @var ?string
      */
     #[ORM\Column(
         name: 'Item_Creator_Predicate',
@@ -78,8 +72,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
 
     /**
      * Edition credit predicate.
-     *
-     * @var ?string
      */
     #[ORM\Column(
         name: 'Edition_Credit_Predicate',
@@ -92,8 +84,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -102,8 +92,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
 
     /**
      * Get the role name.
-     *
-     * @return string
      */
     public function getRoleName(): string
     {
@@ -114,8 +102,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
      * Set the role name.
      *
      * @param string $role New role name
-     *
-     * @return static
      */
     public function setRoleName(string $role): static
     {
@@ -125,8 +111,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
 
     /**
      * Get the item creator predicate.
-     *
-     * @return string
      */
     public function getItemCreatorPredicate(): string
     {
@@ -137,8 +121,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
      * Set the item creator predicate.
      *
      * @param string $predicate New predicate
-     *
-     * @return static
      */
     public function setItemCreatorPredicate(string $predicate): static
     {
@@ -148,8 +130,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
 
     /**
      * Get the edition credit predicate.
-     *
-     * @return string
      */
     public function getEditionCreditPredicate(): string
     {
@@ -160,8 +140,6 @@ class Role extends AbstractEntity implements RoleEntityInterface
      * Set the edition credit predicate.
      *
      * @param string $predicate New predicate
-     *
-     * @return static
      */
     public function setEditionCreditPredicate(string $predicate): static
     {

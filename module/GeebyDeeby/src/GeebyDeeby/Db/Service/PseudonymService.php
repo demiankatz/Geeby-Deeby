@@ -47,8 +47,6 @@ class PseudonymService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PseudonymEntityInterface
      */
     public function createEntity(): PseudonymEntityInterface
     {
@@ -61,8 +59,6 @@ class PseudonymService extends AbstractDbService
      * Get a list of pseudonyms for a real name.
      *
      * @param int $personID Real person ID
-     *
-     * @return array
      */
     public function getPseudonyms(int $personID): array
     {
@@ -79,8 +75,6 @@ class PseudonymService extends AbstractDbService
      * Get a list of real names for a pseudonym.
      *
      * @param int $personID Pseudonym ID
-     *
-     * @return array
      */
     public function getRealNames(int $personID): array
     {
@@ -97,8 +91,6 @@ class PseudonymService extends AbstractDbService
      * Get a batch of real name information keyed by ID.
      *
      * @param iterable<PersonEntityInterface> $people Collection of people to look up
-     *
-     * @return array
      */
     public function getRealNamesBatch(iterable $people): array
     {
@@ -117,8 +109,6 @@ class PseudonymService extends AbstractDbService
      *
      * @param int|PersonEntityInterface $real   ID or person entity for real person
      * @param int|PersonEntityInterface $pseudo ID or person entity for pseudonym
-     *
-     * @return ?PseudonymEntityInterface
      */
     public function getByRealPersonAndPseudonym(
         int|PersonEntityInterface $real,

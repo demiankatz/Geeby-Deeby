@@ -48,8 +48,6 @@ class SeriesAltTitleService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesAltTitleEntityInterface
      */
     public function createEntity(): SeriesAltTitleEntityInterface
     {
@@ -62,8 +60,6 @@ class SeriesAltTitleService extends AbstractDbService
      * Get a list of alternate titles for the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getAltTitles(int $seriesID): array
     {
@@ -80,8 +76,6 @@ class SeriesAltTitleService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?SeriesAltTitleEntityInterface
      */
     public function getByPrimaryKey(int $id): ?SeriesAltTitleEntityInterface
     {
@@ -92,8 +86,6 @@ class SeriesAltTitleService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {
@@ -111,8 +103,6 @@ class SeriesAltTitleService extends AbstractDbService
      *
      * @param int    $seriesId Series ID
      * @param string $altId    Alt title sequence ID
-     *
-     * @return ?SeriesAltTitleEntityInterface
      */
     public function getBySeriesAndId(int $seriesId, string $altId): ?SeriesAltTitleEntityInterface
     {
@@ -128,8 +118,6 @@ class SeriesAltTitleService extends AbstractDbService
      *
      * @param int|SeriesEntityInterface $series Series ID or entity
      * @param string                    $title  Alt title
-     *
-     * @return ?SeriesAltTitleEntityInterface
      */
     public function getBySeriesAndTitle(
         int|SeriesEntityInterface $series,

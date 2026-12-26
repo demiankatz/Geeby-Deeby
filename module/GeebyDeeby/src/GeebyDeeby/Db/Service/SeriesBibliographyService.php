@@ -50,8 +50,6 @@ class SeriesBibliographyService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesBibliographyEntityInterface
      */
     public function createEntity(): SeriesBibliographyEntityInterface
     {
@@ -64,8 +62,6 @@ class SeriesBibliographyService extends AbstractDbService
      * Get a list of items describing the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getItemsDescribingSeries(int $seriesID): array
     {
@@ -84,8 +80,6 @@ class SeriesBibliographyService extends AbstractDbService
      * Get a list of series described by the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getSeriesDescribedByItem(int $itemID): array
     {

@@ -48,8 +48,6 @@ class CitiesUriService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return CitiesUriEntityInterface
      */
     public function createEntity(): CitiesUriEntityInterface
     {
@@ -62,8 +60,6 @@ class CitiesUriService extends AbstractDbService
      * Get a list of cities for the specified URI.
      *
      * @param string $uri URI
-     *
-     * @return array
      */
     public function getCitiesForURI(string $uri): array
     {
@@ -82,8 +78,6 @@ class CitiesUriService extends AbstractDbService
      * Get a list of URIs for the specified city.
      *
      * @param int|CityEntityInterface $city City entity or ID
-     *
-     * @return array
      */
     public function getURIsForCity(int|CityEntityInterface $city): array
     {
@@ -101,8 +95,6 @@ class CitiesUriService extends AbstractDbService
      *
      * @param int    $cityId City ID
      * @param string $uri    URI
-     *
-     * @return ?CitiesUriEntityInterface
      */
     public function getByCityAndUri(int $cityId, string $uri): ?CitiesUriEntityInterface
     {

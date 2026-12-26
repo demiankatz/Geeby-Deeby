@@ -42,8 +42,6 @@ interface SeriesRelationshipsValueEntityInterface extends EntityInterface
 {
     /**
      * Get subject series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSubject(): SeriesEntityInterface;
 
@@ -51,15 +49,11 @@ interface SeriesRelationshipsValueEntityInterface extends EntityInterface
      * Set subject series.
      *
      * @param int|SeriesEntityInterface $series Subject series entity or ID
-     *
-     * @return static
      */
     public function setSubject(int|SeriesEntityInterface $series): static;
 
     /**
      * Get relationship.
-     *
-     * @return SeriesRelationshipEntityInterface
      */
     public function getRelationship(): SeriesRelationshipEntityInterface;
 
@@ -67,15 +61,11 @@ interface SeriesRelationshipsValueEntityInterface extends EntityInterface
      * Set relationship.
      *
      * @param int|SeriesRelationshipEntityInterface $relationship Relationship entity or ID
-     *
-     * @return static
      */
     public function setRelationship(int|SeriesRelationshipEntityInterface $relationship): static;
 
     /**
      * Get object series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getObject(): SeriesEntityInterface;
 
@@ -83,8 +73,6 @@ interface SeriesRelationshipsValueEntityInterface extends EntityInterface
      * Set object series.
      *
      * @param int|SeriesEntityInterface $series Object series entity or ID
-     *
-     * @return static
      */
     public function setObject(int|SeriesEntityInterface $series): static;
 }

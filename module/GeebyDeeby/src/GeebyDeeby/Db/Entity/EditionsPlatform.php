@@ -51,8 +51,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\JoinColumn(
         name: 'Edition_ID',
@@ -65,8 +63,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
 
     /**
      * Platform.
-     *
-     * @var Platform
      */
     #[ORM\JoinColumn(
         name: 'Platform_ID',
@@ -79,8 +75,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
 
     /**
      * Get associated edition.
-     *
-     * @return EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -91,8 +85,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface $edition): static
     {
@@ -108,8 +100,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
 
     /**
      * Get associated platform.
-     *
-     * @return PlatformEntityInterface
      */
     public function getPlatform(): PlatformEntityInterface
     {
@@ -120,8 +110,6 @@ class EditionsPlatform extends AbstractEntity implements EditionsPlatformEntityI
      * Set associated platform.
      *
      * @param int|PlatformEntityInterface $platform Associated platform entity or ID
-     *
-     * @return static
      */
     public function setPlatform(int|PlatformEntityInterface $platform): static
     {

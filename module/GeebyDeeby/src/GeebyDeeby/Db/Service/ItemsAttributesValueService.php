@@ -47,8 +47,6 @@ class ItemsAttributesValueService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsAttributesValueEntityInterface
      */
     public function createEntity(): ItemsAttributesValueEntityInterface
     {
@@ -61,8 +59,6 @@ class ItemsAttributesValueService extends AbstractDbService
      * Get a list of attributes for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getAttributesForItem(int $itemID): array
     {
@@ -81,8 +77,6 @@ class ItemsAttributesValueService extends AbstractDbService
      * Delete existing attributes associated with the provided item.
      *
      * @param int|ItemEntityInterface $item Item entity or ID
-     *
-     * @return void
      */
     public function deleteByItem(int|ItemEntityInterface $item): void
     {

@@ -51,8 +51,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
 
     /**
      * Real person.
-     *
-     * @var Person
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -65,8 +63,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
 
     /**
      * Pseudonym "person".
-     *
-     * @var Person
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -79,8 +75,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
 
     /**
      * Get associated real person.
-     *
-     * @return PersonEntityInterface
      */
     public function getRealPerson(): PersonEntityInterface
     {
@@ -91,8 +85,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
      * Set associated real person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setRealPerson(int|PersonEntityInterface $person): static
     {
@@ -108,8 +100,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
 
     /**
      * Get associated pseudo-person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPseudoPerson(): PersonEntityInterface
     {
@@ -120,8 +110,6 @@ class Pseudonym extends AbstractEntity implements PseudonymEntityInterface
      * Set associated pseudo-person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPseudoPerson(int|PersonEntityInterface $person): static
     {

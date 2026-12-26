@@ -45,8 +45,6 @@ class CategoryService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return CategoryEntityInterface
      */
     public function createEntity(): CategoryEntityInterface
     {
@@ -57,8 +55,6 @@ class CategoryService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?CategoryEntityInterface
      */
     public function getByPrimaryKey(int $id): ?CategoryEntityInterface
     {
@@ -69,8 +65,6 @@ class CategoryService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param CategoryEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(CategoryEntityInterface $entity): ?string
     {
@@ -94,8 +88,6 @@ class CategoryService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {

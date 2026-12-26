@@ -45,8 +45,6 @@ class EditionsAttributeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsAttributeEntityInterface
      */
     public function createEntity(): EditionsAttributeEntityInterface
     {
@@ -57,8 +55,6 @@ class EditionsAttributeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?EditionsAttributeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsAttributeEntityInterface
     {
@@ -69,8 +65,6 @@ class EditionsAttributeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param EditionsAttributeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(EditionsAttributeEntityInterface $entity): ?string
     {

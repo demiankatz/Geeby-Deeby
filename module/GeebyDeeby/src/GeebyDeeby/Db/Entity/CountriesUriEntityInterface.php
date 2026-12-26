@@ -42,15 +42,11 @@ interface CountriesUriEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated country.
-     *
-     * @return CountryEntityInterface
      */
     public function getCountry(): CountryEntityInterface;
 
@@ -58,15 +54,11 @@ interface CountriesUriEntityInterface extends EntityInterface
      * Set associated country.
      *
      * @param int|CountryEntityInterface $country Associated country entity or ID
-     *
-     * @return static
      */
     public function setCountry(int|CountryEntityInterface $country): static;
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface;
 
@@ -74,15 +66,11 @@ interface CountriesUriEntityInterface extends EntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static;
 
     /**
      * Get the URI associated with the country.
-     *
-     * @return string
      */
     public function getUri(): string;
 
@@ -90,8 +78,6 @@ interface CountriesUriEntityInterface extends EntityInterface
      * Set the URI associated with the country.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static;
 }

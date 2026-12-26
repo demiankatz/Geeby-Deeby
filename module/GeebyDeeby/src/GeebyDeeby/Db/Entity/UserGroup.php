@@ -46,8 +46,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'User_Group_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,8 +54,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Tag type name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Group_Name', type: 'text', length: 255, nullable: false)]
     protected string $groupName;
@@ -88,8 +84,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -98,8 +92,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Get the user group name.
-     *
-     * @return string
      */
     public function getGroupName(): string
     {
@@ -110,8 +102,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
      * Set the user group name.
      *
      * @param string $name New user group name
-     *
-     * @return static
      */
     public function setGroupName(string $name): static
     {
@@ -121,8 +111,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Does the group grant content editor permission?
-     *
-     * @return bool
      */
     public function isContentEditor(): bool
     {
@@ -133,8 +121,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
      * Set whether the group grants content editor permission.
      *
      * @param bool $state New state
-     *
-     * @return static
      */
     public function setIsContentEditor(bool $state): static
     {
@@ -144,8 +130,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Does the group grant user editor permission?
-     *
-     * @return bool
      */
     public function isUserEditor(): bool
     {
@@ -156,8 +140,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
      * Set whether the group grants user editor permission.
      *
      * @param bool $state New state
-     *
-     * @return static
      */
     public function setIsUserEditor(bool $state): static
     {
@@ -167,8 +149,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Does the group grant approver permission?
-     *
-     * @return bool
      */
     public function isApprover(): bool
     {
@@ -179,8 +159,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
      * Set whether the group grants approver permission.
      *
      * @param bool $state New state
-     *
-     * @return static
      */
     public function setIsApprover(bool $state): static
     {
@@ -190,8 +168,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
 
     /**
      * Does the group grant data manager permission?
-     *
-     * @return bool
      */
     public function isDataManager(): bool
     {
@@ -202,8 +178,6 @@ class UserGroup extends AbstractEntity implements UserGroupEntityInterface
      * Set whether the group grants data manager permission.
      *
      * @param bool $state New state
-     *
-     * @return static
      */
     public function setIsDataManager(bool $state): static
     {

@@ -63,8 +63,6 @@ class ItemNotes
      * Display parenthetical notes following an item title.
      *
      * @param array $item Item details
-     *
-     * @return string
      */
     public function __invoke($item): string
     {
@@ -78,7 +76,7 @@ class ItemNotes
         if (!empty($item['Child_Items'])) {
             $parts = array_unique(explode('||', $item['Child_Items']));
             $childNote = '<i>' . ($this->escapeHtmlHelper)(($this->fixTitleHelper)($parts[0])) . '</i>';
-            if (count($parts) == 2) {
+            if (count($parts) === 2) {
                 $childNote .= ' and 1 more item';
             } elseif (count($parts) > 2) {
                 $childNote .= ' and ' . (count($parts) - 1) . ' more items';

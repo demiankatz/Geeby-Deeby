@@ -48,8 +48,6 @@ class ItemsBibliographyService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsBibliographyEntityInterface
      */
     public function createEntity(): ItemsBibliographyEntityInterface
     {
@@ -62,8 +60,6 @@ class ItemsBibliographyService extends AbstractDbService
      * Get a list of items describing the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getItemsDescribingItem(int $itemID): array
     {
@@ -82,8 +78,6 @@ class ItemsBibliographyService extends AbstractDbService
      * Get a list of items described by the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getItemsDescribedByItem(int $itemID): array
     {
@@ -101,8 +95,6 @@ class ItemsBibliographyService extends AbstractDbService
      *
      * @param int|ItemEntityInterface $bib  Bibliography Item ID or entity
      * @param int|ItemEntityInterface $item Subject Item ID or entity
-     *
-     * @return ?ItemsBibliographyEntityInterface
      */
     public function getByBibliographyItemAndItem(
         int|ItemEntityInterface $bib,

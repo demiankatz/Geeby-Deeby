@@ -42,8 +42,6 @@ interface PeopleFileEntityInterface extends EntityInterface
 {
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface;
 
@@ -51,15 +49,11 @@ interface PeopleFileEntityInterface extends EntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static;
 
     /**
      * Get associated file.
-     *
-     * @return FileEntityInterface
      */
     public function getFile(): FileEntityInterface;
 
@@ -67,8 +61,6 @@ interface PeopleFileEntityInterface extends EntityInterface
      * Set associated file.
      *
      * @param int|FileEntityInterface $file Associated file entity or ID
-     *
-     * @return static
      */
     public function setFile(int|FileEntityInterface $file): static;
 }

@@ -53,15 +53,11 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
 {
     /**
      * Map of database field => setter for use by populateFromArray().
-     *
-     * @var array
      */
     protected array $setterMap = [];
 
     /**
      * Return an array representation of the entity.
-     *
-     * @return array
      */
     public function toArray(): array
     {
@@ -92,8 +88,6 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
      * Given an array of database field name => value, populate the entity.
      *
      * @param array $values Values to populate.
-     *
-     * @return static
      */
     public function populateFromArray(array $values): static
     {
@@ -112,8 +106,6 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
 
     /**
      * Get an array of primary key fields for the entity.
-     *
-     * @return array
      */
     public function getPrimaryKeyColumn(): array
     {
@@ -133,13 +125,11 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
 
     /**
      * Get primary key value for the table.
-     *
-     * @return int
      */
     public function getPrimaryKeyValue(): int
     {
         $keyCols = $this->getPrimaryKeyColumn();
-        if (count($keyCols) != 1) {
+        if (count($keyCols) !== 1) {
             throw new \Exception('Unsupported for multi-key tables');
         }
         return $this->offsetGet($keyCols[0]);
@@ -150,8 +140,6 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
      *
      * @param mixed $offset Offset
      * @param mixed $value  Value
-     *
-     * @return void
      */
     public function offsetSet($offset, $value): void
     {
@@ -162,8 +150,6 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
      * Unset the specified offset.
      *
      * @param mixed $offset Offset
-     *
-     * @return void
      */
     public function offsetUnset($offset): void
     {
@@ -174,8 +160,6 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
      * Does the specified offset exist?
      *
      * @param mixed $offset Offset
-     *
-     * @return bool
      */
     public function offsetExists($offset): bool
     {
@@ -186,8 +170,6 @@ abstract class AbstractEntity implements ArrayAccess, EntityInterface
      * Get a value from the specified offset.
      *
      * @param mixed $offset Offset
-     *
-     * @return mixed
      */
     public function offsetGet($offset): mixed
     {

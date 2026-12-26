@@ -46,8 +46,6 @@ class City extends AbstractEntity implements CityEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'City_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class City extends AbstractEntity implements CityEntityInterface
 
     /**
      * City name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'City_Name', type: 'text', length: 255, nullable: false)]
     protected string $cityName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class City extends AbstractEntity implements CityEntityInterface
 
     /**
      * Get the name of the city.
-     *
-     * @return string
      */
     public function getCityName(): string
     {
@@ -86,8 +78,6 @@ class City extends AbstractEntity implements CityEntityInterface
      * Set the name of the city.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setCityName(string $name): static
     {

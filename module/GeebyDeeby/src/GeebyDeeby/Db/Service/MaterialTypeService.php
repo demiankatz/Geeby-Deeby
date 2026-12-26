@@ -45,8 +45,6 @@ class MaterialTypeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return MaterialTypeEntityInterface
      */
     public function createEntity(): MaterialTypeEntityInterface
     {
@@ -57,8 +55,6 @@ class MaterialTypeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?MaterialTypeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?MaterialTypeEntityInterface
     {
@@ -69,8 +65,6 @@ class MaterialTypeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param MaterialTypeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(MaterialTypeEntityInterface $entity): ?string
     {
@@ -94,8 +88,6 @@ class MaterialTypeService extends AbstractDbService
      * Set a material type as the default.
      *
      * @param MaterialTypeEntityInterface $default New default material type
-     *
-     * @return void
      */
     public function setDefaultMaterialType(MaterialTypeEntityInterface $default): void
     {

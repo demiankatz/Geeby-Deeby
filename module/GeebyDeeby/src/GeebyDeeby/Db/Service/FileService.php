@@ -46,8 +46,6 @@ class FileService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return FileEntityInterface
      */
     public function createEntity(): FileEntityInterface
     {
@@ -60,8 +58,6 @@ class FileService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?FileEntityInterface
      */
     public function getByPrimaryKey(int $id): ?FileEntityInterface
     {
@@ -72,8 +68,6 @@ class FileService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param FileEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(FileEntityInterface $entity): ?string
     {
@@ -103,8 +97,6 @@ class FileService extends AbstractDbService
      * all except those in $exclude)
      * @param ?array $exclude Array of file type IDs to exclude from results (null
      * to retrieve everything in $include, or everything if $include is null)
-     *
-     * @return array
      */
     public function getFilesByType(?array $include = null, ?array $exclude = null): array
     {

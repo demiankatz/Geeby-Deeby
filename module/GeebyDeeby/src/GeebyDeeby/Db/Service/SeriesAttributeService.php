@@ -45,8 +45,6 @@ class SeriesAttributeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesAttributeEntityInterface
      */
     public function createEntity(): SeriesAttributeEntityInterface
     {
@@ -57,8 +55,6 @@ class SeriesAttributeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?SeriesAttributeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?SeriesAttributeEntityInterface
     {
@@ -69,8 +65,6 @@ class SeriesAttributeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param SeriesAttributeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(SeriesAttributeEntityInterface $entity): ?string
     {

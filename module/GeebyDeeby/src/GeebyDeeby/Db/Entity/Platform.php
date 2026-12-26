@@ -46,8 +46,6 @@ class Platform extends AbstractEntity implements PlatformEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Platform_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Platform extends AbstractEntity implements PlatformEntityInterface
 
     /**
      * Platform name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Platform', type: 'text', length: 255, nullable: false)]
     protected string $platformName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Platform extends AbstractEntity implements PlatformEntityInterface
 
     /**
      * Get the platform name.
-     *
-     * @return string
      */
     public function getPlatformName(): string
     {
@@ -86,8 +78,6 @@ class Platform extends AbstractEntity implements PlatformEntityInterface
      * Set the platform name.
      *
      * @param string $platform New platform name
-     *
-     * @return static
      */
     public function setPlatformName(string $platform): static
     {

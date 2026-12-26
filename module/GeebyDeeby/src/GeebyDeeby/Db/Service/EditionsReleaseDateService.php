@@ -50,8 +50,6 @@ class EditionsReleaseDateService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsReleaseDateEntityInterface
      */
     public function createEntity(): EditionsReleaseDateEntityInterface
     {
@@ -116,8 +114,6 @@ class EditionsReleaseDateService extends AbstractDbService
 
     /**
      * Get a list of items sorted by publication date.
-     *
-     * @return array
      */
     public function getItemsByYear(): array
     {
@@ -141,8 +137,6 @@ class EditionsReleaseDateService extends AbstractDbService
      * @param int                        $year    Year (or -1 for unpublished)
      * @param int                        $month   Month (or 0 for unspecified)
      * @param int                        $day     Day (or 0 for unspecified)
-     *
-     * @return ?EditionsReleaseDateEntityInterface
      */
     public function getByEditionAndYearAndMonthAndDay(
         int|EditionEntityInterface $edition,

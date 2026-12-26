@@ -51,8 +51,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -65,8 +63,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
 
     /**
      * Link.
-     *
-     * @var Link
      */
     #[ORM\JoinColumn(
         name: 'Link_ID',
@@ -79,8 +75,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -91,8 +85,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -108,8 +100,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
 
     /**
      * Get associated link.
-     *
-     * @return LinkEntityInterface
      */
     public function getLink(): LinkEntityInterface
     {
@@ -120,8 +110,6 @@ class ItemsLink extends AbstractEntity implements ItemsLinkEntityInterface
      * Set associated link.
      *
      * @param int|LinkEntityInterface $link Associated link entity or ID
-     *
-     * @return static
      */
     public function setLink(int|LinkEntityInterface $link): static
     {

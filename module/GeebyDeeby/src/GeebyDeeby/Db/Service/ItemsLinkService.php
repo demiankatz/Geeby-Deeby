@@ -49,8 +49,6 @@ class ItemsLinkService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsLinkEntityInterface
      */
     public function createEntity(): ItemsLinkEntityInterface
     {
@@ -98,8 +96,6 @@ class ItemsLinkService extends AbstractDbService
      *
      * @param int|LinkEntityInterface $link Link ID or entity
      * @param int|ItemEntityInterface $item Item ID or entity
-     *
-     * @return ?ItemsLinkEntityInterface
      */
     public function getForLinkAndItem(
         int|LinkEntityInterface $link,

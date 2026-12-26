@@ -45,8 +45,6 @@ trait RelationshipOptionListTrait
      *
      * @param bool $includePredicate Should we return labels only (false) or an
      * array with label and predicate (true)?
-     *
-     * @return array
      */
     public function getOptionList(bool $includePredicate = false): array
     {

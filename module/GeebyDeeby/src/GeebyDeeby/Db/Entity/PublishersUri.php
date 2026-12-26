@@ -51,8 +51,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', options: ['unsigned' => true], nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * Publisher.
-     *
-     * @var Publisher
      */
     #[ORM\JoinColumn(name: 'Publisher_ID', referencedColumnName: 'Publisher_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Publisher::class)]
@@ -70,8 +66,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * Predicate.
-     *
-     * @var Predicate
      */
     #[ORM\JoinColumn(name: 'Predicate_ID', referencedColumnName: 'Predicate_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Predicate::class)]
@@ -79,16 +73,12 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * URI.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'URI', type: 'string', length: 2048, nullable: false)]
     protected string $uri;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -97,8 +87,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface
     {
@@ -109,8 +97,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static
     {
@@ -126,8 +112,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface
     {
@@ -138,8 +122,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static
     {
@@ -155,8 +137,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
 
     /**
      * Get the URI associated with the publisher.
-     *
-     * @return string
      */
     public function getUri(): string
     {
@@ -167,8 +147,6 @@ class PublishersUri extends AbstractEntity implements PublishersUriEntityInterfa
      * Set the URI associated with the publisher.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static
     {

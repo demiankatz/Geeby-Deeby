@@ -49,8 +49,6 @@ class TagService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return TagEntityInterface
      */
     public function createEntity(): TagEntityInterface
     {
@@ -63,8 +61,6 @@ class TagService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?TagEntityInterface
      */
     public function getByPrimaryKey(int $id): ?TagEntityInterface
     {
@@ -75,8 +71,6 @@ class TagService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param TagEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(TagEntityInterface $entity): ?string
     {
@@ -101,8 +95,6 @@ class TagService extends AbstractDbService
      *
      * @param string $query The user query.
      * @param ?int   $limit Limit on returned rows (null for no limit).
-     *
-     * @return mixed
      */
     public function getSuggestions(string $query, ?int $limit = null): array
     {
@@ -141,8 +133,6 @@ class TagService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {
@@ -158,8 +148,6 @@ class TagService extends AbstractDbService
      * Get the first tag that matches the provided label, or null if none.
      *
      * @param string $label Label to look up
-     *
-     * @return ?TagEntityInterface
      */
     public function getByLabel(string $label): ?TagEntityInterface
     {

@@ -42,8 +42,6 @@ interface ItemsBibliographyEntityInterface extends EntityInterface
 {
     /**
      * Get the subject item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsBibliographyEntityInterface extends EntityInterface
      * Set the subject item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get item about the subject item.
-     *
-     * @return ItemEntityInterface
      */
     public function getBibliographyItem(): ItemEntityInterface;
 
@@ -67,8 +61,6 @@ interface ItemsBibliographyEntityInterface extends EntityInterface
      * Set item about the subject item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setBibliographyItem(int|ItemEntityInterface $item): static;
 }

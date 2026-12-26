@@ -42,15 +42,11 @@ interface TagTypeEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the tag type.
-     *
-     * @return string
      */
     public function getTagTypeName(): string;
 
@@ -58,8 +54,6 @@ interface TagTypeEntityInterface extends EntityInterface
      * Set the name of the tag type.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setTagTypeName(string $name): static;
 }

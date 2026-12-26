@@ -55,8 +55,6 @@ class CollectionService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return CollectionEntityInterface
      */
     public function createEntity(): CollectionEntityInterface
     {
@@ -72,8 +70,6 @@ class CollectionService extends AbstractDbService
      * @param int|ItemEntityInterface   $item   Item ID or entity
      * @param int|SeriesEntityInterface $series Series ID or entity
      * @param string                    $status Status (extra/have/want)
-     *
-     * @return ?CollectionEntityInterface
      */
     public function getExistingEntry(
         int|UserEntityInterface $user,
@@ -102,8 +98,6 @@ class CollectionService extends AbstractDbService
      * @param int|ItemEntityInterface   $item   Item ID or entity
      * @param int|SeriesEntityInterface $series Series ID or entity
      * @param string                    $status Status (extra/have/want)
-     *
-     * @return ?CollectionEntityInterface
      */
     public function deleteEntry(
         int|UserEntityInterface $user,
@@ -124,8 +118,6 @@ class CollectionService extends AbstractDbService
      * @param int|SeriesEntityInterface $series Series ID or entity
      * @param string                    $status Status (extra/have/want)
      * @param ?string                   $note   Note to set (null for none)
-     *
-     * @return ?CollectionEntityInterface
      */
     public function updateEntry(
         int|UserEntityInterface $user,
@@ -146,8 +138,6 @@ class CollectionService extends AbstractDbService
      *
      * @param int     $itemID Item ID
      * @param ?string $type   List type ('extra', 'have', 'want' or null for all)
-     *
-     * @return array
      */
     public function getForItem(int $itemID, ?string $type = null): array
     {
@@ -172,8 +162,6 @@ class CollectionService extends AbstractDbService
      * @param string|string[]|null $type        List type ('extra', 'have', 'want' -- or
      * array of these values -- or null for all)
      * @param bool                 $groupByLang Should we group by language?
-     *
-     * @return array
      */
     public function getForUser(int $userID, string|array|null $type = null, bool $groupByLang = false): array
     {
@@ -211,8 +199,6 @@ class CollectionService extends AbstractDbService
      * @param int    $userID        User ID
      * @param string $userStatus    The user's status that should be matched against $desiredStatus
      * @param string $desiredStatus The status for which to retrieve matching items
-     *
-     * @return array
      */
     public function compareCollections(int $userID, string $userStatus, string $desiredStatus): array
     {
@@ -243,8 +229,6 @@ class CollectionService extends AbstractDbService
      * Get statistics on a user's collection.
      *
      * @param int $userID User ID
-     *
-     * @return array
      */
     public function getUserStatistics(int $userID): array
     {

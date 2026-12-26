@@ -45,8 +45,6 @@ class EditionsFullTextAttributeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsFullTextAttributeEntityInterface
      */
     public function createEntity(): EditionsFullTextAttributeEntityInterface
     {
@@ -57,8 +55,6 @@ class EditionsFullTextAttributeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?EditionsFullTextAttributeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsFullTextAttributeEntityInterface
     {
@@ -69,8 +65,6 @@ class EditionsFullTextAttributeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param EditionsFullTextAttributeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(EditionsFullTextAttributeEntityInterface $entity): ?string
     {

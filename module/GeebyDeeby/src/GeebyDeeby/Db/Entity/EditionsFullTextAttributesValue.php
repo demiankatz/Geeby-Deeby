@@ -51,8 +51,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
 
     /**
      * Full text.
-     *
-     * @var EditionsFullText
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -65,8 +63,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
 
     /**
      * Edition full text attribute.
-     *
-     * @var EditionsFullTextAttribute
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -79,16 +75,12 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
 
     /**
      * Attribute value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Editions_Full_Text_Attribute_Value', type: 'text', length: 16777215, nullable: false)]
     protected string $value;
 
     /**
      * Get associated edition full text.
-     *
-     * @return ?EditionsFullTextEntityInterface
      */
     public function getEditionFullText(): EditionsFullTextEntityInterface
     {
@@ -99,8 +91,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
      * Set associated edition full text.
      *
      * @param int|EditionsFullTextEntityInterface $fulltext Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEditionFullText(int|EditionsFullTextEntityInterface|null $fulltext): static
     {
@@ -116,8 +106,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
 
     /**
      * Get associated attribute.
-     *
-     * @return ?EditionsFullTextAttributeEntityInterface
      */
     public function getAttribute(): EditionsFullTextAttributeEntityInterface
     {
@@ -128,8 +116,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
      * Set associated attribute.
      *
      * @param int|EditionsFullTextAttributeEntityInterface $attribute Associated edition entity or ID
-     *
-     * @return static
      */
     public function setAttribute(int|EditionsFullTextAttributeEntityInterface|null $attribute): static
     {
@@ -145,8 +131,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
 
     /**
      * Get the value of the attribute.
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -157,8 +141,6 @@ class EditionsFullTextAttributesValue extends AbstractEntity implements Editions
      * Set the value of the attribute.
      *
      * @param string $value New value
-     *
-     * @return static
      */
     public function setValue(string $value): static
     {

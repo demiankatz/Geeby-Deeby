@@ -52,8 +52,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
 
     /**
      * Subject item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Subject_Item_ID',
@@ -80,8 +78,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
 
     /**
      * Object item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Object_Item_ID',
@@ -94,8 +90,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
 
     /**
      * Get subject item.
-     *
-     * @return ItemEntityInterface
      */
     public function getSubject(): ItemEntityInterface
     {
@@ -106,8 +100,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
      * Set subject item.
      *
      * @param int|ItemEntityInterface $item Subject item entity or ID
-     *
-     * @return static
      */
     public function setSubject(int|ItemEntityInterface $item): static
     {
@@ -123,8 +115,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
 
     /**
      * Get relationship.
-     *
-     * @return ItemsRelationshipEntityInterface
      */
     public function getRelationship(): ItemsRelationshipEntityInterface
     {
@@ -135,8 +125,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
      * Set relationship.
      *
      * @param int|ItemsRelationshipEntityInterface $relationship Relationship entity or ID
-     *
-     * @return static
      */
     public function setRelationship(int|ItemsRelationshipEntityInterface $relationship): static
     {
@@ -152,8 +140,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
 
     /**
      * Get object item.
-     *
-     * @return ItemEntityInterface
      */
     public function getObject(): ItemEntityInterface
     {
@@ -164,8 +150,6 @@ class ItemsRelationshipsValue extends AbstractEntity implements ItemsRelationshi
      * Set object item.
      *
      * @param int|ItemEntityInterface $item Object item entity or ID
-     *
-     * @return static
      */
     public function setObject(int|ItemEntityInterface $item): static
     {

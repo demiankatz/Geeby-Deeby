@@ -50,8 +50,6 @@ class SeriesFileService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesFileEntityInterface
      */
     public function createEntity(): SeriesFileEntityInterface
     {
@@ -64,8 +62,6 @@ class SeriesFileService extends AbstractDbService
      * Get a list of series for the specified file.
      *
      * @param int $fileID File ID
-     *
-     * @return array
      */
     public function getSeriesForFile(int $fileID): array
     {
@@ -80,8 +76,6 @@ class SeriesFileService extends AbstractDbService
      * Get a list of files for the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getFilesForSeries(int $seriesID): array
     {
@@ -100,8 +94,6 @@ class SeriesFileService extends AbstractDbService
      *
      * @param int|FileEntityInterface   $file   File ID or entity
      * @param int|SeriesEntityInterface $series Series ID or entity
-     *
-     * @return ?SeriesFileEntityInterface
      */
     public function getForFileAndSeries(
         int|FileEntityInterface $file,

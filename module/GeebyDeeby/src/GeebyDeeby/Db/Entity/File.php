@@ -50,8 +50,6 @@ class File extends AbstractEntity implements FileEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'File_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -60,32 +58,24 @@ class File extends AbstractEntity implements FileEntityInterface
 
     /**
      * File name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'File_Name', type: 'text', length: 255, nullable: true)]
     protected string $fileName;
 
     /**
      * File path.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'File_Path', type: 'text', length: 255, nullable: true)]
     protected string $path;
 
     /**
      * Description.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Description', type: 'text', length: 65535, nullable: true)]
     protected ?string $description;
 
     /**
      * File type.
-     *
-     * @var FileType
      */
     #[ORM\JoinColumn(
         name: 'File_Type_ID',
@@ -97,8 +87,6 @@ class File extends AbstractEntity implements FileEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +95,6 @@ class File extends AbstractEntity implements FileEntityInterface
 
     /**
      * Get the name of the file.
-     *
-     * @return string
      */
     public function getFileName(): string
     {
@@ -119,8 +105,6 @@ class File extends AbstractEntity implements FileEntityInterface
      * Set the name of the file.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setFileName(string $name): static
     {
@@ -130,8 +114,6 @@ class File extends AbstractEntity implements FileEntityInterface
 
     /**
      * Get the path of the file.
-     *
-     * @return string
      */
     public function getFilePath(): string
     {
@@ -142,8 +124,6 @@ class File extends AbstractEntity implements FileEntityInterface
      * Set the path of the file.
      *
      * @param string $path New path.
-     *
-     * @return static
      */
     public function setFilePath(string $path): static
     {
@@ -165,8 +145,6 @@ class File extends AbstractEntity implements FileEntityInterface
      * Set the description of the file.
      *
      * @param ?string $description New description
-     *
-     * @return static
      */
     public function setDescription(?string $description): static
     {
@@ -176,8 +154,6 @@ class File extends AbstractEntity implements FileEntityInterface
 
     /**
      * Get associated file type.
-     *
-     * @return FileTypeEntityInterface
      */
     public function getFileType(): FileTypeEntityInterface
     {
@@ -188,8 +164,6 @@ class File extends AbstractEntity implements FileEntityInterface
      * Set associated file type.
      *
      * @param int|FileTypeEntityInterface $fileType Associated fileType entity or ID
-     *
-     * @return static
      */
     public function setFileType(int|FileTypeEntityInterface $fileType): static
     {

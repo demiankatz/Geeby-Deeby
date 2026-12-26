@@ -62,7 +62,7 @@ class FileController extends AbstractBase
         // Build custom groups:
         foreach ($groups as $name => $includes) {
             $files[$name] = $service->getFilesByType($includes);
-            if (count($files[$name]) == 0) {
+            if (count($files[$name]) === 0) {
                 unset($files[$name]);
             }
             $excludes = array_merge($includes, $excludes);

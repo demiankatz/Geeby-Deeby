@@ -46,8 +46,6 @@ class FullTextSource extends AbstractEntity implements FullTextSourceEntityInter
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Full_Text_Source_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class FullTextSource extends AbstractEntity implements FullTextSourceEntityInter
 
     /**
      * Source name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Full_Text_Source_Name', type: 'text', length: 255, nullable: true)]
     protected string $sourceName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class FullTextSource extends AbstractEntity implements FullTextSourceEntityInter
 
     /**
      * Get the name of the source.
-     *
-     * @return string
      */
     public function getSourceName(): string
     {
@@ -86,8 +78,6 @@ class FullTextSource extends AbstractEntity implements FullTextSourceEntityInter
      * Set the name of the source.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setSourceName(string $name): static
     {

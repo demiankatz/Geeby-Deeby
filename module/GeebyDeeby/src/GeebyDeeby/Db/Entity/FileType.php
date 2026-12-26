@@ -46,8 +46,6 @@ class FileType extends AbstractEntity implements FileTypeEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'File_Type_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class FileType extends AbstractEntity implements FileTypeEntityInterface
 
     /**
      * File type name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'File_Type', type: 'text', length: 255, nullable: false)]
     protected string $fileTypeName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class FileType extends AbstractEntity implements FileTypeEntityInterface
 
     /**
      * Get the name of the file type.
-     *
-     * @return string
      */
     public function getFileTypeName(): string
     {
@@ -86,8 +78,6 @@ class FileType extends AbstractEntity implements FileTypeEntityInterface
      * Set the name of the file type.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setFileTypeName(string $name): static
     {

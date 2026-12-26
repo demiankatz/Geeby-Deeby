@@ -50,8 +50,6 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Imprint_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -60,8 +58,6 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
 
     /**
      * Publisher.
-     *
-     * @var Publisher
      */
     #[ORM\JoinColumn(name: 'Publisher_ID', referencedColumnName: 'Publisher_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Publisher::class)]
@@ -69,16 +65,12 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
 
     /**
      * Imprint name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Imprint_Name', type: 'text', length: 255, nullable: false)]
     protected string $imprintName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -87,8 +79,6 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface
     {
@@ -99,8 +89,6 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static
     {
@@ -116,8 +104,6 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
 
     /**
      * Get the name of the imprint.
-     *
-     * @return string
      */
     public function getImprintName(): string
     {
@@ -128,8 +114,6 @@ class PublishersImprint extends AbstractEntity implements PublishersImprintEntit
      * Set the name of the imprint.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setImprintName(string $name): static
     {

@@ -51,8 +51,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
@@ -65,8 +63,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Month.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'Month', type: 'integer', nullable: false, options: ['default' => 0])]
@@ -74,8 +70,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Day.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'Day', type: 'integer', nullable: false, options: ['default' => 0])]
@@ -83,8 +77,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Year.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'Year', type: 'integer', nullable: false, options: ['default' => 0])]
@@ -92,8 +84,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -106,8 +96,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -118,8 +106,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -135,8 +121,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Get year (or -1 for unpublished).
-     *
-     * @return int
      */
     public function getYear(): int
     {
@@ -147,8 +131,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
      * Set year.
      *
      * @param int $year Year (or -1 for unpublished)
-     *
-     * @return static
      */
     public function setYear(int $year): static
     {
@@ -158,8 +140,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Get month (or 0 for unspecified).
-     *
-     * @return int
      */
     public function getMonth(): int
     {
@@ -170,8 +150,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
      * Set month.
      *
      * @param int $month Month (or 0 for unspecified)
-     *
-     * @return static
      */
     public function setMonth(int $month): static
     {
@@ -181,8 +159,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Get day (or 0 for unspecified).
-     *
-     * @return int
      */
     public function getDay(): int
     {
@@ -193,8 +169,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
      * Set day.
      *
      * @param int $day Day (or 0 for unspecified)
-     *
-     * @return static
      */
     public function setDay(int $day): static
     {
@@ -204,8 +178,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -216,8 +188,6 @@ class EditionsReleaseDate extends AbstractEntity implements EditionsReleaseDateE
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

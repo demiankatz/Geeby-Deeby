@@ -48,8 +48,6 @@ class ItemsCreatorsCitationService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsCreatorsCitationEntityInterface
      */
     public function createEntity(): ItemsCreatorsCitationEntityInterface
     {
@@ -62,8 +60,6 @@ class ItemsCreatorsCitationService extends AbstractDbService
      * Given a row ID from Items_Creators, return a list of citations.
      *
      * @param int $rowID Row ID
-     *
-     * @return array
      */
     public function getCitations(int $rowID): array
     {
@@ -81,8 +77,6 @@ class ItemsCreatorsCitationService extends AbstractDbService
      *
      * @param int|ItemsCreatorEntityInterface $creator  Creator entity or ID
      * @param int|CitationEntityInterface     $citation Citation entity or ID
-     *
-     * @return ?ItemsCreatorsCitationEntityInterface
      */
     public function getByCreatorAndCitation(
         int|ItemsCreatorEntityInterface $creator,

@@ -51,8 +51,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
 
     /**
      * Source person.
-     *
-     * @var Person
      */
     #[ORM\JoinColumn(
         name: 'Person_ID',
@@ -65,8 +63,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
 
     /**
      * Bibliography item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
@@ -79,8 +75,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
 
     /**
      * Get the subject person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface
     {
@@ -91,8 +85,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
      * Set the subject person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static
     {
@@ -108,8 +100,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
 
     /**
      * Get item about the subject person.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -120,8 +110,6 @@ class PeopleBibliography extends AbstractEntity implements PeopleBibliographyEnt
      * Set item about the subject person.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
