@@ -42,15 +42,11 @@ interface EditionsIsbnEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated edition.
-     *
-     * @return EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface;
 
@@ -58,15 +54,11 @@ interface EditionsIsbnEntityInterface extends EntityInterface
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface $edition): static;
 
     /**
      * Get the value of the ISBN-10.
-     *
-     * @return ?string
      */
     public function getIsbn10(): ?string;
 
@@ -74,15 +66,11 @@ interface EditionsIsbnEntityInterface extends EntityInterface
      * Set the value of the ISBN-10.
      *
      * @param ?string $isbn New ISBN-10
-     *
-     * @return static
      */
     public function setIsbn10(?string $isbn): static;
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface;
 
@@ -90,15 +78,11 @@ interface EditionsIsbnEntityInterface extends EntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static;
 
     /**
      * Get the value of the ISBN-13.
-     *
-     * @return ?string
      */
     public function getIsbn13(): ?string;
 
@@ -106,8 +90,6 @@ interface EditionsIsbnEntityInterface extends EntityInterface
      * Set the value of the ISBN-13.
      *
      * @param ?string $isbn New ISBN-13
-     *
-     * @return static
      */
     public function setIsbn13(?string $isbn): static;
 }

@@ -51,8 +51,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\JoinColumn(
         name: 'Edition_ID',
@@ -75,24 +71,18 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * ISBN-10.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'ISBN', type: 'string', length: 10, nullable: true, options: ['fixed' => true])]
     protected ?string $isbn10;
 
     /**
      * ISBN-13.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'ISBN13', type: 'string', length: 13, nullable: true, options: ['fixed' => true])]
     protected ?string $isbn13;
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -105,8 +95,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -115,8 +103,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -127,8 +113,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -144,8 +128,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Get the value of the ISBN-10.
-     *
-     * @return ?string
      */
     public function getIsbn10(): ?string
     {
@@ -156,8 +138,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
      * Set the value of the ISBN-10.
      *
      * @param ?string $isbn New ISBN-10
-     *
-     * @return static
      */
     public function setIsbn10(?string $isbn): static
     {
@@ -167,8 +147,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -179,8 +157,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {
@@ -196,8 +172,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
 
     /**
      * Get the value of the ISBN-13.
-     *
-     * @return ?string
      */
     public function getIsbn13(): ?string
     {
@@ -208,8 +182,6 @@ class EditionsIsbn extends AbstractEntity implements EditionsIsbnEntityInterface
      * Set the value of the ISBN-13.
      *
      * @param ?string $isbn New ISBN-13
-     *
-     * @return static
      */
     public function setIsbn13(?string $isbn): static
     {

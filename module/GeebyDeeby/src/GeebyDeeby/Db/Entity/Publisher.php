@@ -46,8 +46,6 @@ class Publisher extends AbstractEntity implements PublisherEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Publisher_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,16 +54,12 @@ class Publisher extends AbstractEntity implements PublisherEntityInterface
 
     /**
      * Publisher name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Publisher_Name', type: 'text', length: 255, nullable: false)]
     protected string $publisherName;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -74,8 +68,6 @@ class Publisher extends AbstractEntity implements PublisherEntityInterface
 
     /**
      * Get the publisher name.
-     *
-     * @return string
      */
     public function getPublisherName(): string
     {
@@ -86,8 +78,6 @@ class Publisher extends AbstractEntity implements PublisherEntityInterface
      * Set the publisher name.
      *
      * @param string $publisher New publisher name
-     *
-     * @return static
      */
     public function setPublisherName(string $publisher): static
     {
@@ -97,8 +87,6 @@ class Publisher extends AbstractEntity implements PublisherEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

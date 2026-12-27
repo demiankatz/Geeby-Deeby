@@ -53,8 +53,6 @@ class ItemsReviewService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsReviewEntityInterface
      */
     public function createEntity(): ItemsReviewEntityInterface
     {
@@ -69,8 +67,6 @@ class ItemsReviewService extends AbstractDbService
      * @param int     $itemID   Item ID
      * @param ?string $approved 'y' to get only approved items, 'n' for only
      * unapproved items, null for all items
-     *
-     * @return array
      */
     public function getReviewsForItem(int $itemID, ?string $approved = 'y'): array
     {
@@ -118,8 +114,6 @@ class ItemsReviewService extends AbstractDbService
      * @param ?string $approved 'y' to get only approved items, 'n' for only
      * unapproved items, null for all items
      * @param bool    $series   Include series information in result set?
-     *
-     * @return array
      */
     public function getReviewsByUser(?int $userID, ?string $approved = 'y', bool $series = true): array
     {
@@ -163,8 +157,6 @@ class ItemsReviewService extends AbstractDbService
 
     /**
      * Get recent item reviews.
-     *
-     * @return array
      */
     public function getRecentItemReviews(): array
     {
@@ -184,8 +176,6 @@ class ItemsReviewService extends AbstractDbService
      *
      * @param int|UserEntityInterface $user User ID or entity
      * @param int|ItemEntityInterface $item Item ID or entity
-     *
-     * @return ?ItemsReviewEntityInterface
      */
     public function getByUserAndItem(
         int|UserEntityInterface $user,

@@ -51,13 +51,10 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
 
     /**
      * Material type.
-     *
-     * @var MaterialType
      */
     #[ORM\JoinColumn(
         name: 'Material_Type_ID',
         referencedColumnName: 'Material_Type_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -93,8 +85,6 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -110,8 +100,6 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
 
     /**
      * Get associated material type.
-     *
-     * @return MaterialTypeEntityInterface
      */
     public function getMaterialType(): MaterialTypeEntityInterface
     {
@@ -122,8 +110,6 @@ class SeriesMaterialType extends AbstractEntity implements SeriesMaterialTypeEnt
      * Set associated material type.
      *
      * @param int|MaterialTypeEntityInterface $materialType Associated material type entity or ID
-     *
-     * @return static
      */
     public function setMaterialType(int|MaterialTypeEntityInterface $materialType): static
     {

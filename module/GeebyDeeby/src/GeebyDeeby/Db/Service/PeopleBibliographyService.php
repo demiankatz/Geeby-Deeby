@@ -50,8 +50,6 @@ class PeopleBibliographyService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PeopleBibliographyEntityInterface
      */
     public function createEntity(): PeopleBibliographyEntityInterface
     {
@@ -64,8 +62,6 @@ class PeopleBibliographyService extends AbstractDbService
      * Get a list of items describing the specified person.
      *
      * @param int $personID Person ID
-     *
-     * @return array
      */
     public function getItemsDescribingPerson(int $personID): array
     {
@@ -84,8 +80,6 @@ class PeopleBibliographyService extends AbstractDbService
      * Get a list of people described by the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getPeopleDescribedByItem(int $itemID): array
     {
@@ -104,8 +98,6 @@ class PeopleBibliographyService extends AbstractDbService
      *
      * @param int|ItemEntityInterface   $item   Item ID or entity
      * @param int|PersonEntityInterface $person Person ID or entity
-     *
-     * @return ?PeopleBibliographyEntityInterface
      */
     public function getByItemAndPerson(
         int|ItemEntityInterface $item,

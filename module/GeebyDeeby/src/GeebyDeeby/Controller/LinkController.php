@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Link controller
+ * Link controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\LinkService;
 
 /**
- * Link controller
+ * Link controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\LinkService;
 class LinkController extends AbstractBase
 {
     /**
-     * Link list
+     * Link list.
      *
      * @return mixed
      */

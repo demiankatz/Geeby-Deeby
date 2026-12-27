@@ -51,13 +51,10 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
 
     /**
      * File.
-     *
-     * @var File
      */
     #[ORM\JoinColumn(
         name: 'File_ID',
         referencedColumnName: 'File_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -93,8 +85,6 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -110,8 +100,6 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
 
     /**
      * Get associated file.
-     *
-     * @return FileEntityInterface
      */
     public function getFile(): FileEntityInterface
     {
@@ -122,8 +110,6 @@ class SeriesFile extends AbstractEntity implements SeriesFileEntityInterface
      * Set associated file.
      *
      * @param int|FileEntityInterface $file Associated file entity or ID
-     *
-     * @return static
      */
     public function setFile(int|FileEntityInterface $file): static
     {

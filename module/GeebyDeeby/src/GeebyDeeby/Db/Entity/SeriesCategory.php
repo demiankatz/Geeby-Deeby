@@ -51,13 +51,10 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
 
     /**
      * Category.
-     *
-     * @var Category
      */
     #[ORM\JoinColumn(
         name: 'Category_ID',
         referencedColumnName: 'Category_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -93,8 +85,6 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -110,8 +100,6 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
 
     /**
      * Get associated category.
-     *
-     * @return CategoryEntityInterface
      */
     public function getCategory(): CategoryEntityInterface
     {
@@ -122,8 +110,6 @@ class SeriesCategory extends AbstractEntity implements SeriesCategoryEntityInter
      * Set associated category.
      *
      * @param int|CategoryEntityInterface $category Associated category entity or ID
-     *
-     * @return static
      */
     public function setCategory(int|CategoryEntityInterface $category): static
     {

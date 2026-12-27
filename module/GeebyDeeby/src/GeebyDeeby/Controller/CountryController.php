@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Country controller
+ * Country controller.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use GeebyDeeby\Db\Service\SeriesPublisherService;
 use function is_object;
 
 /**
- * Country controller
+ * Country controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -47,7 +47,7 @@ use function is_object;
 class CountryController extends AbstractBase
 {
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -97,7 +97,7 @@ class CountryController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -114,7 +114,7 @@ class CountryController extends AbstractBase
     }
 
     /**
-     * "Show country" page
+     * "Show country" page.
      *
      * @return mixed
      */
@@ -146,7 +146,7 @@ class CountryController extends AbstractBase
     }
 
     /**
-     * Country list
+     * Country list.
      *
      * @return mixed
      */
@@ -158,7 +158,7 @@ class CountryController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

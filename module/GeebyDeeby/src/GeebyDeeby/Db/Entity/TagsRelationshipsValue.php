@@ -52,13 +52,10 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
 
     /**
      * Subject tag.
-     *
-     * @var Tag
      */
     #[ORM\JoinColumn(
         name: 'Subject_Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -73,7 +70,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
     #[ORM\JoinColumn(
         name: 'Tags_Relationship_ID',
         referencedColumnName: 'Tags_Relationship_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -82,13 +78,10 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
 
     /**
      * Object tag.
-     *
-     * @var Tag
      */
     #[ORM\JoinColumn(
         name: 'Object_Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -97,8 +90,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
 
     /**
      * Get subject tag.
-     *
-     * @return TagEntityInterface
      */
     public function getSubject(): TagEntityInterface
     {
@@ -109,8 +100,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
      * Set subject tag.
      *
      * @param int|TagEntityInterface $tag Subject tag entity or ID
-     *
-     * @return static
      */
     public function setSubject(int|TagEntityInterface $tag): static
     {
@@ -126,8 +115,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
 
     /**
      * Get relationship.
-     *
-     * @return TagsRelationshipEntityInterface
      */
     public function getRelationship(): TagsRelationshipEntityInterface
     {
@@ -138,8 +125,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
      * Set relationship.
      *
      * @param int|TagsRelationshipEntityInterface $relationship Relationship entity or ID
-     *
-     * @return static
      */
     public function setRelationship(int|TagsRelationshipEntityInterface $relationship): static
     {
@@ -155,8 +140,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
 
     /**
      * Get object tag.
-     *
-     * @return TagEntityInterface
      */
     public function getObject(): TagEntityInterface
     {
@@ -167,8 +150,6 @@ class TagsRelationshipsValue extends AbstractEntity implements TagsRelationships
      * Set object tag.
      *
      * @param int|TagEntityInterface $tag Object tag entity or ID
-     *
-     * @return static
      */
     public function setObject(int|TagEntityInterface $tag): static
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edition display view helper
+ * Edition display view helper.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use Laminas\View\Helper\EscapeHtml;
 use Laminas\View\Helper\Partial;
 
 /**
- * Edition display view helper
+ * Edition display view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -46,7 +46,7 @@ use Laminas\View\Helper\Partial;
 class ShowEdition
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EditionController $controller       Edition controller
      * @param EscapeHtml        $escapeHtmlHelper EscapeHtml view helper

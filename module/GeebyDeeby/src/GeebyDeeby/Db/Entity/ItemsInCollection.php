@@ -52,14 +52,11 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Collected item.
-     *
-     * @var Item
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Item::class)]
@@ -67,14 +64,11 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Collection (container) item.
-     *
-     * @var Item
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Collection_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Item::class)]
@@ -82,8 +76,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Position.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'Position', type: 'integer', nullable: false, options: ['default' => 0])]
@@ -91,8 +83,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -105,8 +95,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Get collected item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -117,8 +105,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
      * Set collected item.
      *
      * @param int|ItemEntityInterface $item Collected item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -134,8 +120,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Get collection (container) item.
-     *
-     * @return ItemEntityInterface
      */
     public function getCollectionItem(): ItemEntityInterface
     {
@@ -146,8 +130,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
      * Set collection (container) item.
      *
      * @param int|ItemEntityInterface $item Collection (container) item entity or ID
-     *
-     * @return static
      */
     public function setCollectionItem(int|ItemEntityInterface $item): static
     {
@@ -163,8 +145,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Get position in collection.
-     *
-     * @return int
      */
     public function getPosition(): int
     {
@@ -175,8 +155,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
      * Set position in collection.
      *
      * @param int $position Position in collection
-     *
-     * @return static
      */
     public function setPosition(int $position): static
     {
@@ -186,8 +164,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -198,8 +174,6 @@ class ItemsInCollection extends AbstractEntity implements ItemsInCollectionEntit
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

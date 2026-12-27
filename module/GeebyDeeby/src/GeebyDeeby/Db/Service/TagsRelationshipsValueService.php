@@ -51,7 +51,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 class TagsRelationshipsValueService extends AbstractDbService
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager           $entityManager           Entity manager
      * @param PersistenceManager      $persistenceManager      Persistence manager
@@ -68,8 +68,6 @@ class TagsRelationshipsValueService extends AbstractDbService
 
     /**
      * Create an empty entity.
-     *
-     * @return TagsRelationshipsValueEntityInterface
      */
     public function createEntity(): TagsRelationshipsValueEntityInterface
     {
@@ -82,8 +80,6 @@ class TagsRelationshipsValueService extends AbstractDbService
      * Get a list of tags related to the provided subject tag ID.
      *
      * @param int $tagID Tag ID
-     *
-     * @return array
      */
     public function getTagsRelatedtoObjectTag(int $tagID): array
     {
@@ -101,8 +97,6 @@ class TagsRelationshipsValueService extends AbstractDbService
      * Get a list of tags related to the provided subject tag ID.
      *
      * @param int $tagID Tag ID
-     *
-     * @return array
      */
     public function getTagsRelatedtoSubjectTag(int $tagID): array
     {
@@ -120,8 +114,6 @@ class TagsRelationshipsValueService extends AbstractDbService
      * Get a list of relationships for the specified tag.
      *
      * @param int $tagID Tag ID
-     *
-     * @return array
      */
     public function getRelationshipsForTag(int $tagID): array
     {
@@ -156,8 +148,6 @@ class TagsRelationshipsValueService extends AbstractDbService
      * @param int|TagEntityInterface              $subject      Subject tag ID or entity
      * @param int|TagEntityInterface              $object       Object tag ID or entity
      * @param int|TagsRelationshipEntityInterface $relationship Relationship ID or entity
-     *
-     * @return ?TagsRelationshipsValueEntityInterface
      */
     public function getBySubjectAndObjectAndRelationship(
         int|TagEntityInterface $subject,

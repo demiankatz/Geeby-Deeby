@@ -1,7 +1,7 @@
 <?php
 
 /**
- * City controller
+ * City controller.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use GeebyDeeby\Db\Service\SeriesPublisherService;
 use function is_object;
 
 /**
- * City controller
+ * City controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -47,7 +47,7 @@ use function is_object;
 class CityController extends AbstractBase
 {
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -97,7 +97,7 @@ class CityController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -114,7 +114,7 @@ class CityController extends AbstractBase
     }
 
     /**
-     * "Show city" page
+     * "Show city" page.
      *
      * @return mixed
      */
@@ -145,7 +145,7 @@ class CityController extends AbstractBase
     }
 
     /**
-     * City list
+     * City list.
      *
      * @return mixed
      */
@@ -157,7 +157,7 @@ class CityController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

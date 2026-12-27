@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Reviews controller
+ * Reviews controller.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use GeebyDeeby\Db\Service\ItemsReviewService;
 use GeebyDeeby\Db\Service\SeriesReviewService;
 
 /**
- * Reviews controller
+ * Reviews controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -44,7 +44,7 @@ use GeebyDeeby\Db\Service\SeriesReviewService;
 class ReviewsController extends AbstractBase
 {
     /**
-     * List recent reviews
+     * List recent reviews.
      *
      * @return mixed
      */

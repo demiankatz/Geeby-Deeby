@@ -45,8 +45,6 @@ class TagTypeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return TagTypeEntityInterface
      */
     public function createEntity(): TagTypeEntityInterface
     {
@@ -57,8 +55,6 @@ class TagTypeService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?TagTypeEntityInterface
      */
     public function getByPrimaryKey(int $id): ?TagTypeEntityInterface
     {
@@ -69,8 +65,6 @@ class TagTypeService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param TagTypeEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(TagTypeEntityInterface $entity): ?string
     {

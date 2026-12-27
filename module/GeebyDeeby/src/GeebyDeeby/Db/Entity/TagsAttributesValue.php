@@ -51,14 +51,11 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
 
     /**
      * Tag.
-     *
-     * @var Tag
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Tag::class)]
@@ -66,14 +63,11 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
 
     /**
      * Tag attribute.
-     *
-     * @var TagsAttribute
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Tags_Attribute_ID',
         referencedColumnName: 'Tags_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: TagsAttribute::class)]
@@ -81,16 +75,12 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
 
     /**
      * Attribute value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Tags_Attribute_Value', type: 'text', length: 16777215, nullable: false)]
     protected string $value;
 
     /**
      * Get associated tag.
-     *
-     * @return ?TagEntityInterface
      */
     public function getTag(): TagEntityInterface
     {
@@ -101,8 +91,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
      * Set associated tag.
      *
      * @param int|TagEntityInterface $tag Associated tag entity or ID
-     *
-     * @return static
      */
     public function setTag(int|TagEntityInterface|null $tag): static
     {
@@ -118,8 +106,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
 
     /**
      * Get associated attribute.
-     *
-     * @return ?TagsAttributeEntityInterface
      */
     public function getAttribute(): TagsAttributeEntityInterface
     {
@@ -130,8 +116,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
      * Set associated attribute.
      *
      * @param int|TagsAttributeEntityInterface $attribute Associated tag entity or ID
-     *
-     * @return static
      */
     public function setAttribute(int|TagsAttributeEntityInterface|null $attribute): static
     {
@@ -147,8 +131,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
 
     /**
      * Get the value of the attribute.
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -159,8 +141,6 @@ class TagsAttributesValue extends AbstractEntity implements TagsAttributesValueE
      * Set the value of the attribute.
      *
      * @param string $value New value
-     *
-     * @return static
      */
     public function setValue(string $value): static
     {

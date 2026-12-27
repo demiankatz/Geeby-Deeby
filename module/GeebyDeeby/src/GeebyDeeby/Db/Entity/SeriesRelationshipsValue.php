@@ -52,13 +52,10 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
 
     /**
      * Subject series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Subject_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -73,7 +70,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
     #[ORM\JoinColumn(
         name: 'Series_Relationship_ID',
         referencedColumnName: 'Series_Relationship_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -82,13 +78,10 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
 
     /**
      * Object series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Object_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -97,8 +90,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
 
     /**
      * Get subject series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSubject(): SeriesEntityInterface
     {
@@ -109,8 +100,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
      * Set subject series.
      *
      * @param int|SeriesEntityInterface $series Subject series entity or ID
-     *
-     * @return static
      */
     public function setSubject(int|SeriesEntityInterface $series): static
     {
@@ -126,8 +115,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
 
     /**
      * Get relationship.
-     *
-     * @return SeriesRelationshipEntityInterface
      */
     public function getRelationship(): SeriesRelationshipEntityInterface
     {
@@ -138,8 +125,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
      * Set relationship.
      *
      * @param int|SeriesRelationshipEntityInterface $relationship Relationship entity or ID
-     *
-     * @return static
      */
     public function setRelationship(int|SeriesRelationshipEntityInterface $relationship): static
     {
@@ -155,8 +140,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
 
     /**
      * Get object series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getObject(): SeriesEntityInterface
     {
@@ -167,8 +150,6 @@ class SeriesRelationshipsValue extends AbstractEntity implements SeriesRelations
      * Set object series.
      *
      * @param int|SeriesEntityInterface $series Object series entity or ID
-     *
-     * @return static
      */
     public function setObject(int|SeriesEntityInterface $series): static
     {

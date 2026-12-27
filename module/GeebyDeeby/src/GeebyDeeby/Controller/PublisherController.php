@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Publisher controller
+ * Publisher controller.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use GeebyDeeby\Db\Service\SeriesPublisherService;
 use function is_object;
 
 /**
- * Publisher controller
+ * Publisher controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -47,7 +47,7 @@ use function is_object;
 class PublisherController extends AbstractBase
 {
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -96,7 +96,7 @@ class PublisherController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -113,7 +113,7 @@ class PublisherController extends AbstractBase
     }
 
     /**
-     * "Show publisher" page
+     * "Show publisher" page.
      *
      * @return mixed
      */
@@ -147,7 +147,7 @@ class PublisherController extends AbstractBase
     }
 
     /**
-     * Publisher list
+     * Publisher list.
      *
      * @return mixed
      */
@@ -159,7 +159,7 @@ class PublisherController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

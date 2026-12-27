@@ -10,7 +10,7 @@
     "license": "GPL-2.0",
     "config": {
         "platform": {
-            "php": "8.2"
+            "php": "8.3"
         }
     },
     "autoload": {
@@ -20,7 +20,7 @@
         }
     },
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "doctrine/orm": "^3.6.8",
         "easyrdf/easyrdf": "^1.1.1",
         "vufind-org/vufindcode": "^1.2",
@@ -39,12 +39,12 @@
     },
     "require-dev": {
         "behat/mink": "1.13.0",
-        "dmore/chrome-mink-driver": "2.10.0",
-        "friendsofphp/php-cs-fixer": "3.95.27",
+        "dmore/chrome-mink-driver": "2.11.4",
+        "friendsofphp/php-cs-fixer": "3.95.33",
         "phing/phing": "3.1.2",
-        "phpstan/phpstan": "2.2.16",
+        "phpstan/phpstan": "2.4.0",
         "phpunit/phpunit": "11.5.56",
-        "rector/rector": "2.6.7",
+        "rector/rector": "2.9.7",
         "squizlabs/php_codesniffer": "4.0.4"
     },
     "scripts": {

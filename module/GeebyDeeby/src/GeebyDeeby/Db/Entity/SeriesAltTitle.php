@@ -51,8 +51,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', options: ['unsigned' => true], nullable: false)]
     #[ORM\Id]
@@ -61,16 +59,12 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Series alternate name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Series_AltName', type: 'text', length: 255, nullable: false)]
     protected string $altName;
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
@@ -83,8 +77,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -97,8 +89,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +97,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Get the alternate name associated with the series.
-     *
-     * @return string
      */
     public function getAltName(): string
     {
@@ -119,8 +107,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
      * Set the alternate name associated with the series.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setAltName(string $name): static
     {
@@ -130,8 +116,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -142,8 +126,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -159,8 +141,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -171,8 +151,6 @@ class SeriesAltTitle extends AbstractEntity implements SeriesAltTitleEntityInter
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

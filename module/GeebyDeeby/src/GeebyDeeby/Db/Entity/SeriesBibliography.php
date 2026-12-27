@@ -51,13 +51,10 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
 
     /**
      * Source series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
 
     /**
      * Bibliography item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
 
     /**
      * Get the subject series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -93,8 +85,6 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
      * Set the subject series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -110,8 +100,6 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
 
     /**
      * Get item about the subject series.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -122,8 +110,6 @@ class SeriesBibliography extends AbstractEntity implements SeriesBibliographyEnt
      * Set item about the subject series.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {

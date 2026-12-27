@@ -50,8 +50,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Tag_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -60,16 +58,12 @@ class Tag extends AbstractEntity implements TagEntityInterface
 
     /**
      * Tag name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Tag', type: 'text', length: 255, nullable: false)]
     protected string $tag;
 
     /**
      * Tag type.
-     *
-     * @var TagType
      */
     #[ORM\JoinColumn(
         name: 'Tag_Type_ID',
@@ -82,8 +76,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -92,8 +84,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
 
     /**
      * Get the tag text.
-     *
-     * @return string
      */
     public function getTag(): string
     {
@@ -104,8 +94,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
      * Set the tag text.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setTag(string $name): static
     {
@@ -115,8 +103,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
 
     /**
      * Get associated tag type.
-     *
-     * @return TagTypeEntityInterface
      */
     public function getTagType(): TagTypeEntityInterface
     {
@@ -127,8 +113,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
      * Set associated tag type.
      *
      * @param int|TagTypeEntityInterface $tagType Associated tagType entity or ID
-     *
-     * @return static
      */
     public function setTagType(int|TagTypeEntityInterface $tagType): static
     {
@@ -144,8 +128,6 @@ class Tag extends AbstractEntity implements TagEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

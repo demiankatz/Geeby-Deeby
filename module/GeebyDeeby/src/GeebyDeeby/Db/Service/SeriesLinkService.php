@@ -49,8 +49,6 @@ class SeriesLinkService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesLinkEntityInterface
      */
     public function createEntity(): SeriesLinkEntityInterface
     {
@@ -98,8 +96,6 @@ class SeriesLinkService extends AbstractDbService
      *
      * @param int|LinkEntityInterface   $link   Link ID or entity
      * @param int|SeriesEntityInterface $series Series ID or entity
-     *
-     * @return ?SeriesLinkEntityInterface
      */
     public function getForLinkAndSeries(
         int|LinkEntityInterface $link,

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command plugin manager
+ * Console command plugin manager.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyConsole\Command;
 
 /**
- * Console command plugin manager
+ * Console command plugin manager.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -59,7 +59,7 @@ class PluginManager extends \GeebyDeeby\ServiceManager\AbstractPluginManager
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * Make sure plugins are properly initialized.
      *

@@ -42,15 +42,11 @@ interface TagsRelationshipEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the relationship.
-     *
-     * @return string
      */
     public function getRelationshipName(): string;
 
@@ -58,15 +54,11 @@ interface TagsRelationshipEntityInterface extends EntityInterface
      * Set the name of the relationship.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setRelationshipName(string $name): static;
 
     /**
      * Get the RDF property (or null if none).
-     *
-     * @return ?string
      */
     public function getRdfProperty(): ?string;
 
@@ -74,15 +66,11 @@ interface TagsRelationshipEntityInterface extends EntityInterface
      * Set the RDF property (or null if none).
      *
      * @param ?string $property New RDF property (or null to clear)
-     *
-     * @return static
      */
     public function setRdfProperty(?string $property): static;
 
     /**
      * Get the display priority.
-     *
-     * @return int
      */
     public function getDisplayPriority(): int;
 
@@ -90,15 +78,11 @@ interface TagsRelationshipEntityInterface extends EntityInterface
      * Set the display priority.
      *
      * @param int $priority New display priority
-     *
-     * @return static
      */
     public function setDisplayPriority(int $priority): static;
 
     /**
      * Get the name of the inverse version of the relationship (null if none).
-     *
-     * @return ?string
      */
     public function getInverseRelationshipName(): ?string;
 
@@ -106,15 +90,11 @@ interface TagsRelationshipEntityInterface extends EntityInterface
      * Set the name of the inverse version of the relationship.
      *
      * @param ?string $name New name (null if none).
-     *
-     * @return static
      */
     public function setInverseRelationshipName(?string $name): static;
 
     /**
      * Get the RDF property of the inverse version of the relationship (or null if none).
-     *
-     * @return ?string
      */
     public function getInverseRdfProperty(): ?string;
 
@@ -122,15 +102,11 @@ interface TagsRelationshipEntityInterface extends EntityInterface
      * Set the RDF property of the inverse version of the relationship (or null if none).
      *
      * @param ?string $property New RDF property (or null to clear)
-     *
-     * @return static
      */
     public function setInverseRdfProperty(?string $property): static;
 
     /**
      * Get the display priority of the inverse version of the relationship.
-     *
-     * @return int
      */
     public function getInverseDisplayPriority(): int;
 
@@ -138,8 +114,6 @@ interface TagsRelationshipEntityInterface extends EntityInterface
      * Set the display priority of the inverse version of the relationship.
      *
      * @param int $priority New display priority
-     *
-     * @return static
      */
     public function setInverseDisplayPriority(int $priority): static;
 }

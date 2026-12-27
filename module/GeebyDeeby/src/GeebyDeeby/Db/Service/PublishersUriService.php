@@ -48,8 +48,6 @@ class PublishersUriService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PublishersUriEntityInterface
      */
     public function createEntity(): PublishersUriEntityInterface
     {
@@ -62,8 +60,6 @@ class PublishersUriService extends AbstractDbService
      * Get a list of publishers for the specified URI.
      *
      * @param string $uri URI
-     *
-     * @return array
      */
     public function getPublishersForURI(string $uri): array
     {
@@ -82,8 +78,6 @@ class PublishersUriService extends AbstractDbService
      * Get a list of URIs for the specified publisher.
      *
      * @param int|PublisherEntityInterface $publisher Publisher entity or ID
-     *
-     * @return array
      */
     public function getURIsForPublisher(int|PublisherEntityInterface $publisher): array
     {
@@ -102,8 +96,6 @@ class PublishersUriService extends AbstractDbService
      *
      * @param int    $publisherId Publisher ID
      * @param string $uri         URI
-     *
-     * @return ?PublishersUriEntityInterface
      */
     public function getByPublisherAndUri(int $publisherId, string $uri): ?PublishersUriEntityInterface
     {

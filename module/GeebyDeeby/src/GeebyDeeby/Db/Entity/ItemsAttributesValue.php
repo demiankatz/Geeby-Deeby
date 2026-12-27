@@ -51,14 +51,11 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Item::class)]
@@ -66,14 +63,11 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
 
     /**
      * Item attribute.
-     *
-     * @var ItemsAttribute
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Items_Attribute_ID',
         referencedColumnName: 'Items_Attribute_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: ItemsAttribute::class)]
@@ -81,16 +75,12 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
 
     /**
      * Attribute value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Items_Attribute_Value', type: 'text', length: 16777215, nullable: false)]
     protected string $value;
 
     /**
      * Get associated item.
-     *
-     * @return ?ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -101,8 +91,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface|null $item): static
     {
@@ -118,8 +106,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
 
     /**
      * Get associated attribute.
-     *
-     * @return ?ItemsAttributeEntityInterface
      */
     public function getAttribute(): ItemsAttributeEntityInterface
     {
@@ -130,8 +116,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
      * Set associated attribute.
      *
      * @param int|ItemsAttributeEntityInterface $attribute Associated item entity or ID
-     *
-     * @return static
      */
     public function setAttribute(int|ItemsAttributeEntityInterface|null $attribute): static
     {
@@ -147,8 +131,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
 
     /**
      * Get the value of the attribute.
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -159,8 +141,6 @@ class ItemsAttributesValue extends AbstractEntity implements ItemsAttributesValu
      * Set the value of the attribute.
      *
      * @param string $value New value
-     *
-     * @return static
      */
     public function setValue(string $value): static
     {

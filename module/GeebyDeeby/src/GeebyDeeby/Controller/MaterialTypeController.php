@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Material type controller
+ * Material type controller.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use GeebyDeeby\Db\Service\MaterialTypeService;
 use GeebyDeeby\Db\Service\SeriesMaterialTypeService;
 
 /**
- * Material type controller
+ * Material type controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -44,7 +44,7 @@ use GeebyDeeby\Db\Service\SeriesMaterialTypeService;
 class MaterialTypeController extends AbstractBase
 {
     /**
-     * "Show type" page
+     * "Show type" page.
      *
      * @return mixed
      */
@@ -64,7 +64,7 @@ class MaterialTypeController extends AbstractBase
     }
 
     /**
-     * Type list
+     * Type list.
      *
      * @return mixed
      */
@@ -79,7 +79,7 @@ class MaterialTypeController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

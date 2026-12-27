@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Code module for Geeby-Deeby's console functionality
+ * Code module for Geeby-Deeby's console functionality.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyConsole;
 
 /**
- * Code module for GeebyDeeby's console functionality
+ * Code module for GeebyDeeby's console functionality.
  *
  * @category GeebyDeeby
  * @package  Module
@@ -41,7 +41,7 @@ namespace GeebyDeebyConsole;
 class Module
 {
     /**
-     * Get module configuration
+     * Get module configuration.
      *
      * @return array
      */
@@ -51,7 +51,7 @@ class Module
     }
 
     /**
-     * Get autoloader configuration
+     * Get autoloader configuration.
      *
      * @return array
      */

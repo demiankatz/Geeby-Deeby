@@ -42,15 +42,11 @@ interface CitiesUriEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated city.
-     *
-     * @return CityEntityInterface
      */
     public function getCity(): CityEntityInterface;
 
@@ -58,15 +54,11 @@ interface CitiesUriEntityInterface extends EntityInterface
      * Set associated city.
      *
      * @param int|CityEntityInterface $city Associated city entity or ID
-     *
-     * @return static
      */
     public function setCity(int|CityEntityInterface $city): static;
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface;
 
@@ -74,15 +66,11 @@ interface CitiesUriEntityInterface extends EntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static;
 
     /**
      * Get the URI associated with the city.
-     *
-     * @return string
      */
     public function getUri(): string;
 
@@ -90,8 +78,6 @@ interface CitiesUriEntityInterface extends EntityInterface
      * Set the URI associated with the city.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static;
 }

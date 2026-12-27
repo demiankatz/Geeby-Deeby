@@ -45,8 +45,6 @@ class RoleService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return RoleEntityInterface
      */
     public function createEntity(): RoleEntityInterface
     {
@@ -57,8 +55,6 @@ class RoleService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?RoleEntityInterface
      */
     public function getByPrimaryKey(int $id): ?RoleEntityInterface
     {
@@ -69,8 +65,6 @@ class RoleService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param RoleEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(RoleEntityInterface $entity): ?string
     {

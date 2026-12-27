@@ -42,15 +42,11 @@ interface SeriesAltTitleEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface;
 
@@ -58,15 +54,11 @@ interface SeriesAltTitleEntityInterface extends EntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static;
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface;
 
@@ -74,15 +66,11 @@ interface SeriesAltTitleEntityInterface extends EntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static;
 
     /**
      * Get the alternate name associated with the series.
-     *
-     * @return string
      */
     public function getAltName(): string;
 
@@ -90,8 +78,6 @@ interface SeriesAltTitleEntityInterface extends EntityInterface
      * Set the alternate name associated with the series.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setAltName(string $name): static;
 }

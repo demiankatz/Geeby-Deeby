@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract Autowiring Factory (adapted from VuFind)
+ * Abstract Autowiring Factory (adapted from VuFind).
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Laminas\ServiceManager\Factory\AbstractFactoryInterface;
 use Psr\Container\ContainerInterface;
 
 /**
- * Abstract Autowiring Factory (adapted from VuFind)
+ * Abstract Autowiring Factory (adapted from VuFind).
  *
  * @category GeebyDeeby
  * @package  ServiceManager

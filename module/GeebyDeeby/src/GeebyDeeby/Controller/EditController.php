@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit controller
+ * Edit controller.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeeby\Controller;
 
 /**
- * Edit controller
+ * Edit controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -41,7 +41,7 @@ namespace GeebyDeeby\Controller;
 class EditController extends AbstractBase
 {
     /**
-     * Default edit menu
+     * Default edit menu.
      *
      * @return mixed
      */
@@ -62,7 +62,7 @@ class EditController extends AbstractBase
     }
 
     /**
-     * Display access denied message
+     * Display access denied message.
      *
      * @return mixed
      */

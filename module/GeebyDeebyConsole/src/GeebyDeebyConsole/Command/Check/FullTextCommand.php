@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: check full text links
+ * Console command: check full text links.
  *
  * PHP version 8
  *
@@ -39,7 +39,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Console command: commit to Solr
+ * Console command: commit to Solr.
  *
  * @category GeebyDeeby
  * @package  Console
@@ -54,14 +54,14 @@ use Symfony\Component\Console\Output\OutputInterface;
 class FullTextCommand extends Command
 {
     /**
-     * HTTP client
+     * HTTP client.
      *
      * @var Client
      */
     protected $client;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EditionsFullText $fullTextService Database service for retrieving full text from editions
      * @param ?Client          $client          HTTP client
@@ -112,8 +112,6 @@ class FullTextCommand extends Command
      *
      * @param int    $id  Sequence ID of full text URL
      * @param string $url New URL
-     *
-     * @return void
      */
     protected function updateUrl(int $id, string $url): void
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autosuggestion controller
+ * Autosuggestion controller.
  *
  * PHP version 8
  *
@@ -42,7 +42,7 @@ use GeebyDeeby\Db\Service\TagService;
 use function is_callable;
 
 /**
- * Autosuggestion controller
+ * Autosuggestion controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -56,8 +56,6 @@ class SuggestController extends AbstractBase
      * Format an array into a suggestion, assuming the array has an ID field and a display field.
      *
      * @param EntityInterface|array $suggestion Suggestion to format
-     *
-     * @return string
      */
     protected function formatSuggestionArray(EntityInterface|array $suggestion): string
     {
@@ -76,7 +74,7 @@ class SuggestController extends AbstractBase
     }
 
     /**
-     * Default home page
+     * Default home page.
      *
      * @return mixed
      */

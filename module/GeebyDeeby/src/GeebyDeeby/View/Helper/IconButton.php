@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Button view helper
+ * Button view helper.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Laminas\View\Helper\EscapeHtml;
 use Laminas\View\Helper\HtmlAttributes;
 
 /**
- * Button view helper
+ * Button view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -45,7 +45,7 @@ use Laminas\View\Helper\HtmlAttributes;
 class IconButton
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param HtmlAttributes $htmlAttributesHelper HtmlAttributes view helper
      * @param EscapeHtml     $escapeHtmlHelper     EscapeHtml view helper
@@ -65,8 +65,6 @@ class IconButton
      * @param string $action          Javascript for button to execute
      * @param string $label           Screen reader label
      * @param array  $extraAttributes Extra attributes to include in button tag
-     *
-     * @return string
      */
     public function __invoke(string $type, string $action, string $label, array $extraAttributes = []): string
     {

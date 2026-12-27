@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Credit analysis view helper
+ * Credit analysis view helper.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use function count;
 use function in_array;
 
 /**
- * Credit analysis view helper
+ * Credit analysis view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -62,7 +62,7 @@ class AnalyzeCredits
     protected $realNames = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Pseudonyms             $pseudonymService Pseudonyms service.
      * @param ItemsCreatorsCitations $citationService  Items_Creators_Citations service.
@@ -218,7 +218,7 @@ class AnalyzeCredits
             $notes = [];
             // If credit count doesn't match edition count, then different
             // editions have different attributions.
-            $creditCountMismatch = count($credits) != count($editions);
+            $creditCountMismatch = count($credits) !== count($editions);
             foreach ($credits as $credit) {
                 if ($creditCountMismatch) {
                     $note = ($this->fixTitleHelper)($credit['Edition_Name'] ?? '');
@@ -267,7 +267,7 @@ class AnalyzeCredits
     }
 
     /**
-     * Group creators by citation. Return an array of arrays keyed by Person_ID
+     * Group creators by citation. Return an array of arrays keyed by Person_ID.
      *
      * @param array $creators Creators to group
      *
@@ -285,7 +285,7 @@ class AnalyzeCredits
     }
 
     /**
-     * Analyze and reformat a list of credits
+     * Analyze and reformat a list of credits.
      *
      * @param array $creators Known creators to analyze
      * @param array $credits  Credits to analyze

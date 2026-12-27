@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
+## 3.1.0 - 2026-12-27
+
+### Added
+
+- Approval email test tool.
+
+### Changed
+
+- Raised minimum PHP version to 8.3.
+- Updated code styles.
+- Updated dependencies.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Added missing authority ID to EditionsCreditService::getCreditsForEdition().
+- Approval checkbox not populating correctly in user editor.
+- Extent in parent missing when parent is unnumbered.
+- Missing edition name labels in publisher summary on item screen.
+
 ## 3.0.4 - 2026-09-30
 
 ### Added

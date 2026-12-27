@@ -54,8 +54,6 @@ class PersonService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return PersonEntityInterface
      */
     public function createEntity(): PersonEntityInterface
     {
@@ -68,8 +66,6 @@ class PersonService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?PersonEntityInterface
      */
     public function getByPrimaryKey(int $id): ?PersonEntityInterface
     {
@@ -80,8 +76,6 @@ class PersonService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param PersonEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(PersonEntityInterface $entity): ?string
     {
@@ -110,8 +104,6 @@ class PersonService extends AbstractDbService
      *
      * @param int $page     Result page to load
      * @param int $pageSize Result count per page
-     *
-     * @return Paginator
      */
     public function getNewPeoplePaginator(int $page = 1, int $pageSize = 50): Paginator
     {
@@ -209,8 +201,6 @@ class PersonService extends AbstractDbService
      * @param string $first First name to search
      * @param string $last  Last name to search
      * @param string $extra Extra details
-     *
-     * @return ?PersonEntityInterface
      */
     public function getExactMatch(string $first, string $last, string $extra): ?PersonEntityInterface
     {

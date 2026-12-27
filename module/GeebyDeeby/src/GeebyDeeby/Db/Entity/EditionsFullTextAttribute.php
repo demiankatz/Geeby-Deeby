@@ -46,8 +46,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(
         name: 'Editions_Full_Text_Attribute_ID',
@@ -61,40 +59,30 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
 
     /**
      * Attribute name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Editions_Full_Text_Attribute_Name', type: 'string', length: 255, nullable: false)]
     protected string $attributeName;
 
     /**
      * RDF property.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Editions_Full_Text_Attribute_RDF_Property', type: 'string', length: 255, nullable: true)]
     protected ?string $rdfProperty;
 
     /**
      * Is HTML allowed?
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'Allow_HTML', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $allowHtml = false;
 
     /**
      * Display priority.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Display_Priority', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $displayPriority = 0;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -103,8 +91,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
 
     /**
      * Get the name of the attribute.
-     *
-     * @return string
      */
     public function getAttributeName(): string
     {
@@ -115,8 +101,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
      * Set the name of the attribute.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setAttributeName(string $name): static
     {
@@ -126,8 +110,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
 
     /**
      * Get the RDF property (or null if none).
-     *
-     * @return ?string
      */
     public function getRdfProperty(): ?string
     {
@@ -138,8 +120,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
      * Set the RDF property (or null if none).
      *
      * @param ?string $property New RDF property (or null to clear)
-     *
-     * @return static
      */
     public function setRdfProperty(?string $property): static
     {
@@ -149,8 +129,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
 
     /**
      * Does this attribute allow HTML?
-     *
-     * @return bool
      */
     public function allowsHtml(): bool
     {
@@ -161,8 +139,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
      * Set whether this attribute allows HTML.
      *
      * @param bool $state New state
-     *
-     * @return static
      */
     public function setAllowsHtml(bool $state): static
     {
@@ -172,8 +148,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
 
     /**
      * Get the display priority.
-     *
-     * @return int
      */
     public function getDisplayPriority(): int
     {
@@ -184,8 +158,6 @@ class EditionsFullTextAttribute extends AbstractEntity implements EditionsFullTe
      * Set the display priority.
      *
      * @param int $priority New display priority
-     *
-     * @return static
      */
     public function setDisplayPriority(int $priority): static
     {

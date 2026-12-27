@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Release date view helper
+ * Release date view helper.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 use function is_array;
 
 /**
- * Release date view helper
+ * Release date view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -46,7 +46,7 @@ use function is_array;
 class FormatReleaseDate
 {
     /**
-     * Month information
+     * Month information.
      *
      * @var array
      */
@@ -56,7 +56,7 @@ class FormatReleaseDate
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FixTitle $fixTitleHelper FixTitle view helper.
      */
@@ -67,12 +67,10 @@ class FormatReleaseDate
     }
 
     /**
-     * Format date information for display
+     * Format date information for display.
      *
      * @param array|EditionsReleaseDateEntityInterface $date        Date information
      * @param bool                                     $showEdition Show edition information
-     *
-     * @return string
      */
     public function __invoke(array|EditionsReleaseDateEntityInterface $date, bool $showEdition = false): string
     {

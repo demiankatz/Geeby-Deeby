@@ -51,14 +51,11 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
 
     /**
      * Item creator.
-     *
-     * @var ItemsCreator
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Item_Creator_ID',
         referencedColumnName: 'Item_Creator_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: ItemsCreator::class)]
@@ -66,14 +63,11 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
 
     /**
      * Citation.
-     *
-     * @var Citation
      */
     #[ORM\Id]
     #[ORM\JoinColumn(
         name: 'Citation_ID',
         referencedColumnName: 'Citation_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\ManyToOne(targetEntity: Citation::class)]
@@ -81,8 +75,6 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
 
     /**
      * Get associated creator.
-     *
-     * @return ItemsCreatorEntityInterface
      */
     public function getCreator(): ItemsCreatorEntityInterface
     {
@@ -93,8 +85,6 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
      * Set associated creator.
      *
      * @param int|ItemsCreatorEntityInterface $creator Associated creator entity or ID
-     *
-     * @return static
      */
     public function setCreator(int|ItemsCreatorEntityInterface $creator): static
     {
@@ -110,8 +100,6 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
 
     /**
      * Get associated citation.
-     *
-     * @return CitationEntityInterface
      */
     public function getCitation(): CitationEntityInterface
     {
@@ -122,8 +110,6 @@ class ItemsCreatorsCitation extends AbstractEntity implements ItemsCreatorsCitat
      * Set associated citation.
      *
      * @param int|CitationEntityInterface $citation Associated citation entity or ID
-     *
-     * @return static
      */
     public function setCitation(int|CitationEntityInterface $citation): static
     {

@@ -51,13 +51,10 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
 
     /**
      * Tag.
-     *
-     * @var Tag
      */
     #[ORM\JoinColumn(
         name: 'Tag_ID',
         referencedColumnName: 'Tag_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -93,8 +85,6 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -110,8 +100,6 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
 
     /**
      * Get associated tag.
-     *
-     * @return TagEntityInterface
      */
     public function getTag(): TagEntityInterface
     {
@@ -122,8 +110,6 @@ class ItemsTag extends AbstractEntity implements ItemsTagEntityInterface
      * Set associated tag.
      *
      * @param int|TagEntityInterface $tag Associated tag entity or ID
-     *
-     * @return static
      */
     public function setTag(int|TagEntityInterface $tag): static
     {

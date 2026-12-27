@@ -42,15 +42,11 @@ interface ItemsAltTitleEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -58,15 +54,11 @@ interface ItemsAltTitleEntityInterface extends EntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface;
 
@@ -74,15 +66,11 @@ interface ItemsAltTitleEntityInterface extends EntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static;
 
     /**
      * Get the alternate name associated with the item.
-     *
-     * @return string
      */
     public function getAltName(): string;
 
@@ -90,8 +78,6 @@ interface ItemsAltTitleEntityInterface extends EntityInterface
      * Set the alternate name associated with the item.
      *
      * @param string $name New name
-     *
-     * @return static
      */
     public function setAltName(string $name): static;
 }

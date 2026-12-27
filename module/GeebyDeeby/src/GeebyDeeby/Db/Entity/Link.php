@@ -51,8 +51,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Link_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,40 +59,30 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Link name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Link_Name', type: 'text', length: 255, nullable: false)]
     protected string $linkName;
 
     /**
      * URL.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'URL', type: 'text', length: 255, nullable: false)]
     protected string $url;
 
     /**
      * Description.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Description', type: 'text', length: 255, nullable: true)]
     protected string $description;
 
     /**
      * Date checked.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'Date_Checked', type: 'date', nullable: false, options: ['default' => '0000-00-00'])]
     protected ?DateTime $checked;
 
     /**
      * Link type.
-     *
-     * @var LinkType
      */
     #[ORM\JoinColumn(
         name: 'Link_Type_ID',
@@ -106,7 +94,7 @@ class Link extends AbstractEntity implements LinkEntityInterface
     protected LinkType $linkType;
 
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
@@ -115,8 +103,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -125,8 +111,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Get the name of the link.
-     *
-     * @return string
      */
     public function getLinkName(): string
     {
@@ -137,8 +121,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
      * Set the name of the link.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setLinkName(string $name): static
     {
@@ -148,8 +130,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Get the URL of the link.
-     *
-     * @return string
      */
     public function getUrl(): string
     {
@@ -160,8 +140,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
      * Set the URL of the link.
      *
      * @param string $url New url.
-     *
-     * @return static
      */
     public function setUrl(string $url): static
     {
@@ -171,8 +149,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Get a description of the link.
-     *
-     * @return string
      */
     public function getDescription(): string
     {
@@ -183,8 +159,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
      * Set the description of the link.
      *
      * @param string $description New description
-     *
-     * @return static
      */
     public function setDescription(string $description): static
     {
@@ -194,8 +168,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Set the date the link was last checked.
-     *
-     * @return DateTime
      */
     public function getDateChecked(): DateTime
     {
@@ -206,8 +178,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
      * Set the date the link was last checked.
      *
      * @param string|DateTime $checked Checked date
-     *
-     * @return static
      */
     public function setDateChecked(string|DateTime $checked): static
     {
@@ -217,8 +187,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
 
     /**
      * Get associated link type.
-     *
-     * @return LinkTypeEntityInterface
      */
     public function getLinkType(): LinkTypeEntityInterface
     {
@@ -229,8 +197,6 @@ class Link extends AbstractEntity implements LinkEntityInterface
      * Set associated link type.
      *
      * @param int|LinkTypeEntityInterface $linkType Associated linkType entity or ID
-     *
-     * @return static
      */
     public function setLinkType(int|LinkTypeEntityInterface $linkType): static
     {

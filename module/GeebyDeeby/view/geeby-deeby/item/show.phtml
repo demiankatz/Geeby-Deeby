@@ -201,7 +201,8 @@
               <a href="<?=$this->url('series', ['id' => $current['Series_ID']])?>">
                 <?=$this->escapeHtml($this->fixtitle(empty($current['Series_AltName']) ? $current['Series_Name'] : $current['Series_AltName']))?>
               </a>
-              <?php if ($current['Parent_Volume'] > 0 || $current['Parent_Position'] > 0 || $current['Parent_Replacement_Number'] > 0): ?>
+              <?php $hasNumber = $current['Parent_Volume'] > 0 || $current['Parent_Position'] > 0 || $current['Parent_Replacement_Number'] > 0; ?>
+              <?php if ($hasNumber || !empty($current['Extent_In_Parent'])): ?>
                 &mdash; <a href="<?=$this->url('item', ['id' => $current['Parent_Item_ID']])?>">
                   <?php if ($current['Parent_Volume'] > 0): ?>
                     v. <?=$this->escapeHtml($current['Parent_Volume'])?>
@@ -211,6 +212,9 @@
                   <?php endif; ?>
                   <?php if ($current['Parent_Replacement_Number'] > 0): ?>
                     (replacement title no. <?=$this->escapeHtml($current['Parent_Replacement_Number'])?>)
+                  <?php endif; ?>
+                  <?php if (!$hasNumber): ?>
+                    unnumbered issue
                   <?php endif; ?>
                 </a>
                 <?php if (!empty($current['Extent_In_Parent'])): ?>

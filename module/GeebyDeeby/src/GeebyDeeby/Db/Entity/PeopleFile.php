@@ -51,13 +51,10 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
 
     /**
      * Person.
-     *
-     * @var Person
      */
     #[ORM\JoinColumn(
         name: 'Person_ID',
         referencedColumnName: 'Person_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
 
     /**
      * File.
-     *
-     * @var File
      */
     #[ORM\JoinColumn(
         name: 'File_ID',
         referencedColumnName: 'File_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
 
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface
     {
@@ -93,8 +85,6 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static
     {
@@ -110,8 +100,6 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
 
     /**
      * Get associated file.
-     *
-     * @return FileEntityInterface
      */
     public function getFile(): FileEntityInterface
     {
@@ -122,8 +110,6 @@ class PeopleFile extends AbstractEntity implements PeopleFileEntityInterface
      * Set associated file.
      *
      * @param int|FileEntityInterface $file Associated file entity or ID
-     *
-     * @return static
      */
     public function setFile(int|FileEntityInterface $file): static
     {

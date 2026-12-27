@@ -51,8 +51,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'bigint', options: ['unsigned' => true], nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * Country.
-     *
-     * @var Country
      */
     #[ORM\JoinColumn(name: 'Country_ID', referencedColumnName: 'Country_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Country::class)]
@@ -70,8 +66,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * Predicate.
-     *
-     * @var Predicate
      */
     #[ORM\JoinColumn(name: 'Predicate_ID', referencedColumnName: 'Predicate_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Predicate::class)]
@@ -79,16 +73,12 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * URI.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'URI', type: 'string', length: 2048, nullable: false)]
     protected string $uri;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -97,8 +87,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * Get associated country.
-     *
-     * @return CountryEntityInterface
      */
     public function getCountry(): CountryEntityInterface
     {
@@ -109,8 +97,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
      * Set associated country.
      *
      * @param int|CountryEntityInterface $country Associated country entity or ID
-     *
-     * @return static
      */
     public function setCountry(int|CountryEntityInterface $country): static
     {
@@ -126,8 +112,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface
     {
@@ -138,8 +122,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static
     {
@@ -155,8 +137,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
 
     /**
      * Get the URI associated with the country.
-     *
-     * @return string
      */
     public function getUri(): string
     {
@@ -167,8 +147,6 @@ class CountriesUri extends AbstractEntity implements CountriesUriEntityInterface
      * Set the URI associated with the country.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static
     {

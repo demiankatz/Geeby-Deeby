@@ -42,8 +42,6 @@ interface ItemsInCollectionEntityInterface extends EntityInterface
 {
     /**
      * Get collected item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsInCollectionEntityInterface extends EntityInterface
      * Set collected item.
      *
      * @param int|ItemEntityInterface $item Collected item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get collection (container) item.
-     *
-     * @return ItemEntityInterface
      */
     public function getCollectionItem(): ItemEntityInterface;
 
@@ -67,15 +61,11 @@ interface ItemsInCollectionEntityInterface extends EntityInterface
      * Set collection (container) item.
      *
      * @param int|ItemEntityInterface $item Collection (container) item entity or ID
-     *
-     * @return static
      */
     public function setCollectionItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get position in collection.
-     *
-     * @return int
      */
     public function getPosition(): int;
 
@@ -83,15 +73,11 @@ interface ItemsInCollectionEntityInterface extends EntityInterface
      * Set position in collection.
      *
      * @param int $position Position in collection
-     *
-     * @return static
      */
     public function setPosition(int $position): static;
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface;
 
@@ -99,8 +85,6 @@ interface ItemsInCollectionEntityInterface extends EntityInterface
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static;
 }

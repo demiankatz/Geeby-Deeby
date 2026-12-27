@@ -51,8 +51,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Sequence_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Edition.
-     *
-     * @var Edition
      */
     #[ORM\JoinColumn(
         name: 'Edition_ID',
@@ -75,16 +71,12 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Product code.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Product_Code', type: 'text', length: 255, nullable: false)]
     protected string $productCode;
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -97,8 +89,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +97,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Get associated edition.
-     *
-     * @return ?EditionEntityInterface
      */
     public function getEdition(): EditionEntityInterface
     {
@@ -119,8 +107,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
      * Set associated edition.
      *
      * @param int|EditionEntityInterface $edition Associated edition entity or ID
-     *
-     * @return static
      */
     public function setEdition(int|EditionEntityInterface|null $edition): static
     {
@@ -136,8 +122,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Get the value of the product code.
-     *
-     * @return ?string
      */
     public function getProductCode(): ?string
     {
@@ -148,8 +132,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
      * Set the value of the product code.
      *
      * @param ?string $productCode New product code
-     *
-     * @return static
      */
     public function setProductCode(?string $productCode): static
     {
@@ -159,8 +141,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -171,8 +151,6 @@ class EditionsProductCode extends AbstractEntity implements EditionsProductCodeE
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {

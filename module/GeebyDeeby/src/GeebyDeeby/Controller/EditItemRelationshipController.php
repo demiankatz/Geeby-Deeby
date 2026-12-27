@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit item relationship controller
+ * Edit item relationship controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\ItemsRelationshipService;
 
 /**
- * Edit item relationship controller
+ * Edit item relationship controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\ItemsRelationshipService;
 class EditItemRelationshipController extends AbstractBase
 {
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditItemRelationshipController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */

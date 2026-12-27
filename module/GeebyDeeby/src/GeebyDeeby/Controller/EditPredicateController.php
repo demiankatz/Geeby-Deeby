@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit predicate controller
+ * Edit predicate controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\PredicateService;
 
 /**
- * Edit predicate controller
+ * Edit predicate controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\PredicateService;
 class EditPredicateController extends AbstractBase
 {
     /**
-     * Display a list of notes
+     * Display a list of notes.
      *
      * @return mixed
      */
@@ -57,7 +57,7 @@ class EditPredicateController extends AbstractBase
     }
 
     /**
-     * Operate on a single predicate
+     * Operate on a single predicate.
      *
      * @return mixed
      */

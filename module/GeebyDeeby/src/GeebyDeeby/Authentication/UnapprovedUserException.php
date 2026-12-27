@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Unapproved User Exception
+ * Unapproved User Exception.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeeby\Authentication;
 
 /**
- * Unapproved User Exception
+ * Unapproved User Exception.
  *
  * @category GeebyDeeby
  * @package  Authentication

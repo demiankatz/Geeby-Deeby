@@ -53,8 +53,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Item_Creator_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -63,8 +61,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(name: 'Item_ID', referencedColumnName: 'Item_ID', nullable: false, options: ['default' => 0])]
     #[ORM\ManyToOne(targetEntity: Item::class)]
@@ -72,8 +68,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Person.
-     *
-     * @var Person
      */
     #[ORM\JoinColumn(name: 'Person_ID', referencedColumnName: 'Person_ID', nullable: false, options: ['default' => 0])]
     #[ORM\ManyToOne(targetEntity: Person::class)]
@@ -81,8 +75,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Role.
-     *
-     * @var Role
      */
     #[ORM\JoinColumn(name: 'Role_ID', referencedColumnName: 'Role_ID', nullable: false, options: ['default' => 0])]
     #[ORM\ManyToOne(targetEntity: Role::class)]
@@ -90,8 +82,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -100,8 +90,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -112,8 +100,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -129,8 +115,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Get associated person.
-     *
-     * @return PersonEntityInterface
      */
     public function getPerson(): PersonEntityInterface
     {
@@ -141,8 +125,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
      * Set associated person.
      *
      * @param int|PersonEntityInterface $person Associated person entity or ID
-     *
-     * @return static
      */
     public function setPerson(int|PersonEntityInterface $person): static
     {
@@ -158,8 +140,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
 
     /**
      * Get associated role.
-     *
-     * @return RoleEntityInterface
      */
     public function getRole(): RoleEntityInterface
     {
@@ -170,8 +150,6 @@ class ItemsCreator extends AbstractEntity implements ItemsCreatorEntityInterface
      * Set associated role.
      *
      * @param int|RoleEntityInterface $role Associated role entity or ID
-     *
-     * @return static
      */
     public function setRole(int|RoleEntityInterface $role): static
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Person controller
+ * Person controller.
  *
  * PHP version 8
  *
@@ -43,7 +43,7 @@ use Laminas\View\Model\ViewModel;
 use function is_object;
 
 /**
- * Person controller
+ * Person controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -54,7 +54,7 @@ use function is_object;
 class PersonController extends AbstractBase
 {
     /**
-     * 303 redirect page
+     * 303 redirect page.
      *
      * @return mixed
      */
@@ -104,7 +104,7 @@ class PersonController extends AbstractBase
     }
 
     /**
-     * RDF representation page
+     * RDF representation page.
      *
      * @return mixed
      */
@@ -121,7 +121,7 @@ class PersonController extends AbstractBase
     }
 
     /**
-     * "Show person" page
+     * "Show person" page.
      *
      * @return mixed
      */
@@ -142,7 +142,7 @@ class PersonController extends AbstractBase
     }
 
     /**
-     * Person full text listing
+     * Person full text listing.
      *
      * Displays items associated with this person that have
      * available online full text sources.
@@ -166,7 +166,7 @@ class PersonController extends AbstractBase
     }
 
     /**
-     * Person list
+     * Person list.
      *
      * @return mixed
      */
@@ -176,7 +176,7 @@ class PersonController extends AbstractBase
         if ($extra === 'New') {
             return $this->forwardTo(__NAMESPACE__ . '\Person', 'new');
         }
-        $bios = (strtolower($extra) == 'bios');
+        $bios = (strtolower($extra) === 'bios');
         return $this->createViewModel(
             [
                 'bioMode' => $bios,
@@ -186,9 +186,7 @@ class PersonController extends AbstractBase
     }
 
     /**
-     * New people action
-     *
-     * @return ViewModel
+     * New people action.
      */
     public function newAction(): ViewModel
     {
@@ -199,7 +197,7 @@ class PersonController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */
@@ -210,7 +208,7 @@ class PersonController extends AbstractBase
 
     /**
      * Get the view model representing the specified person (or false if
-     * invalid ID)
+     * invalid ID).
      *
      * @param int    $id   ID of person to load
      * @param string $sort Sort type

@@ -57,8 +57,6 @@ class ItemService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemEntityInterface
      */
     public function createEntity(): ItemEntityInterface
     {
@@ -71,8 +69,6 @@ class ItemService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?ItemEntityInterface
      */
     public function getByPrimaryKey(int $id): ?ItemEntityInterface
     {
@@ -83,8 +79,6 @@ class ItemService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param ItemEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(ItemEntityInterface $entity): ?string
     {
@@ -109,8 +103,6 @@ class ItemService extends AbstractDbService
      *
      * @param string $query The user query.
      * @param ?int   $limit Limit on returned rows (null for no limit).
-     *
-     * @return mixed
      */
     public function getSuggestions(string $query, ?int $limit = null): array
     {
@@ -141,8 +133,6 @@ class ItemService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {
@@ -160,8 +150,6 @@ class ItemService extends AbstractDbService
      * @param int  $seriesID        Series ID
      * @param bool $topOnly         Retrieve only top-level items?
      * @param bool $groupByMaterial Should we group results by material type?
-     *
-     * @return mixed
      */
     public function getItemsForSeries(
         int $seriesID,
@@ -212,8 +200,6 @@ class ItemService extends AbstractDbService
      * Get a list of children for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getItemChildren(int $itemID): array
     {
@@ -235,8 +221,6 @@ class ItemService extends AbstractDbService
      * Get a list of parents for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getItemParents(int $itemID): array
     {
@@ -257,8 +241,6 @@ class ItemService extends AbstractDbService
      * Get a list of items for the specified edition.
      *
      * @param int $editionID Edition ID
-     *
-     * @return array
      */
     public function getItemsForEdition(int $editionID): array
     {
@@ -275,11 +257,9 @@ class ItemService extends AbstractDbService
     }
 
     /**
-     * Get items with online full text associated with a person
+     * Get items with online full text associated with a person.
      *
      * @param int $personId Person_ID to filter by
-     *
-     * @return array
      */
     public function getItemsWithFullTextByPerson(int $personId): array
     {
@@ -299,8 +279,6 @@ class ItemService extends AbstractDbService
      *
      * @param int $page     Result page to load
      * @param int $pageSize Result count per page
-     *
-     * @return Paginator
      */
     public function getNewItemsPaginator(int $page = 1, int $pageSize = 50): Paginator
     {

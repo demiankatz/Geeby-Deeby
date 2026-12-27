@@ -69,7 +69,7 @@ use function is_int;
 class EditionService extends AbstractDbService
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager      $entityManager      Entity manager
      * @param PersistenceManager $persistenceManager Persistence manager
@@ -86,8 +86,6 @@ class EditionService extends AbstractDbService
 
     /**
      * Create an empty entity.
-     *
-     * @return EditionEntityInterface
      */
     public function createEntity(): EditionEntityInterface
     {
@@ -100,8 +98,6 @@ class EditionService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?EditionEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionEntityInterface
     {
@@ -112,8 +108,6 @@ class EditionService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param EditionEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(EditionEntityInterface $entity): ?string
     {
@@ -173,8 +167,6 @@ class EditionService extends AbstractDbService
      *
      * @param EditionEntityInterface $edition Edition to start with
      * @param bool                   $next    Get next (true) or previous (false)?
-     *
-     * @return ?EditionEntityInterface
      */
     protected function getAdjacentInSeries(EditionEntityInterface $edition, bool $next): ?EditionEntityInterface
     {
@@ -197,7 +189,7 @@ class EditionService extends AbstractDbService
         for ($i = 0; $i < count($fields); $i++) {
             $subclauses = [];
             for ($j = 0; $j <= $i; $j++) {
-                if ($j == $i) {
+                if ($j === $i) {
                     $operator = $next ? '>' : '<';
                 } else {
                     $operator = '=';
@@ -222,8 +214,6 @@ class EditionService extends AbstractDbService
      * Get previous edition in series.
      *
      * @param EditionEntityInterface $edition Edition to start with
-     *
-     * @return ?EditionEntityInterface
      */
     public function getNextInSeries(EditionEntityInterface $edition): ?EditionEntityInterface
     {
@@ -277,8 +267,6 @@ class EditionService extends AbstractDbService
      * Perform a keyword search.
      *
      * @param array $tokens Keywords.
-     *
-     * @return array
      */
     public function keywordSearch(array $tokens): array
     {
@@ -294,8 +282,6 @@ class EditionService extends AbstractDbService
      * Get parent item for the specified edition (false if none).
      *
      * @param int $editionID Edition ID
-     *
-     * @return ?array
      */
     public function getParentItemForEdition(int $editionID): ?array
     {
@@ -363,8 +349,6 @@ class EditionService extends AbstractDbService
      *
      * @param int  $itemID         Item ID.
      * @param bool $includeParents Should we include information on parent items?
-     *
-     * @return array
      */
     public function getEditionsForItem(int $itemID, bool $includeParents = false): array
     {
@@ -411,14 +395,13 @@ class EditionService extends AbstractDbService
      *
      * @param string $field Field to match
      * @param int    $value Value to match
-     *
-     * @return mixed
      */
     protected function getPublishersForWhereClause(string $field, int $value): array
     {
         $dql = 'SELECT p.id AS Publisher_ID, p.publisherName as Publisher_Name, n.id AS Note_ID, n.note AS Note, '
             . 'pa.street AS Street, pi.imprintName AS Imprint_Name, '
-            . 'co.id AS Country_ID, co.countryName AS Country_Name, ci.id AS City_ID, ci.cityName AS City_Name '
+            . 'co.id AS Country_ID, co.countryName AS Country_Name, ci.id AS City_ID, ci.cityName AS City_Name, '
+            . 'e.id AS Edition_ID, e.editionName AS Edition_Name '
             . 'FROM ' . SeriesPublisher::class . ' sp INNER JOIN ' . Publisher::class . ' p ON sp.publisher=p.id '
             . 'INNER JOIN ' . Edition::class . ' e ON sp.id=e.preferredSeriesPublisher '
             . 'LEFT JOIN ' . PublishersAddress::class . ' pa ON sp.address=pa.id '
@@ -436,8 +419,6 @@ class EditionService extends AbstractDbService
      * Retrieve publishers for the specified edition.
      *
      * @param int $id Edition ID.
-     *
-     * @return array
      */
     public function getPublishersForEdition(int $id): array
     {
@@ -448,8 +429,6 @@ class EditionService extends AbstractDbService
      * Retrieve publishers for the specified item.
      *
      * @param int $itemID Item ID.
-     *
-     * @return array
      */
     public function getPublishersForItem(int $itemID): array
     {
@@ -462,7 +441,6 @@ class EditionService extends AbstractDbService
      * @param int $id ID of edition to delete
      *
      * @throws \Exception
-     * @return void
      */
     public function safeDelete(int $id): void
     {
@@ -505,8 +483,6 @@ class EditionService extends AbstractDbService
      *
      * @param int|EditionEntityInterface $from Source item (object or ID)
      * @param int|EditionEntityInterface $to   Target item (object or ID)
-     *
-     * @return void
      */
     public function copyAssociatedInfo(int|EditionEntityInterface $from, int|EditionEntityInterface $to): void
     {
@@ -531,8 +507,6 @@ class EditionService extends AbstractDbService
      *
      * @param EditionEntityInterface $source    Edition to copy
      * @param array                  $overrides Fields to override during copying
-     *
-     * @return EditionEntityInterface
      */
     public function copyEdition(EditionEntityInterface $source, array $overrides = []): EditionEntityInterface
     {
@@ -577,8 +551,6 @@ class EditionService extends AbstractDbService
      *
      * @param int $from Edition to copy from
      * @param int $to   Edition to copy to
-     *
-     * @return void
      */
     public function copyCredits(int $from, int $to): void
     {
@@ -631,8 +603,6 @@ class EditionService extends AbstractDbService
      * Insert edition callback (used by handleGenericLink for adding children to editions).
      *
      * @param EditionEntityInterface $new Newly created edition.
-     *
-     * @return void
      */
     public function insertChildEditionCallback(EditionEntityInterface $new): void
     {
@@ -652,8 +622,6 @@ class EditionService extends AbstractDbService
      * Insert edition callback (used by handleGenericLink for adding top-level editions to series).
      *
      * @param EditionEntityInterface $new Newly created edition.
-     *
-     * @return void
      */
     public function insertSeriesEditionCallback(EditionEntityInterface $new): void
     {
@@ -730,8 +698,6 @@ class EditionService extends AbstractDbService
      * Check for missing creators in a series.
      *
      * @param int $seriesId Series to check
-     *
-     * @return array
      */
     public function getMissingCreators(int $seriesId): array
     {
@@ -750,8 +716,6 @@ class EditionService extends AbstractDbService
      * Check for missing credits in a series.
      *
      * @param int $seriesId Series to check
-     *
-     * @return array
      */
     public function getMissingCredits(int $seriesId): array
     {
@@ -770,8 +734,6 @@ class EditionService extends AbstractDbService
      * Check for missing dates in a series.
      *
      * @param int $seriesId Series to check
-     *
-     * @return array
      */
     public function getMissingDates(int $seriesId): array
     {
@@ -790,8 +752,6 @@ class EditionService extends AbstractDbService
      * Get date statistics for a series.
      *
      * @param int $seriesId Series to check
-     *
-     * @return array
      */
     public function getSeriesDateStats(int $seriesId): array
     {
@@ -809,8 +769,6 @@ class EditionService extends AbstractDbService
      * Get item statistics for a series.
      *
      * @param int $seriesId Series to check
-     *
-     * @return array
      */
     public function getSeriesItemStats(int $seriesId): array
     {

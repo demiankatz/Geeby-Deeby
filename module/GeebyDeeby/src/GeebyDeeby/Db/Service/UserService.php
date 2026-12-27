@@ -47,8 +47,6 @@ class UserService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return UserEntityInterface
      */
     public function createEntity(): UserEntityInterface
     {
@@ -61,8 +59,6 @@ class UserService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?UserEntityInterface
      */
     public function getByPrimaryKey(int $id): ?UserEntityInterface
     {
@@ -73,8 +69,6 @@ class UserService extends AbstractDbService
      * Retrieve a user entity by username.
      *
      * @param string $username Username
-     *
-     * @return ?UserEntityInterface
      */
     public function getByUsername(string $username): ?UserEntityInterface
     {
@@ -89,8 +83,6 @@ class UserService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param UserEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(UserEntityInterface $entity): ?string
     {

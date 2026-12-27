@@ -51,8 +51,6 @@ class ItemsTagService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return ItemsTagEntityInterface
      */
     public function createEntity(): ItemsTagEntityInterface
     {
@@ -66,8 +64,6 @@ class ItemsTagService extends AbstractDbService
      *
      * @param int    $tagID Tag ID
      * @param string $sort  Sort type (title or series; default = title)
-     *
-     * @return array
      */
     public function getItemsForTag(int $tagID, string $sort = 'title'): array
     {
@@ -115,8 +111,6 @@ class ItemsTagService extends AbstractDbService
      *
      * @param int $itemId Item ID
      * @param int $tagId  Tag ID
-     *
-     * @return ?ItemsTagEntityInterface
      */
     public function getByItemAndTag(int $itemId, int $tagId): ?ItemsTagEntityInterface
     {

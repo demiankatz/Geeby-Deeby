@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Cleanup controller
+ * Cleanup controller.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use GeebyDeeby\Db\Service\ItemsInCollectionService;
 use function is_object;
 
 /**
- * Cleanup controller
+ * Cleanup controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -47,7 +47,7 @@ use function is_object;
 class CleanupController extends AbstractBase
 {
     /**
-     * Main action
+     * Main action.
      *
      * @return mixed
      */
@@ -136,7 +136,7 @@ class CleanupController extends AbstractBase
     }
 
     /**
-     * Migrate item hierarchies to edition hierarchies
+     * Migrate item hierarchies to edition hierarchies.
      *
      * @return mixed
      */
@@ -158,7 +158,7 @@ class CleanupController extends AbstractBase
     }
 
     /**
-     * Duplicate image cleanup action
+     * Duplicate image cleanup action.
      *
      * @return mixed
      */

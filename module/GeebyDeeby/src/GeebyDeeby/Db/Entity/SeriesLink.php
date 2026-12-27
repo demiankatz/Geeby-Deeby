@@ -51,13 +51,10 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
 
     /**
      * Link.
-     *
-     * @var Link
      */
     #[ORM\JoinColumn(
         name: 'Link_ID',
         referencedColumnName: 'Link_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -93,8 +85,6 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -110,8 +100,6 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
 
     /**
      * Get associated link.
-     *
-     * @return LinkEntityInterface
      */
     public function getLink(): LinkEntityInterface
     {
@@ -122,8 +110,6 @@ class SeriesLink extends AbstractEntity implements SeriesLinkEntityInterface
      * Set associated link.
      *
      * @param int|LinkEntityInterface $link Associated link entity or ID
-     *
-     * @return static
      */
     public function setLink(int|LinkEntityInterface $link): static
     {

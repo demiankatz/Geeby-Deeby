@@ -42,8 +42,6 @@ interface SeriesLinkEntityInterface extends EntityInterface
 {
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface;
 
@@ -51,15 +49,11 @@ interface SeriesLinkEntityInterface extends EntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static;
 
     /**
      * Get associated link.
-     *
-     * @return LinkEntityInterface
      */
     public function getLink(): LinkEntityInterface;
 
@@ -67,8 +61,6 @@ interface SeriesLinkEntityInterface extends EntityInterface
      * Set associated link.
      *
      * @param int|LinkEntityInterface $link Associated link entity or ID
-     *
-     * @return static
      */
     public function setLink(int|LinkEntityInterface $link): static;
 }

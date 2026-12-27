@@ -1,7 +1,7 @@
 <?php
 
 /**
- * View helper to group together edition data
+ * View helper to group together edition data.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use function is_callable;
 use function is_object;
 
 /**
- * View helper to group together edition data
+ * View helper to group together edition data.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -47,7 +47,7 @@ use function is_object;
 class GroupEditions
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FixTitle $fixTitleHelper FixTitle view helper.
      */
@@ -58,7 +58,7 @@ class GroupEditions
     }
 
     /**
-     * Group together edition data
+     * Group together edition data.
      *
      * @param array   $data            Data to work with
      * @param string  $groupField      Field to group data on
@@ -97,7 +97,7 @@ class GroupEditions
         $edCount = count($editions);
         $final = [];
         foreach ($grouped as $value => $details) {
-            $showEds = (count($editionsByGroup[$value]) != $edCount && $edCount > 1);
+            $showEds = (count($editionsByGroup[$value]) !== $edCount && $edCount > 1);
             $notes = [];
             foreach ($details as $detail) {
                 // Use entity interface where appropriate:

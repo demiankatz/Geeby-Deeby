@@ -42,15 +42,11 @@ interface PublishersUriEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface;
 
@@ -58,15 +54,11 @@ interface PublishersUriEntityInterface extends EntityInterface
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static;
 
     /**
      * Get associated predicate.
-     *
-     * @return PredicateEntityInterface
      */
     public function getPredicate(): PredicateEntityInterface;
 
@@ -74,15 +66,11 @@ interface PublishersUriEntityInterface extends EntityInterface
      * Set associated predicate.
      *
      * @param int|PredicateEntityInterface $predicate Associated predicate entity or ID
-     *
-     * @return static
      */
     public function setPredicate(int|PredicateEntityInterface $predicate): static;
 
     /**
      * Get the URI associated with the publisher.
-     *
-     * @return string
      */
     public function getUri(): string;
 
@@ -90,8 +78,6 @@ interface PublishersUriEntityInterface extends EntityInterface
      * Set the URI associated with the publisher.
      *
      * @param string $uri New URI.
-     *
-     * @return static
      */
     public function setUri(string $uri): static;
 }

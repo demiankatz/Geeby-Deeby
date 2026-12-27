@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit item creator controller
+ * Edit item creator controller.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeeby\Controller;
 use GeebyDeeby\Db\Service\ItemsCreatorsCitationService;
 
 /**
- * Edit item creator controller
+ * Edit item creator controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\ItemsCreatorsCitationService;
 class EditItemCreatorController extends AbstractBase
 {
     /**
-     * Deal with citations
+     * Deal with citations.
      *
      * @return mixed
      */

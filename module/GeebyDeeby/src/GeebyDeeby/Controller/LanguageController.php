@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Language controller
+ * Language controller.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use GeebyDeeby\Db\Service\SeriesService;
 use function is_object;
 
 /**
- * Language controller
+ * Language controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -46,7 +46,7 @@ use function is_object;
 class LanguageController extends AbstractBase
 {
     /**
-     * "Show language" page
+     * "Show language" page.
      *
      * @return mixed
      */
@@ -66,7 +66,7 @@ class LanguageController extends AbstractBase
     }
 
     /**
-     * Language list
+     * Language list.
      *
      * @return mixed
      */
@@ -78,7 +78,7 @@ class LanguageController extends AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

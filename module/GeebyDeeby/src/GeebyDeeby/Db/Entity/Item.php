@@ -50,8 +50,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Item_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -60,32 +58,24 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Item name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Item_Name', type: 'text', length: 65535, nullable: false)]
     protected string $itemName;
 
     /**
      * Item errata.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Item_Errata', type: 'text', length: 65535, nullable: true)]
     protected ?string $errata;
 
     /**
      * Item thanks.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'Item_Thanks', type: 'text', length: 255, nullable: true)]
     protected ?string $thanks;
 
     /**
      * Material type.
-     *
-     * @var MaterialType
      */
     #[ORM\JoinColumn(
         name: 'Material_Type_ID',
@@ -98,8 +88,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -108,8 +96,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Get the name of the item.
-     *
-     * @return string
      */
     public function getItemName(): string
     {
@@ -120,8 +106,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
      * Set the name of the item.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setItemName(string $name): static
     {
@@ -131,8 +115,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Get errata for the item.
-     *
-     * @return ?string
      */
     public function getErrata(): ?string
     {
@@ -143,8 +125,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
      * Set errata for the item.
      *
      * @param ?string $errata New errata
-     *
-     * @return static
      */
     public function setErrata(?string $errata): static
     {
@@ -154,8 +134,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Get thanks for the item.
-     *
-     * @return ?string
      */
     public function getThanks(): ?string
     {
@@ -166,8 +144,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
      * Set thanks for the item.
      *
      * @param ?string $thanks New thanks
-     *
-     * @return static
      */
     public function setThanks(?string $thanks): static
     {
@@ -177,8 +153,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Get associated material type.
-     *
-     * @return MaterialTypeEntityInterface
      */
     public function getMaterialType(): MaterialTypeEntityInterface
     {
@@ -189,8 +163,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
      * Set associated material type.
      *
      * @param int|MaterialTypeEntityInterface $materialType Associated materialType entity or ID
-     *
-     * @return static
      */
     public function setMaterialType(int|MaterialTypeEntityInterface $materialType): static
     {
@@ -206,8 +178,6 @@ class Item extends AbstractEntity implements ItemEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

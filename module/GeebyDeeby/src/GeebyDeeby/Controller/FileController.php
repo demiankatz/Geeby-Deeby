@@ -1,7 +1,7 @@
 <?php
 
 /**
- * File controller
+ * File controller.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use GeebyDeeby\Db\Service\FileService;
 use function count;
 
 /**
- * File controller
+ * File controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -45,7 +45,7 @@ use function count;
 class FileController extends AbstractBase
 {
     /**
-     * File list
+     * File list.
      *
      * @return mixed
      */
@@ -62,7 +62,7 @@ class FileController extends AbstractBase
         // Build custom groups:
         foreach ($groups as $name => $includes) {
             $files[$name] = $service->getFilesByType($includes);
-            if (count($files[$name]) == 0) {
+            if (count($files[$name]) === 0) {
                 unset($files[$name]);
             }
             $excludes = array_merge($includes, $excludes);

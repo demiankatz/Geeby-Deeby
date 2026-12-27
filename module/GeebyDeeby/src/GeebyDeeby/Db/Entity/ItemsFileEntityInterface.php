@@ -42,8 +42,6 @@ interface ItemsFileEntityInterface extends EntityInterface
 {
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsFileEntityInterface extends EntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get associated file.
-     *
-     * @return FileEntityInterface
      */
     public function getFile(): FileEntityInterface;
 
@@ -67,8 +61,6 @@ interface ItemsFileEntityInterface extends EntityInterface
      * Set associated file.
      *
      * @param int|FileEntityInterface $file Associated file entity or ID
-     *
-     * @return static
      */
     public function setFile(int|FileEntityInterface $file): static;
 }

@@ -51,8 +51,6 @@ class EditionsFullTextService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsFullTextEntityInterface
      */
     public function createEntity(): EditionsFullTextEntityInterface
     {
@@ -65,8 +63,6 @@ class EditionsFullTextService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?EditionsFullTextEntityInterface
      */
     public function getByPrimaryKey(int $id): ?EditionsFullTextEntityInterface
     {
@@ -152,8 +148,6 @@ class EditionsFullTextService extends AbstractDbService
      * @param ?int $series Series ID (optional limiter)
      * @param bool $fuzzy  Use fuzzy matching? (default = false)
      * @param ?int $source Full text source ID (optional limiter)
-     *
-     * @return array
      */
     public function getItemsWithFullText(
         ?int $series = null,

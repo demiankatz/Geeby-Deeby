@@ -42,8 +42,6 @@ interface ItemsDescriptionEntityInterface extends EntityInterface
 {
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsDescriptionEntityInterface extends EntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get the description source.
-     *
-     * @return string
      */
     public function getSource(): string;
 
@@ -67,15 +61,11 @@ interface ItemsDescriptionEntityInterface extends EntityInterface
      * Set the description source.
      *
      * @param string $source New source.
-     *
-     * @return static
      */
     public function setSource(string $source): static;
 
     /**
      * Get a description of the item.
-     *
-     * @return string
      */
     public function getDescription(): string;
 
@@ -83,8 +73,6 @@ interface ItemsDescriptionEntityInterface extends EntityInterface
      * Set the description.
      *
      * @param string $description New description
-     *
-     * @return static
      */
     public function setDescription(string $description): static;
 }

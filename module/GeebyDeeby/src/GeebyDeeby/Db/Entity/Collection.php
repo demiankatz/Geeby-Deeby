@@ -53,13 +53,10 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -68,13 +65,10 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -83,13 +77,10 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * User.
-     *
-     * @var ?User
      */
     #[ORM\JoinColumn(
         name: 'User_ID',
         referencedColumnName: 'User_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -98,8 +89,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * What type of collection is this?
-     *
-     * @var CollectionStatus
      */
     #[ORM\Id]
     #[ORM\Column(
@@ -113,16 +102,12 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Collection note.
-     *
-     * @var ?string
      */
     #[Orm\Column(name: 'Collection_Note', type: 'text', length: 255, nullable: true)]
     protected ?string $note;
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -133,8 +118,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -150,8 +133,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -162,8 +143,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -179,8 +158,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Get associated User (if any).
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {
@@ -191,8 +168,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
      * Set associated User (if any).
      *
      * @param int|UserEntityInterface $user Associated User entity or ID (null for none)
-     *
-     * @return static
      */
     public function setUser(int|UserEntityInterface $user): static
     {
@@ -208,8 +183,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Get collection status (have, want, or extra).
-     *
-     * @return string
      */
     public function getStatus(): string
     {
@@ -220,8 +193,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
      * Set collection status (have, want, or extra).
      *
      * @param string $status New status
-     *
-     * @return static
      */
     public function setStatus(string $status): static
     {
@@ -231,8 +202,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
 
     /**
      * Get the note associated with the collection entry.
-     *
-     * @return ?string
      */
     public function getNote(): ?string
     {
@@ -243,8 +212,6 @@ class Collection extends AbstractEntity implements CollectionEntityInterface
      * Set the note associated with the collection entry.
      *
      * @param ?string $note New note (null to clear)
-     *
-     * @return static
      */
     public function setNote(?string $note): static
     {

@@ -50,8 +50,6 @@ class SeriesReviewService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesReviewEntityInterface
      */
     public function createEntity(): SeriesReviewEntityInterface
     {
@@ -66,8 +64,6 @@ class SeriesReviewService extends AbstractDbService
      * @param int     $seriesID Series ID
      * @param ?string $approved 'y' to get only approved series, 'n' for only
      * unapproved series, null for all series
-     *
-     * @return array
      */
     public function getReviewsForSeries(int $seriesID, ?string $approved = 'y'): array
     {
@@ -92,8 +88,6 @@ class SeriesReviewService extends AbstractDbService
      * @param ?int    $userID   User ID (null for all users)
      * @param ?string $approved 'y' to get only approved series, 'n' for only
      * unapproved series, null for all series
-     *
-     * @return array
      */
     public function getReviewsByUser(?int $userID, ?string $approved = 'y'): array
     {
@@ -120,8 +114,6 @@ class SeriesReviewService extends AbstractDbService
 
     /**
      * Get recent series comments.
-     *
-     * @return array
      */
     public function getRecentSeriesComments(): array
     {
@@ -141,8 +133,6 @@ class SeriesReviewService extends AbstractDbService
      *
      * @param int|UserEntityInterface   $user   User ID or entity
      * @param int|SeriesEntityInterface $series Series ID or entity
-     *
-     * @return ?SeriesReviewEntityInterface
      */
     public function getByUserAndSeries(
         int|UserEntityInterface $user,

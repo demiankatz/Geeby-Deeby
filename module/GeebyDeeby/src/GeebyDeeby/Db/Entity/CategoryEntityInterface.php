@@ -42,15 +42,11 @@ interface CategoryEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the category.
-     *
-     * @return string
      */
     public function getCategoryName(): string;
 
@@ -58,15 +54,11 @@ interface CategoryEntityInterface extends EntityInterface
      * Set the name of the category.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setCategoryName(string $name): static;
 
     /**
      * Get a description of the category.
-     *
-     * @return ?string
      */
     public function getDescription(): ?string;
 
@@ -74,8 +66,6 @@ interface CategoryEntityInterface extends EntityInterface
      * Set the description.
      *
      * @param ?string $description New description
-     *
-     * @return static
      */
     public function setDescription(?string $description): static;
 }

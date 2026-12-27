@@ -6,7 +6,7 @@ $modules = [
     'GeebyDeebyLegacy',
     'GeebyDeebyLocal',
 ];
-if (PHP_SAPI == 'cli') {
+if (PHP_SAPI === 'cli') {
     $modules[] = 'GeebyDeebyConsole';
 }
 return [

@@ -48,8 +48,6 @@ class SeriesCategoryService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesCategoryEntityInterface
      */
     public function createEntity(): SeriesCategoryEntityInterface
     {
@@ -79,8 +77,6 @@ class SeriesCategoryService extends AbstractDbService
      * Get a list of tags for the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getCategoriesForSeries(int $seriesID): array
     {
@@ -96,8 +92,6 @@ class SeriesCategoryService extends AbstractDbService
      * Delete the categories for a series.
      *
      * @param int $seriesId Series ID
-     *
-     * @return void
      */
     public function deleteCategoriesForSeries(int $seriesId): void
     {
@@ -112,8 +106,6 @@ class SeriesCategoryService extends AbstractDbService
      *
      * @param int   $seriesId   Series ID
      * @param int[] $categories Category IDs
-     *
-     * @return void
      */
     public function setCategoriesForSeries(int $seriesId, array $categories): void
     {

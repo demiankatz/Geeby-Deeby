@@ -51,13 +51,10 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
 
     /**
      * Source item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Source_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
 
     /**
      * Translated item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Trans_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
 
     /**
      * Get source item.
-     *
-     * @return ItemEntityInterface
      */
     public function getSourceItem(): ItemEntityInterface
     {
@@ -93,8 +85,6 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
      * Set source item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setSourceItem(int|ItemEntityInterface $item): static
     {
@@ -110,8 +100,6 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
 
     /**
      * Get translated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getTranslatedItem(): ItemEntityInterface
     {
@@ -122,8 +110,6 @@ class ItemsTranslation extends AbstractEntity implements ItemsTranslationEntityI
      * Set translated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setTranslatedItem(int|ItemEntityInterface $item): static
     {

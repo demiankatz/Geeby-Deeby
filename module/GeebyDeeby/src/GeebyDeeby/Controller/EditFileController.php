@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Edit file controller
+ * Edit file controller.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use GeebyDeeby\Db\Service\PeopleFileService;
 use GeebyDeeby\Db\Service\SeriesFileService;
 
 /**
- * Edit file controller
+ * Edit file controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -47,7 +47,7 @@ use GeebyDeeby\Db\Service\SeriesFileService;
 class EditFileController extends AbstractBase
 {
     /**
-     * Display a list of files
+     * Display a list of files.
      *
      * @return mixed
      */
@@ -66,7 +66,7 @@ class EditFileController extends AbstractBase
     }
 
     /**
-     * Operate on a single person
+     * Operate on a single person.
      *
      * @return mixed
      */
@@ -95,7 +95,7 @@ class EditFileController extends AbstractBase
     }
 
     /**
-     * Display a list of types
+     * Display a list of types.
      *
      * @return mixed
      */
@@ -109,7 +109,7 @@ class EditFileController extends AbstractBase
     }
 
     /**
-     * Operate on a single type
+     * Operate on a single type.
      *
      * @return mixed
      */
@@ -121,7 +121,7 @@ class EditFileController extends AbstractBase
     }
 
     /**
-     * Deal with file/item links
+     * Deal with file/item links.
      *
      * @return mixed
      */
@@ -139,7 +139,7 @@ class EditFileController extends AbstractBase
     }
 
     /**
-     * Deal with file/item links
+     * Deal with file/item links.
      *
      * @return mixed
      */
@@ -157,7 +157,7 @@ class EditFileController extends AbstractBase
     }
 
     /**
-     * Deal with file/series links
+     * Deal with file/series links.
      *
      * @return mixed
      */

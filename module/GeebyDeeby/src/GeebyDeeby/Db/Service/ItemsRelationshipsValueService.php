@@ -51,7 +51,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 class ItemsRelationshipsValueService extends AbstractDbService
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager            $entityManager            Entity manager
      * @param PersistenceManager       $persistenceManager       Persistence manager
@@ -68,8 +68,6 @@ class ItemsRelationshipsValueService extends AbstractDbService
 
     /**
      * Create an empty entity.
-     *
-     * @return ItemsRelationshipsValueEntityInterface
      */
     public function createEntity(): ItemsRelationshipsValueEntityInterface
     {
@@ -82,8 +80,6 @@ class ItemsRelationshipsValueService extends AbstractDbService
      * Get a list of items related to the provided subject item ID.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getItemsRelatedtoObjectItem(int $itemID): array
     {
@@ -101,8 +97,6 @@ class ItemsRelationshipsValueService extends AbstractDbService
      * Get a list of items related to the provided subject item ID.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getItemsRelatedtoSubjectItem(int $itemID): array
     {
@@ -120,8 +114,6 @@ class ItemsRelationshipsValueService extends AbstractDbService
      * Get a list of relationships for the specified item.
      *
      * @param int $itemID Item ID
-     *
-     * @return array
      */
     public function getRelationshipsForItem(int $itemID): array
     {
@@ -156,8 +148,6 @@ class ItemsRelationshipsValueService extends AbstractDbService
      * @param int|ItemEntityInterface              $subject      Subject item ID or entity
      * @param int|ItemEntityInterface              $object       Object item ID or entity
      * @param int|ItemsRelationshipEntityInterface $relationship Relationship ID or entity
-     *
-     * @return ?ItemsRelationshipsValueEntityInterface
      */
     public function getBySubjectAndObjectAndRelationship(
         int|ItemEntityInterface $subject,

@@ -54,8 +54,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Series_Publisher_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -64,8 +62,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Series_ID',
@@ -78,8 +74,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Publisher.
-     *
-     * @var Publisher
      */
     #[ORM\JoinColumn(
         name: 'Publisher_ID',
@@ -92,8 +86,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Note.
-     *
-     * @var ?Note
      */
     #[ORM\JoinColumn(
         name: 'Note_ID',
@@ -106,8 +98,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Imprint.
-     *
-     * @var ?PublishersImprint
      */
     #[ORM\JoinColumn(
         name: 'Imprint_ID',
@@ -120,8 +110,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Address.
-     *
-     * @var ?PublishersAddress
      */
     #[ORM\JoinColumn(
         name: 'Address_ID',
@@ -134,8 +122,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -144,8 +130,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Get associated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSeries(): SeriesEntityInterface
     {
@@ -156,8 +140,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
      * Set associated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSeries(int|SeriesEntityInterface $series): static
     {
@@ -173,8 +155,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface
     {
@@ -185,8 +165,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static
     {
@@ -202,8 +180,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Get associated note (if any).
-     *
-     * @return ?NoteEntityInterface
      */
     public function getNote(): ?NoteEntityInterface
     {
@@ -214,8 +190,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
      * Set associated note (if any).
      *
      * @param int|NoteEntityInterface|null $note Associated note entity or ID (null for none)
-     *
-     * @return static
      */
     public function setNote(int|NoteEntityInterface|null $note): static
     {
@@ -231,8 +205,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Get associated imprint (if any).
-     *
-     * @return ?PublishersImprintEntityInterface
      */
     public function getImprint(): ?PublishersImprintEntityInterface
     {
@@ -243,8 +215,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
      * Set associated imprint (if any).
      *
      * @param int|PublishersImprintEntityInterface|null $imprint Associated imprint entity or ID (null for none)
-     *
-     * @return static
      */
     public function setImprint(int|PublishersImprintEntityInterface|null $imprint): static
     {
@@ -260,8 +230,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
 
     /**
      * Get associated address (if any).
-     *
-     * @return ?PublishersAddressEntityInterface
      */
     public function getAddress(): ?PublishersAddressEntityInterface
     {
@@ -272,8 +240,6 @@ class SeriesPublisher extends AbstractEntity implements SeriesPublisherEntityInt
      * Set associated address (if any).
      *
      * @param int|PublishersAddressEntityInterface|null $address Associated address entity or ID (null for none)
-     *
-     * @return static
      */
     public function setAddress(int|PublishersAddressEntityInterface|null $address): static
     {

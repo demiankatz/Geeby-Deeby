@@ -51,13 +51,10 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
 
     /**
      * Source series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Source_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
 
     /**
      * Translated series.
-     *
-     * @var Series
      */
     #[ORM\JoinColumn(
         name: 'Trans_Series_ID',
         referencedColumnName: 'Series_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
 
     /**
      * Get source series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getSourceSeries(): SeriesEntityInterface
     {
@@ -93,8 +85,6 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
      * Set source series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setSourceSeries(int|SeriesEntityInterface $series): static
     {
@@ -110,8 +100,6 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
 
     /**
      * Get translated series.
-     *
-     * @return SeriesEntityInterface
      */
     public function getTranslatedSeries(): SeriesEntityInterface
     {
@@ -122,8 +110,6 @@ class SeriesTranslation extends AbstractEntity implements SeriesTranslationEntit
      * Set translated series.
      *
      * @param int|SeriesEntityInterface $series Associated series entity or ID
-     *
-     * @return static
      */
     public function setTranslatedSeries(int|SeriesEntityInterface $series): static
     {

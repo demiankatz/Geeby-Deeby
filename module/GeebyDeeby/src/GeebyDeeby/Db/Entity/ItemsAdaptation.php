@@ -51,13 +51,10 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
 
     /**
      * Source item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Source_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,13 +63,10 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
 
     /**
      * Adapted item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Adapted_Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -81,8 +75,6 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
 
     /**
      * Get source item.
-     *
-     * @return ItemEntityInterface
      */
     public function getSourceItem(): ItemEntityInterface
     {
@@ -93,8 +85,6 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
      * Set source item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setSourceItem(int|ItemEntityInterface $item): static
     {
@@ -110,8 +100,6 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
 
     /**
      * Get adapted item.
-     *
-     * @return ItemEntityInterface
      */
     public function getAdaptedItem(): ItemEntityInterface
     {
@@ -122,8 +110,6 @@ class ItemsAdaptation extends AbstractEntity implements ItemsAdaptationEntityInt
      * Set adapted item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setAdaptedItem(int|ItemEntityInterface $item): static
     {

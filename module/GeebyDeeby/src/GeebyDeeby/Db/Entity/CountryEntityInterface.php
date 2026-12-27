@@ -42,15 +42,11 @@ interface CountryEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the Country.
-     *
-     * @return string
      */
     public function getCountryName(): string;
 
@@ -58,8 +54,6 @@ interface CountryEntityInterface extends EntityInterface
      * Set the name of the Country.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setCountryName(string $name): static;
 }

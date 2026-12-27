@@ -52,8 +52,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Address_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,8 +60,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Publisher.
-     *
-     * @var Publisher
      */
     #[ORM\JoinColumn(name: 'Publisher_ID', referencedColumnName: 'Publisher_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Publisher::class)]
@@ -71,8 +67,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Country.
-     *
-     * @var Country
      */
     #[ORM\JoinColumn(name: 'Country_ID', referencedColumnName: 'Country_ID', nullable: false)]
     #[ORM\ManyToOne(targetEntity: Country::class)]
@@ -80,8 +74,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * City.
-     *
-     * @var ?City
      */
     #[ORM\JoinColumn(name: 'City_ID', referencedColumnName: 'City_ID', nullable: true)]
     #[ORM\ManyToOne(targetEntity: City::class)]
@@ -89,16 +81,12 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Street.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Street', type: 'text', length: 255, nullable: true, options: ['default' => ''])]
     protected string $street = '';
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -107,8 +95,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Get associated publisher.
-     *
-     * @return PublisherEntityInterface
      */
     public function getPublisher(): PublisherEntityInterface
     {
@@ -119,8 +105,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
      * Set associated publisher.
      *
      * @param int|PublisherEntityInterface $publisher Associated publisher entity or ID
-     *
-     * @return static
      */
     public function setPublisher(int|PublisherEntityInterface $publisher): static
     {
@@ -136,8 +120,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Get associated country.
-     *
-     * @return CountryEntityInterface
      */
     public function getCountry(): CountryEntityInterface
     {
@@ -148,8 +130,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
      * Set associated country.
      *
      * @param int|CountryEntityInterface $country Associated country entity or ID
-     *
-     * @return static
      */
     public function setCountry(int|CountryEntityInterface $country): static
     {
@@ -165,8 +145,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Get associated city.
-     *
-     * @return ?CityEntityInterface
      */
     public function getCity(): ?CityEntityInterface
     {
@@ -177,8 +155,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
      * Set associated city.
      *
      * @param int|CityEntityInterface|null $city Associated city entity or ID
-     *
-     * @return static
      */
     public function setCity(int|CityEntityInterface|null $city): static
     {
@@ -194,8 +170,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
 
     /**
      * Get the street associated with the address.
-     *
-     * @return ?string
      */
     public function getStreet(): ?string
     {
@@ -206,8 +180,6 @@ class PublishersAddress extends AbstractEntity implements PublishersAddressEntit
      * Set the street associated with the address.
      *
      * @param ?string $street New street
-     *
-     * @return static
      */
     public function setStreet(?string $street): static
     {

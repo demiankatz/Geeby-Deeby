@@ -49,8 +49,6 @@ class SeriesMaterialTypeService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesMaterialTypeEntityInterface
      */
     public function createEntity(): SeriesMaterialTypeEntityInterface
     {
@@ -101,8 +99,6 @@ class SeriesMaterialTypeService extends AbstractDbService
      *
      * @param int|SeriesEntityInterface       $series       Series ID or entity
      * @param int|MaterialTypeEntityInterface $materialType MaterialType ID or entity
-     *
-     * @return ?SeriesMaterialTypeEntityInterface
      */
     public function getBySeriesAndMaterialType(
         int|SeriesEntityInterface $series,

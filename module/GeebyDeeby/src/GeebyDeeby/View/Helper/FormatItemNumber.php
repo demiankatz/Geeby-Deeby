@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Item number view helper
+ * Item number view helper.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeeby\View\Helper;
 
 /**
- * Item number view helper
+ * Item number view helper.
  *
  * @category GeebyDeeby
  * @package  View_Helpers
@@ -41,7 +41,7 @@ namespace GeebyDeeby\View\Helper;
 class FormatItemNumber
 {
     /**
-     * Format date information for display
+     * Format date information for display.
      *
      * @param array  $arr     Edition information
      * @param string $prefix  Prefix to apply to vol./no. when present.

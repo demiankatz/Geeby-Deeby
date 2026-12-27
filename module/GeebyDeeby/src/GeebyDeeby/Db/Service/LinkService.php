@@ -47,8 +47,6 @@ class LinkService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return LinkEntityInterface
      */
     public function createEntity(): LinkEntityInterface
     {
@@ -61,8 +59,6 @@ class LinkService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?LinkEntityInterface
      */
     public function getByPrimaryKey(int $id): ?LinkEntityInterface
     {
@@ -73,8 +69,6 @@ class LinkService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param LinkEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(LinkEntityInterface $entity): ?string
     {
@@ -104,8 +98,6 @@ class LinkService extends AbstractDbService
      * Get a list of links grouped by type.
      *
      * @param ?string $typeFilter A filter for matching certain types (null for all)
-     *
-     * @return array
      */
     public function getListByType(?string $typeFilter = null): array
     {

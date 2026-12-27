@@ -50,8 +50,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'Series_ID', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -60,24 +58,18 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Series name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Series_Name', type: 'text', length: 255, nullable: false)]
     protected string $seriesName;
 
     /**
      * Series description.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'Series_Description', type: 'text', length: 65535, nullable: true)]
     protected string $description;
 
     /**
      * Language.
-     *
-     * @var Language
      */
     #[ORM\JoinColumn(
         name: 'Language_ID',
@@ -90,8 +82,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -100,8 +90,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Get the name of the series.
-     *
-     * @return string
      */
     public function getSeriesName(): string
     {
@@ -112,8 +100,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
      * Set the name of the series.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setSeriesName(string $name): static
     {
@@ -123,8 +109,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Get a description of the series.
-     *
-     * @return ?string
      */
     public function getDescription(): ?string
     {
@@ -135,8 +119,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
      * Set the description of the series.
      *
      * @param ?string $description New description
-     *
-     * @return static
      */
     public function setDescription(?string $description): static
     {
@@ -146,8 +128,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Get associated language.
-     *
-     * @return LanguageEntityInterface
      */
     public function getLanguage(): LanguageEntityInterface
     {
@@ -158,8 +138,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
      * Set associated language.
      *
      * @param int|LanguageEntityInterface $language Associated language entity or ID
-     *
-     * @return static
      */
     public function setLanguage(int|LanguageEntityInterface $language): static
     {
@@ -175,8 +153,6 @@ class Series extends AbstractEntity implements SeriesEntityInterface
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string
     {

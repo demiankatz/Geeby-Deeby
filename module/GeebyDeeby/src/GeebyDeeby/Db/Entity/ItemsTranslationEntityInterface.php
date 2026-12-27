@@ -42,8 +42,6 @@ interface ItemsTranslationEntityInterface extends EntityInterface
 {
     /**
      * Get source item.
-     *
-     * @return ItemEntityInterface
      */
     public function getSourceItem(): ItemEntityInterface;
 
@@ -51,15 +49,11 @@ interface ItemsTranslationEntityInterface extends EntityInterface
      * Set source item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setSourceItem(int|ItemEntityInterface $item): static;
 
     /**
      * Get translated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getTranslatedItem(): ItemEntityInterface;
 
@@ -67,8 +61,6 @@ interface ItemsTranslationEntityInterface extends EntityInterface
      * Set translated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setTranslatedItem(int|ItemEntityInterface $item): static;
 }

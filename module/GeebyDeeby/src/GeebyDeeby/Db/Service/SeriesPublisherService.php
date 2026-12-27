@@ -53,8 +53,6 @@ class SeriesPublisherService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return SeriesPublisherEntityInterface
      */
     public function createEntity(): SeriesPublisherEntityInterface
     {
@@ -159,8 +157,6 @@ class SeriesPublisherService extends AbstractDbService
      * Get a list of publishers for the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getPublishersForSeries(int $seriesID): array
     {
@@ -188,8 +184,6 @@ class SeriesPublisherService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?SeriesPublisherEntityInterface
      */
     public function getByPrimaryKey(int $id): ?SeriesPublisherEntityInterface
     {
@@ -201,8 +195,6 @@ class SeriesPublisherService extends AbstractDbService
      *
      * @param int    $seriesId Series ID
      * @param string $spId     Series/publisher primary key
-     *
-     * @return ?SeriesPublisherEntityInterface
      */
     public function getBySeriesAndId(int $seriesId, string $spId): ?SeriesPublisherEntityInterface
     {

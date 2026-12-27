@@ -47,8 +47,6 @@ class ItemsRelationshipService extends AbstractDbService
 
     /**
      * Create an empty entity.
-     *
-     * @return ItemsRelationshipEntityInterface
      */
     public function createEntity(): ItemsRelationshipEntityInterface
     {
@@ -59,8 +57,6 @@ class ItemsRelationshipService extends AbstractDbService
      * Retrieve an entity using its primary key (null if not found).
      *
      * @param int $id Primary key value
-     *
-     * @return ?ItemsRelationshipEntityInterface
      */
     public function getByPrimaryKey(int $id): ?ItemsRelationshipEntityInterface
     {
@@ -71,8 +67,6 @@ class ItemsRelationshipService extends AbstractDbService
      * Validate a populated entity -- return error message if problem found, null otherwise.
      *
      * @param ItemsRelationshipEntityInterface $entity Entity to validate
-     *
-     * @return ?string
      */
     public function getValidationError(ItemsRelationshipEntityInterface $entity): ?string
     {

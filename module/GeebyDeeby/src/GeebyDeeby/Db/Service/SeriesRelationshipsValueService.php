@@ -51,7 +51,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 class SeriesRelationshipsValueService extends AbstractDbService
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager             $entityManager             Entity manager
      * @param PersistenceManager        $persistenceManager        Persistence manager
@@ -68,8 +68,6 @@ class SeriesRelationshipsValueService extends AbstractDbService
 
     /**
      * Create an empty entity.
-     *
-     * @return SeriesRelationshipsValueEntityInterface
      */
     public function createEntity(): SeriesRelationshipsValueEntityInterface
     {
@@ -82,8 +80,6 @@ class SeriesRelationshipsValueService extends AbstractDbService
      * Get a list of series related to the provided subject series ID.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getSeriesRelatedtoObjectSeries(int $seriesID): array
     {
@@ -101,8 +97,6 @@ class SeriesRelationshipsValueService extends AbstractDbService
      * Get a list of series related to the provided subject series ID.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getSeriesRelatedtoSubjectSeries(int $seriesID): array
     {
@@ -120,8 +114,6 @@ class SeriesRelationshipsValueService extends AbstractDbService
      * Get a list of relationships for the specified series.
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getRelationshipsForSeries(int $seriesID): array
     {
@@ -156,8 +148,6 @@ class SeriesRelationshipsValueService extends AbstractDbService
      * @param int|SeriesEntityInterface             $subject      Subject series ID or entity
      * @param int|SeriesEntityInterface             $object       Object series ID or entity
      * @param int|SeriesRelationshipEntityInterface $relationship Relationship ID or entity
-     *
-     * @return ?SeriesRelationshipsValueEntityInterface
      */
     public function getBySubjectAndObjectAndRelationship(
         int|SeriesEntityInterface $subject,

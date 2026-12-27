@@ -29,6 +29,7 @@
 
 namespace GeebyDeeby\Db\Service;
 
+use GeebyDeeby\Db\Entity\Authority;
 use GeebyDeeby\Db\Entity\Edition;
 use GeebyDeeby\Db\Entity\EditionEntityInterface;
 use GeebyDeeby\Db\Entity\EditionsCredit;
@@ -57,8 +58,6 @@ class EditionsCreditService extends AbstractDbService
 {
     /**
      * Create an empty entity.
-     *
-     * @return EditionsCreditEntityInterface
      */
     public function createEntity(): EditionsCreditEntityInterface
     {
@@ -72,13 +71,11 @@ class EditionsCreditService extends AbstractDbService
      *
      * @param int    $personID Person ID
      * @param string $sort     Type of sorting (series/title/year)
-     *
-     * @return array
      */
     public function getCreditsForPerson(int $personID, string $sort = 'series'): array
     {
         // Special case: bringing series into the mix makes things more complex:
-        if ($sort == 'series') {
+        if ($sort === 'series') {
             return $this->getSeriesCreditsForPerson($personID);
         }
         return $this->getItemCreditsForPerson($personID, $sort);
@@ -91,8 +88,6 @@ class EditionsCreditService extends AbstractDbService
      * @param int    $personID    Person ID
      * @param string $sort        Type of sorting (title or year)
      * @param bool   $includeYear Should we include the year in the response?
-     *
-     * @return array
      */
     public function getItemCreditsForPerson(
         int $personID,
@@ -133,8 +128,6 @@ class EditionsCreditService extends AbstractDbService
      * series.
      *
      * @param int $personID Person ID
-     *
-     * @return array
      */
     public function getSeriesCreditsForPerson(int $personID): array
     {
@@ -164,18 +157,18 @@ class EditionsCreditService extends AbstractDbService
      * Get a list of credits attached to the specified edition.
      *
      * @param int $editionID Edition ID
-     *
-     * @return array
      */
     public function getCreditsForEdition(int $editionID): array
     {
         $dql = 'SELECT ec.position AS Position, n.id AS Note_ID, n.note AS Note, '
             . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate, '
-            . 'p.id AS Person_ID, p.firstName AS First_Name, p.lastName AS Last_Name, p.extraDetails AS Extra_Details '
+            . 'p.id AS Person_ID, p.firstName AS First_Name, p.lastName AS Last_Name, p.extraDetails AS Extra_Details, '
+            . ' pa.id AS Authority_ID '
             . 'FROM ' . EditionsCredit::class . ' ec '
             . 'INNER JOIN ' . Role::class . ' r ON ec.role=r.id '
             . 'LEFT JOIN ' . Note::class . ' n ON ec.note=n.id '
             . 'INNER JOIN ' . Person::class . ' p ON ec.person=p.id '
+            . 'LEFT JOIN ' . Authority::class . ' pa ON p.authority=pa.id '
             . 'WHERE ec.edition = :edition '
             . 'ORDER BY r.roleName, ec.position, p.lastName, p.firstName, p.extraDetails';
         $query = $this->entityManager->createQuery($dql);
@@ -188,8 +181,6 @@ class EditionsCreditService extends AbstractDbService
      *
      * @param int  $itemID Item ID
      * @param bool $group  Should we group by person/role?
-     *
-     * @return array
      */
     public function getCreditsForItem(int $itemID, bool $group = false): array
     {
@@ -216,8 +207,6 @@ class EditionsCreditService extends AbstractDbService
      * credits but also creators).
      *
      * @param int $seriesID Series ID
-     *
-     * @return array
      */
     public function getPeopleForSeries(int $seriesID): array
     {
@@ -243,8 +232,6 @@ class EditionsCreditService extends AbstractDbService
      * @param int|EditionEntityInterface $edition Edition entity or ID
      * @param int|PersonEntityInterface  $person  Person entity or ID
      * @param int|RoleEntityInterface    $role    Role entity or ID
-     *
-     * @return ?EditionsCreditEntityInterface
      */
     public function getByEditionAndPersonAndRole(
         int|EditionEntityInterface $edition,

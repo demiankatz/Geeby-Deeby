@@ -42,22 +42,16 @@ interface PersonEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the display name to represent the row to a user.
-     *
-     * @return string
      */
     public function getDisplayName(): string;
 
     /**
      * Get first name.
-     *
-     * @return string
      */
     public function getFirstName(): string;
 
@@ -65,15 +59,11 @@ interface PersonEntityInterface extends EntityInterface
      * Set first name.
      *
      * @param string $name New value
-     *
-     * @return static
      */
     public function setFirstName(string $name): static;
 
     /**
      * Get last name.
-     *
-     * @return string
      */
     public function getLastName(): string;
 
@@ -81,15 +71,11 @@ interface PersonEntityInterface extends EntityInterface
      * Set last name.
      *
      * @param string $name New value
-     *
-     * @return static
      */
     public function setLastName(string $name): static;
 
     /**
      * Get extra details.
-     *
-     * @return string
      */
     public function getExtraDetails(): string;
 
@@ -97,15 +83,11 @@ interface PersonEntityInterface extends EntityInterface
      * Set extra details.
      *
      * @param string $details New value
-     *
-     * @return static
      */
     public function setExtraDetails(string $details): static;
 
     /**
      * Get biography.
-     *
-     * @return string
      */
     public function getBiography(): string;
 
@@ -113,15 +95,11 @@ interface PersonEntityInterface extends EntityInterface
      * Set biography.
      *
      * @param string $bio New value
-     *
-     * @return static
      */
     public function setBiography(string $bio): static;
 
     /**
      * Get associated authority (if any).
-     *
-     * @return ?AuthorityEntityInterface
      */
     public function getAuthority(): ?AuthorityEntityInterface;
 
@@ -129,8 +107,6 @@ interface PersonEntityInterface extends EntityInterface
      * Set associated authority.
      *
      * @param null|int|AuthorityEntityInterface $authority Associated authority entity or ID, or null
-     *
-     * @return static
      */
     public function setAuthority(null|int|AuthorityEntityInterface $authority): static;
 }

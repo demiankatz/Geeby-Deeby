@@ -41,7 +41,7 @@ namespace GeebyDeeby\Db\Entity;
 interface EntityInterface
 {
     /**
-     * Return an array representation of the entity
+     * Return an array representation of the entity.
      *
      * @return array
      */
@@ -51,8 +51,6 @@ interface EntityInterface
      * Given an array of database field name => value, populate the entity.
      *
      * @param array $values Values to populate.
-     *
-     * @return static
      */
     public function populateFromArray(array $values): static;
 
@@ -64,7 +62,7 @@ interface EntityInterface
     public function getPrimaryKeyColumn();
 
     /**
-     * Get primary key value for the table
+     * Get primary key value for the table.
      *
      * @return int
      */

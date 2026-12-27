@@ -42,15 +42,11 @@ interface LanguageEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get the name of the language.
-     *
-     * @return string
      */
     public function getLanguageName(): string;
 
@@ -58,8 +54,6 @@ interface LanguageEntityInterface extends EntityInterface
      * Set the name of the language.
      *
      * @param string $name New name.
-     *
-     * @return static
      */
     public function setLanguageName(string $name): static;
 }

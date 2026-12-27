@@ -51,13 +51,10 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
 
     /**
      * Item.
-     *
-     * @var Item
      */
     #[ORM\JoinColumn(
         name: 'Item_ID',
         referencedColumnName: 'Item_ID',
-        nullable: false,
         options: ['default' => 0]
     )]
     #[ORM\Id]
@@ -66,8 +63,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
 
     /**
      * What type of description is this?
-     *
-     * @var DescriptionSource
      */
     #[ORM\Id]
     #[ORM\Column(
@@ -81,16 +76,12 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
 
     /**
      * Description.
-     *
-     * @var ?string
      */
     #[Orm\Column(name: 'Description', type: 'text', length: 65535, nullable: false)]
     protected ?string $description;
 
     /**
      * Get associated item.
-     *
-     * @return ItemEntityInterface
      */
     public function getItem(): ItemEntityInterface
     {
@@ -101,8 +92,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
      * Set associated item.
      *
      * @param int|ItemEntityInterface $item Associated item entity or ID
-     *
-     * @return static
      */
     public function setItem(int|ItemEntityInterface $item): static
     {
@@ -118,8 +107,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
 
     /**
      * Get the description source.
-     *
-     * @return string
      */
     public function getSource(): string
     {
@@ -130,8 +117,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
      * Set the description source.
      *
      * @param string $source New source.
-     *
-     * @return static
      */
     public function setSource(string $source): static
     {
@@ -141,8 +126,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
 
     /**
      * Get the description.
-     *
-     * @return string
      */
     public function getDescription(): string
     {
@@ -153,8 +136,6 @@ class ItemsDescription extends AbstractEntity implements ItemsDescriptionEntityI
      * Set the description.
      *
      * @param string $description New description
-     *
-     * @return static
      */
     public function setDescription(string $description): static
     {
