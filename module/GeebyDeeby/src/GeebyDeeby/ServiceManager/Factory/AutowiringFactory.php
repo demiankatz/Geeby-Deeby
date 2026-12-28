@@ -30,12 +30,16 @@
 
 namespace GeebyDeeby\ServiceManager\Factory;
 
+use ArrayAccess;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use LogicException;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
 use ReflectionNamedType;
 use ReflectionParameter;
+
+use function array_key_exists;
+use function is_array;
 
 /**
  * Autowiring Factory (adapted from VuFind).
@@ -57,8 +61,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ?array             $options       Options (unused)
      *
      * @return object
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -85,9 +87,17 @@ class AutowiringFactory implements FactoryInterface
         // Map constructor parameters:
         $params = [];
         foreach ($reflectionParameters as $reflectionParameter) {
-            $attributes = $reflectionParameter->getAttributes(Autowire::class);
-            $autowireArgs = ($attributes[0] ?? null)?->getArguments();
-            $params[] = $this->resolveParameter($container, $reflectionParameter, $autowireArgs);
+            try {
+                $attributes = $reflectionParameter->getAttributes(Autowire::class);
+                $autowireArgs = ($attributes[0] ?? null)?->getArguments();
+                $params[] = $this->resolveParameter($container, $reflectionParameter, $autowireArgs);
+            } catch (\Exception $e) {
+                $paramName = $reflectionParameter->getName();
+                throw new \Exception(
+                    "Problem resolving parameter $paramName when building $requestedName: " . $e->getMessage(),
+                    previous: $e
+                );
+            }
         }
         return new $requestedName(...$params);
     }
@@ -106,23 +116,111 @@ class AutowiringFactory implements FactoryInterface
         ReflectionParameter $reflectionParameter,
         ?array $autowireArgs
     ) {
+        $result = $this->resolveService($container, $reflectionParameter, $autowireArgs);
+
+        if ($path = $autowireArgs['path'] ?? null) {
+            $result = $this->extractValueByPath($result, $path, $reflectionParameter, $autowireArgs);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Resolve service for a constructor parameter.
+     *
+     * @param ContainerInterface  $container           Service container
+     * @param ReflectionParameter $reflectionParameter Parameter
+     * @param ?array              $autowireArgs        Autowire attribute arguments
+     */
+    protected function resolveService(
+        ContainerInterface $container,
+        ReflectionParameter $reflectionParameter,
+        ?array $autowireArgs
+    ): mixed {
         $name = $autowireArgs['service'] ?? null;
         if (null === $name) {
             $type = $reflectionParameter->getType();
-            $name = $type?->getName();
-            if (null === $name || !($type instanceof ReflectionNamedType)) {
+            if (!($type instanceof ReflectionNamedType)) {
                 throw new LogicException('Unable to resolve type of parameter ' . $reflectionParameter->getName());
             }
+            $name = $type->getName();
             if ($type->isBuiltIn()) {
-                throw new LogicException(
-                    'Unable to autowire parameter ' . $reflectionParameter->getName() . ' of type ' . $type->getName()
-                );
+                $builtInError = 'Unable to autowire parameter "' . $reflectionParameter->getName() . '" of type '
+                    . $name;
+                // If we have a literal default, we can use it now -- but if a path is set, something is misconfigured
+                // and we should go ahead with throwing an exception.
+                if (isset($autowireArgs['path'])) {
+                    $builtInError .= '; unexpected path attribute set';
+                } elseif (array_key_exists('default', $autowireArgs ?? [])) { // can't use isset; value could be null
+                    // If the parameter has a default value, specifying a different (or duplicate) default via the
+                    // Autowire attribute is confusing and unnecessary, so we should not allow it:
+                    if ($reflectionParameter->isDefaultValueAvailable()) {
+                        throw new LogicException($builtInError . '; redundant default autowire parameter specified');
+                    }
+                    return $autowireArgs['default'];
+                } elseif ($reflectionParameter->isDefaultValueAvailable()) {
+                    return $reflectionParameter->getDefaultValue();
+                }
+                throw new LogicException($builtInError);
             }
         }
 
         $containerToUse = ($containerName = $autowireArgs['container'] ?? null)
             ? $container->get($containerName)
             : $container;
-        return $containerToUse->get((string)$name);
+
+        // Special case for ContainerInterface; return the container itself:
+        if ((string)$name === ContainerInterface::class) {
+            return $containerToUse;
+        }
+
+        return ($autowireArgs['lazyLoad'] ?? false)
+            ? fn () => $containerToUse->get((string)$name)
+            : $containerToUse->get((string)$name);
+    }
+
+    /**
+     * Get a value from a value by path.
+     *
+     * @param mixed               $value               Value
+     * @param string              $path                Path
+     * @param ReflectionParameter $reflectionParameter Parameter
+     * @param ?array              $autowireArgs        Autowire attribute arguments
+     */
+    protected function extractValueByPath(
+        mixed $value,
+        string $path,
+        ReflectionParameter $reflectionParameter,
+        ?array $autowireArgs
+    ): mixed {
+        if (null === $value) {
+            return $autowireArgs['default'] ?? null;
+        }
+        if (!is_array($value) && !($value instanceof ArrayAccess)) {
+            throw new LogicException(
+                'Autowiring path can only be used with an array value or an object that implements ArrayAccess'
+            );
+        }
+        foreach (explode('/', $path) as $part) {
+            if (null === ($value = $value[$part] ?? null)) {
+                break;
+            }
+        }
+        $value ??= $autowireArgs['default'] ?? null;
+        if (null !== $value) {
+            // Cast to proper type:
+            $type = $reflectionParameter->getType();
+            if ($type instanceof ReflectionNamedType) {
+                $value = match ($type->getName()) {
+                    'array' => (array)$value,
+                    'bool' => (bool)$value,
+                    'float' => (float)$value,
+                    'int' => (int)$value,
+                    'string' => (string)$value,
+                    default => $value,
+                };
+            }
+        }
+        return $value;
     }
 }

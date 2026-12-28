@@ -2,6 +2,7 @@ vendor/
 !public/css/vendor
 !public/js/vendor
 .php_cs_cache
+.phpmd.result-cache.php
 .phpstan_cache
 .rector
 .vscode

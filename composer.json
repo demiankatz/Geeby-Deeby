@@ -43,6 +43,7 @@
         "dmore/chrome-mink-driver": "2.11.4",
         "friendsofphp/php-cs-fixer": "3.95.33",
         "phing/phing": "3.1.2",
+        "phpmd/phpmd": "3.0.0",
         "phpstan/phpstan": "2.4.0",
         "phpunit/phpunit": "11.5.56",
         "rector/rector": "2.9.7",

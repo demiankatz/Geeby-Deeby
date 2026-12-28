@@ -318,6 +318,23 @@ final class IntegrationTest extends MinkTestCase
     }
 
     /**
+     * Test that an admin can access "test approval email" functionality. We won't actually send
+     * an email during the test, but we can verify that email validation works.
+     */
+    public function testApprovalTestEmail(): void
+    {
+        $page = $this->goToPage('/edit/ApproveTest');
+        $this->logIn($page, 'admin');
+        $this->findCssAndSetValue($page, '#email', 'not-an-email');
+        $this->clickCss($page, '.content input[type="submit"]');
+        $this->waitForPageLoad($page);
+        $this->assertEquals(
+            'Problem sending email. Details: Email "not-an-email" does not comply with addr-spec of RFC 2822.',
+            $this->findCssAndGetText($page, 'div.alert')
+        );
+    }
+
+    /**
      * Data provider for testPopulateData().
      *
      * @return Generator<string, array>

@@ -50,6 +50,7 @@ class AbstractFactory implements \Laminas\ServiceManager\Factory\AbstractFactory
      *
      * @return bool
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function canCreate(ContainerInterface $container, $requestedName)
     {
         return class_exists($requestedName);
@@ -63,9 +64,8 @@ class AbstractFactory implements \Laminas\ServiceManager\Factory\AbstractFactory
      * @param ?array             $options       Options (unused)
      *
      * @return object
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
