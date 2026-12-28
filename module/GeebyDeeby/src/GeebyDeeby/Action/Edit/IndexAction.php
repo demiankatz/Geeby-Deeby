@@ -73,7 +73,7 @@ class IndexAction extends AbstractTemplateRenderingAction
         if (!$this->user) {
             return $this->getHelper(RedirectHelper::class)->forceLogin($request, $response);
         }
-        $permissions = $this->user->getUserGroup()->toArray();
+        $permissions = $this->user->getUserGroup()?->toArray() ?? [];
         $params = [
             'contentEditor' => !empty($permissions['Content_Editor']),
             'approver' => !empty($permissions['Approver']),
