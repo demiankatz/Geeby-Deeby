@@ -1316,13 +1316,11 @@ return [
         ],
     ],
     'service_manager' => [
+        'abstract_factories' => [
+            \GeebyDeeby\ServiceManager\AbstractPluginFactory::class,
+        ],
         'factories' => [
             \Doctrine\ORM\EntityManager::class => \GeebyDeeby\Db\EntityManagerFactory::class,
-            \GeebyDeeby\Articles::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
-            \GeebyDeeby\Db\PersistenceManager::class => \GeebyDeeby\Db\PersistenceManagerFactory::class,
-            \GeebyDeeby\Db\Service\PluginManager::class =>
-                \GeebyDeeby\ServiceManager\AbstractPluginManagerFactory::class,
-            \GeebyDeeby\EmailService::class => \GeebyDeeby\EmailServiceFactory::class,
             \Laminas\Authentication\AuthenticationService::class =>
                 \Laminas\ServiceManager\Factory\InvokableFactory::class,
         ],
@@ -1332,7 +1330,7 @@ return [
     ],
     'controllers' => [
         'abstract_factories' => [
-            'GeebyDeeby\Controller\AbstractFactory',
+            \GeebyDeeby\Controller\AbstractFactory::class,
         ],
         'aliases' => [
             'GeebyDeeby\Controller\Approve' => 'GeebyDeeby\Controller\ApproveController',
