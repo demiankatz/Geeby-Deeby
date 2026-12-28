@@ -77,14 +77,10 @@ class LoginAction extends AbstractTemplateRenderingAction
     public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $params = [];
-        if ($request->getParsedBody()) {
+        if (($user = $this->getPostParam('user')) && ($pass = $this->getPostParam('pass'))) {
             try {
                 $result = $this->authenticationService->authenticate(
-                    new \GeebyDeeby\Authentication\Adapter(
-                        $this->userService,
-                        $this->getPostParam('user'),
-                        $this->getPostParam('pass')
-                    )
+                    new \GeebyDeeby\Authentication\Adapter($this->userService, $user, $pass)
                 );
             } catch (\GeebyDeeby\Authentication\UnapprovedUserException $e) {
                 $params['msg'] = 'Your account has not been approved yet.';

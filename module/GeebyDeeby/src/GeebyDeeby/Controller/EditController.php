@@ -47,7 +47,7 @@ class EditController extends AbstractBase
      */
     public function indexAction()
     {
-        if (!($user = $this->getCurrentUser())) {
+        if (!$this->currentUser) {
             return $this->forceLogin();
         }
 

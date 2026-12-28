@@ -31,7 +31,10 @@ namespace GeebyDeeby\ActionHelper;
 
 use GeebyDeeby\Http\RouteHelper;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
+use GeebyDeeby\Session\Helper\FollowupHelper;
+use Laminas\Mvc\Controller\Plugin\Forward;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * Action helper for redirecting requests.
@@ -47,11 +50,15 @@ class RedirectHelper implements HelperInterface
     /**
      * Constructor.
      *
-     * @param RouteHelper $routeHelper Route helper
+     * @param RouteHelper    $routeHelper    Route helper
+     * @param FollowupHelper $followupHelper Followup helper
+     * @param ForwardHelper  $forwardHelper  Forward helper
      */
     #[Autowire]
     public function __construct(
         protected RouteHelper $routeHelper,
+        protected FollowupHelper $followupHelper,
+        protected ForwardHelper $forwardHelper
     ) {
     }
 
@@ -95,5 +102,31 @@ class RedirectHelper implements HelperInterface
     public function getNonRedirectingAccountHomeRedirect(ResponseInterface $response): ResponseInterface
     {
         return $this->redirectToRoute($response, 'account-home', queryParams: ['redirect' => 0]);
+    }
+
+    /**
+     * Redirect the user to the login screen.
+     *
+     * @param ServerRequestInterface $request  Request
+     * @param ResponseInterface      $response Response
+     * @param array                  $extras   Associative array of extra fields to store
+     * @param bool                   $forward  True to forward, false to redirect
+     */
+    public function forceLogin(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        array $extras = [],
+        bool $forward = true
+    ): ResponseInterface {
+        $this->followupHelper->store($extras);
+
+        // Set a flag indicating that we are forcing login:
+        $body = $request->getParsedBody();
+        $body['forcingLogin'] = true;
+        $request = $request->withParsedBody($body);
+
+        return $forward
+            ? $this->forwardHelper->forwardTo($request, $response, 'index/login')
+            : $this->redirectToRoute($response, 'login');
     }
 }
