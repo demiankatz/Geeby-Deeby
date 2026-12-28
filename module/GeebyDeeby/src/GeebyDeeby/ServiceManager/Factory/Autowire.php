@@ -48,12 +48,19 @@ class Autowire
     /**
      * Constructor.
      *
+     * @param ?string $path      Slash-separated path to extract from configuration
+     * @param mixed   $default   Default value (can be used to inject a literal to a parameter with no default, or as
+     *                           a fallback if a path-based config is specified but unset)
      * @param ?string $service   Service to inject (mutually exclusive with $config)
      * @param ?string $container Container or plugin manager to use to get the service
+     * @param bool    $lazyLoad  Return a closure that retrieves the object rather than instantiating it immediately?
      */
     public function __construct(
+        public readonly ?string $path = null,
+        public readonly mixed $default = null,
         public readonly ?string $service = null,
         public readonly ?string $container = null,
+        public readonly bool $lazyLoad = false,
     ) {
     }
 }

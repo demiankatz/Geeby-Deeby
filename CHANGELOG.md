@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file, in reverse 
 ### Added
 
 - AbstractPluginFactory, to simplify service configuration.
+- More autowiring options.
 - PHPMD in project tooling.
 
 ### Changed
@@ -15,7 +16,7 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ### Removed
 
-- Nothing.
+- EmailServiceFactory (replaced with autowiring).
 
 ### Fixed
 
