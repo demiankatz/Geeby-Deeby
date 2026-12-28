@@ -330,7 +330,8 @@ final class IntegrationTest extends MinkTestCase
         $this->waitForPageLoad($page);
         $this->assertEquals(
             'Problem sending email. Details: Email "not-an-email" does not comply with addr-spec of RFC 2822.',
-            $this->findCssAndGetText($page, 'div.alert'));
+            $this->findCssAndGetText($page, 'div.alert')
+        );
     }
 
     /**
