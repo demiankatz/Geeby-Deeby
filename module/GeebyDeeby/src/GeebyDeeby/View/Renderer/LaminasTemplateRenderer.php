@@ -29,7 +29,6 @@
 
 namespace GeebyDeeby\View\Renderer;
 
-use GeebyDeeby\Http\ServerUrlHelper;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 use GeebyDeeby\View\GlobalsContainer;
 use InvalidArgumentException;
@@ -55,7 +54,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
     /**
      * Constructor.
      *
-     * @param ServerUrlHelper  $serverUrlHelper   Server URL helper
      * @param PhpRenderer      $viewRenderer      View renderer
      * @param ViewManager      $viewManager       View manager
      * @param bool             $displayExceptions Display exceptions?
@@ -64,7 +62,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * @param GlobalsContainer $globalsContainer  Global data container
      */
     public function __construct(
-        protected ServerUrlHelper $serverUrlHelper,
         #[Autowire(service: 'ViewRenderer')]
         protected PhpRenderer $viewRenderer,
         #[Autowire(service: 'ViewManager')]
@@ -188,7 +185,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
             $this->globalsContainer['templateDir'] = $templateParts[0];
             $this->globalsContainer['templateName'] = $templateParts[1] ?? null;
             $this->globalsContainer['viewModel'] = $viewModel;
-            $this->setupRenderingInLightbox($request, $layout);
 
             // Clear any previous children (e.g. when rendering an error):
             if ($layout instanceof ViewModel) {
@@ -292,27 +288,5 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
     protected function inflectName($name)
     {
         return strtolower($name);
-    }
-
-    /**
-     * Setup layout with lightbox-related variables, and template when a lightbox is requested.
-     *
-     * @param ServerRequestInterface $request Request
-     * @param ModelInterface         $layout  Layout
-     */
-    protected function setupRenderingInLightbox(ServerRequestInterface $request, ModelInterface $layout): void
-    {
-        if ($this->inLightbox($request)) {
-            $layout->setTemplate('layout/lightbox');
-            $this->globalsContainer['inLightbox'] = true;
-        }
-        $lightboxParentUrl = new Http($this->serverUrlHelper->getCurrentUrl());
-        $query = $lightboxParentUrl->getQueryAsArray();
-        unset($query['lightboxChild']);
-        $lightboxParentUrl->setQuery($query);
-        $this->globalsContainer['lightboxParent'] = $lightboxParentUrl->toString();
-        if ($lightboxChild = $request->getQueryParams()['lightboxChild'] ?? null) {
-            $this->globalsContainer['lightboxChild'] = $lightboxChild;
-        }
     }
 }
