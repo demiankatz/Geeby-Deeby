@@ -1,11 +1,11 @@
 <?php
 
 /**
- * City controller.
+ * City list action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,36 +21,54 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\City;
 
+use GeebyDeeby\Action\AbstractTemplateRenderingAction;
 use GeebyDeeby\Db\Service\CityService;
+use GeebyDeeby\ServiceManager\Factory\Autowire;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * City controller.
+ * City list action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class CityController extends AbstractBase
+class ListAction extends AbstractTemplateRenderingAction
 {
     /**
-     * City list.
+     * Constructor.
      *
-     * @return mixed
+     * @param CityService $cityService City database service
      */
-    public function listAction()
+    public function __construct(
+        #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
+        protected CityService $cityService
+    ) {
+        parent::__construct();
+    }
+
+    /**
+     * Perform the action.
+     *
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
+     */
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        return $this->createViewModel(
-            ['cities' => $this->getDbService(CityService::class)->getList()]
-        );
+        $params = ['cities' => $this->cityService->getList()];
+        return $this->renderTemplate($request, $response, $params);
     }
 }

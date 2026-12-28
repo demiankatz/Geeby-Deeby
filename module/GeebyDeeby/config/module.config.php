@@ -145,7 +145,6 @@ return [
                 'options' => [
                     'route'    => '/Cities[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'City',
                         'action'        => 'list',
                     ],
@@ -1353,7 +1352,6 @@ return [
         'aliases' => [
             'GeebyDeeby\Controller\Approve' => 'GeebyDeeby\Controller\ApproveController',
             'GeebyDeeby\Controller\Category' => 'GeebyDeeby\Controller\CategoryController',
-            'GeebyDeeby\Controller\City' => 'GeebyDeeby\Controller\CityController',
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Country' => 'GeebyDeeby\Controller\CountryController',
             'GeebyDeeby\Controller\Edit' => 'GeebyDeeby\Controller\EditController',
