@@ -24,7 +24,7 @@
  * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
 namespace GeebyDeeby\Action;
@@ -40,7 +40,7 @@ use GeebyDeeby\Session\Settings as SessionSettings;
  * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 interface ActionInterface
 {

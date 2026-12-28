@@ -24,7 +24,7 @@
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
 namespace GeebyDeeby\Action;
@@ -43,7 +43,7 @@ use Psr\Container\ContainerInterface;
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 class ActionInitializer implements InitializerInterface
 {
