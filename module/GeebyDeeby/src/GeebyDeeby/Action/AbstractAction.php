@@ -31,9 +31,7 @@ namespace GeebyDeeby\Action;
 
 use Exception;
 use GeebyDeeby\ActionHelper\HelperInterface;
-use GeebyDeeby\ActionHelper\PermissionHelper;
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
-use GeebyDeeby\Exception\ConfigException;
 use GeebyDeeby\Http\RouteHelper;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -115,14 +113,8 @@ abstract class AbstractAction implements ActionInterface
         $this->init();
 
         try {
-            $this->configureDefaultAccessPermission();
-
             if ($actionConfigResponse = $this->validateActionConfig($request, $response)) {
                 return $actionConfigResponse;
-            }
-
-            if ($accessDeniedResponse = $this->validateAccessPermission()) {
-                return $accessDeniedResponse;
             }
 
             if ($preprocessResponse = $this->preprocessRequest($request, $response)) {
@@ -290,80 +282,5 @@ abstract class AbstractAction implements ActionInterface
             throw new Exception($this::class . ' action not properly initialized; route helper missing');
         }
         return $this->routeHelper;
-    }
-
-    /**
-     * Configure default access permission for the action.
-     */
-    protected function configureDefaultAccessPermission(): void
-    {
-        $permissionBehaviorConfig = $this->getHelper(PermissionHelper::class)->getPermissionBehaviorConfig();
-        $actionPermissions = $permissionBehaviorConfig['global']['actionAccess'] ?? [];
-        // If controllerAccess is defined, make sure it's not configured for a controller that no longer exists,
-        // and any controllerAccess['*'] matches actionAccess['*']:
-        if ($controllerAccess = $permissionBehaviorConfig['global']['controllerAccess'] ?? null) {
-            foreach ($controllerAccess as $controller => $permission) {
-                // TODO: remove the conditions when controllers are no longer supported.
-                if ('*' === $controller) {
-                    if ($permission !== ($actionPermissions['*'] ?? null)) {
-                        throw new ConfigException(
-                            "actionAccess['*'] and controllerAccess['*'] must match in permissionBehavior configuration"
-                        );
-                    }
-                } elseif (!class_exists($controller)) {
-                    throw new ConfigException(
-                        "permissionBehavior configuration defines controllerAccess for controller '$controller'"
-                        . ' that does not exist. Please review configuration and replace controllerAccess with'
-                        . ' actionAccess where appropriate.'
-                    );
-                }
-            }
-        }
-
-        // If the current permission is null (as opposed to false or a string), that means it has no internally
-        // configured default; thus, we should apply the default value:
-        if (null === $this->accessPermission) {
-            if ($actionPermissions) {
-                // Iterate through parent classes until we find the most specific class access permission defined
-                // (if any):
-                $class = static::class;
-                $categoryPermission = null;
-                do {
-                    if (null !== ($classPermission = $actionPermissions[$class] ?? null)) {
-                        $this->accessPermission = $classPermission;
-                        break;
-                    }
-
-                    // Check for action category specific configuration:
-                    if (null === $categoryPermission) {
-                        $categoryName = preg_replace('/\\\\Action\\\\(.+?)\\\\.*/', '\\Action\\\$1', $class);
-                        $categoryPermission = $actionPermissions[$categoryName] ?? null;
-                    }
-
-                    $class = get_parent_class($class);
-                } while ($class);
-
-                $this->accessPermission ??= $categoryPermission;
-            }
-
-            // Check for a default permission if a more specific permission was not found above:
-            $this->accessPermission ??= $actionPermissions['*'] ?? null;
-        }
-    }
-
-    /**
-     * Validate any access permission for the action.
-     *
-     * @return ?ResponseInterface A response if access is denied, null otherwise
-     */
-    protected function validateAccessPermission(): ?ResponseInterface
-    {
-        // If there is an access permission set for this action, pass it through to the permission helper and return the
-        // response:
-        if ($this->accessPermission) {
-            return $this->getHelper(PermissionHelper::class)
-                ->check($this->request, $this->response, $this->accessPermission, $this->accessDeniedBehavior);
-        }
-        return null;
     }
 }
