@@ -51,9 +51,8 @@ class PersistenceManagerFactory implements \Laminas\ServiceManager\Factory\Facto
      * @param ?array             $options   Extra options
      *
      * @return mixed
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
         $name,

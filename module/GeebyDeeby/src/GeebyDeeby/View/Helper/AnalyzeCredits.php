@@ -296,7 +296,6 @@ class AnalyzeCredits
     public function __invoke($creators, $credits, $editions)
     {
         $final = [];
-        $currentEdition = current($editions);
         $groupedCreators = $this->groupCreators($creators);
         if (empty($groupedCreators)) {
             $groupedCreators = ['an uncited source' => []];
