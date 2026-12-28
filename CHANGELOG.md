@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ### Changed
 
+- Replaced followup controller plugin with \GeebyDeeby\Session\Helper\FollowupHelper.
 - Updated dependencies.
 
 ### Removed

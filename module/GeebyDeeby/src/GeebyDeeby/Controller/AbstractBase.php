@@ -33,6 +33,7 @@ use GeebyDeeby\Db\Entity\EntityInterface;
 use GeebyDeeby\Db\Entity\UserEntityInterface;
 use GeebyDeeby\Db\Service\DbServiceInterface;
 use GeebyDeeby\Db\Service\UserService;
+use GeebyDeeby\Session\Helper\FollowupHelper;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Laminas\View\Model\ViewModel;
@@ -559,7 +560,7 @@ class AbstractBase extends AbstractActionController
      */
     protected function forceLogin($extras = [], $forward = true)
     {
-        $this->followup()->store($extras);
+        $this->serviceLocator->get(FollowupHelper::class)->store($extras);
 
         // Set a flag indicating that we are forcing login:
         $this->getRequest()->getPost()->set('forcingLogin', true);

@@ -31,6 +31,7 @@ namespace GeebyDeeby\Controller;
 
 use DateTime;
 use GeebyDeeby\Db\Service\UserService;
+use GeebyDeeby\Session\Helper\FollowupHelper;
 
 /**
  * Index controller.
@@ -61,6 +62,7 @@ class IndexController extends AbstractBase
     public function loginAction()
     {
         $view = $this->createViewModel();
+        $followupHelper = $this->serviceLocator->get(FollowupHelper::class);
         if ($this->getRequest()->isPost()) {
             try {
                 $result = $this->getAuth()->authenticate(
@@ -77,17 +79,14 @@ class IndexController extends AbstractBase
                 $userService = $this->getDbService(UserService::class);
                 $user = $userService->getByPrimaryKey($result->getIdentity())->setLastLoginDate(new DateTime());
                 $userService->persistEntity($user);
-                $followup = $this->followup()->retrieve();
-                if (isset($followup->url)) {
-                    $url = $followup->url;
-                    unset($followup->url);
+                if ($url = $followupHelper->retrieveAndClear('url')) {
                     return $this->redirect()->toUrl($url);
                 }
                 return $this->redirect()->toRoute('home');
             }
             $view->msg = 'Invalid credentials; please try again.';
         } else {
-            $followup = $this->followup()->retrieve();
+            $followup = $followupHelper->retrieve();
 
             // Never redirect back to the login screen after login!
             if ($followup->url == $this->getServerUrl()) {
@@ -97,7 +96,7 @@ class IndexController extends AbstractBase
             // Set followup to referer if not already set:
             $referer = $this->getRequest()->getServer()->get('HTTP_REFERER');
             if (!empty($referer) && !isset($followup->url)) {
-                $this->followup()->store([], $referer);
+                $followupHelper->store([], $referer);
             }
         }
         return $view;
