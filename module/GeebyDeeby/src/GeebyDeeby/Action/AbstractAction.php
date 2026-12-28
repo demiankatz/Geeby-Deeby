@@ -351,7 +351,7 @@ abstract class AbstractAction implements ActionInterface
         ResponseInterface $response,
         \EasyRdf\Graph $graph
     ): ResponseInterface {
-        $requestedFormat = $this->getRequestedMediaFormat($request, true) ?? 'text/turtle';
+        $requestedFormat = $this->getRequestedMediaFormat($request, true) ?? 'application/n-triples';
         switch ($requestedFormat) {
             case 'application/x-turtle':
             case 'text/turtle':
