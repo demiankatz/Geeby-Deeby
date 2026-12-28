@@ -1070,7 +1070,6 @@ return [
                 'options' => [
                     'route'    => '/login',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Index',
                         'action'        => 'login',
                     ],

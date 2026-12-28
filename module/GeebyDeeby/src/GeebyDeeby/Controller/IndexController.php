@@ -29,10 +29,6 @@
 
 namespace GeebyDeeby\Controller;
 
-use DateTime;
-use GeebyDeeby\Db\Service\UserService;
-use GeebyDeeby\Session\Helper\FollowupHelper;
-
 /**
  * Index controller.
  *
@@ -52,53 +48,5 @@ class IndexController extends AbstractBase
     public function indexAction()
     {
         return $this->createViewModel();
-    }
-
-    /**
-     * Login form.
-     *
-     * @return mixed
-     */
-    public function loginAction()
-    {
-        $view = $this->createViewModel();
-        $followupHelper = $this->serviceLocator->get(FollowupHelper::class);
-        if ($this->getRequest()->isPost()) {
-            try {
-                $result = $this->getAuth()->authenticate(
-                    $this->getAuthenticationAdapter(
-                        $this->params()->fromPost('user'),
-                        $this->params()->fromPost('pass')
-                    )
-                );
-            } catch (\GeebyDeeby\Authentication\UnapprovedUserException $e) {
-                $view->msg = 'Your account has not been approved yet.';
-                return $view;
-            }
-            if ($result->isValid()) {
-                $userService = $this->getDbService(UserService::class);
-                $user = $userService->getByPrimaryKey($result->getIdentity())->setLastLoginDate(new DateTime());
-                $userService->persistEntity($user);
-                if ($url = $followupHelper->retrieveAndClear('url')) {
-                    return $this->redirect()->toUrl($url);
-                }
-                return $this->redirect()->toRoute('home');
-            }
-            $view->msg = 'Invalid credentials; please try again.';
-        } else {
-            $followup = $followupHelper->retrieve();
-
-            // Never redirect back to the login screen after login!
-            if ($followup->url == $this->getServerUrl()) {
-                unset($followup->url);
-            }
-
-            // Set followup to referer if not already set:
-            $referer = $this->getRequest()->getServer()->get('HTTP_REFERER');
-            if (!empty($referer) && !isset($followup->url)) {
-                $followupHelper->store([], $referer);
-            }
-        }
-        return $view;
     }
 }
