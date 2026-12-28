@@ -20,11 +20,11 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action_Helper
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
 namespace GeebyDeeby\ActionHelper;
@@ -32,11 +32,11 @@ namespace GeebyDeeby\ActionHelper;
 /**
  * Marker interface for helpers.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action_Helper
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 interface HelperInterface
 {
