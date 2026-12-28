@@ -31,6 +31,7 @@
 namespace GeebyDeeby\Http;
 
 use Closure;
+use GeebyDeeby\ServiceManager\Factory\Autowire;
 use Laminas\View\Helper\Url;
 
 /**
@@ -57,8 +58,10 @@ class RouteHelper
      *
      * @return void
      */
-    public function __construct(protected Closure $urlHelperFactory)
-    {
+    public function __construct(
+        #[Autowire(container: 'ViewHelperManager', service: Url::class, lazyLoad: true)]
+        protected Closure $urlHelperFactory
+    ) {
     }
 
     /**
