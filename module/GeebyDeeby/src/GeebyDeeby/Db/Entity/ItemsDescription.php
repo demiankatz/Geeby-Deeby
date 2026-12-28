@@ -24,7 +24,7 @@
  * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
 namespace GeebyDeeby\Db\Entity;
@@ -39,7 +39,7 @@ use GeebyDeeby\Db\Entity\Enum\DescriptionSource;
  * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 #[ORM\Table(name: 'Items_Descriptions')]
 #[ORM\Index(name: 'idx_dd7feef973386fa8', columns: ['Item_ID'])]

@@ -24,7 +24,7 @@
  * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
 namespace GeebyDeeby\Db\Entity;
@@ -38,7 +38,7 @@ use Doctrine\ORM\Mapping as ORM;
  * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 #[ORM\Table(name: 'Series_Translations')]
 #[ORM\Index(name: 'idx_1c89a41c1c25fe6', columns: ['Source_Series_ID'])]
