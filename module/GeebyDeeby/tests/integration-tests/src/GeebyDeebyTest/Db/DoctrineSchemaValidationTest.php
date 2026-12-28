@@ -20,11 +20,11 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Tests
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
 declare(strict_types=1);
@@ -39,11 +39,11 @@ use Doctrine\ORM\Tools\SchemaValidator;
  *
  * Class must be final due to use of "new static()" by LiveDatabaseTrait.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Tests
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
+ * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 final class DoctrineSchemaValidationTest extends \PHPUnit\Framework\TestCase
 {
