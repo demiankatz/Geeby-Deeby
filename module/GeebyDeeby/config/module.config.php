@@ -1334,11 +1334,9 @@ return [
             \Laminas\Session\SessionManager::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
         ],
         'aliases' => [
-            \Laminas\Session\ManagerInterface::class => \Laminas\Session\SessionManager::class,
-        ],
-        'aliases' => [
             \GeebyDeeby\View\Renderer\TemplateRendererInterface::class =>
                 \GeebyDeeby\View\Renderer\LaminasTemplateRenderer::class,
+            \Laminas\Session\ManagerInterface::class => \Laminas\Session\SessionManager::class,
         ],
     ],
     'controllers' => [
