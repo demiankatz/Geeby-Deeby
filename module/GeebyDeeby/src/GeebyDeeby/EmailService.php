@@ -29,6 +29,7 @@
 
 namespace GeebyDeeby;
 
+use GeebyDeeby\ServiceManager\Factory\Autowire;
 use Symfony\Component\Mailer;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
@@ -56,8 +57,10 @@ class EmailService
      *
      * @param string $transportConfig Transport configuration
      */
-    public function __construct($transportConfig = 'sendmail://default')
-    {
+    public function __construct(
+        #[Autowire(service: 'Config', path: 'geeby-deeby/emailTransport', default: 'sendmail://default')]
+        string $transportConfig
+    ) {
         $this->transport = new Mailer\Mailer(Mailer\Transport::fromDsn($transportConfig));
     }
 
