@@ -29,12 +29,14 @@
 
 namespace GeebyDeeby\Controller;
 
+use GeebyDeeby\Action\ActionDispatchListener;
 use GeebyDeeby\Db\Entity\EntityInterface;
 use GeebyDeeby\Db\Entity\UserEntityInterface;
 use GeebyDeeby\Db\Service\DbServiceInterface;
 use GeebyDeeby\Db\Service\UserService;
 use GeebyDeeby\Session\Helper\FollowupHelper;
 use Laminas\Mvc\Controller\AbstractActionController;
+use Laminas\Router\RouteMatch;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Laminas\View\Model\ViewModel;
 use ReflectionClass;
@@ -466,6 +468,22 @@ class AbstractBase extends AbstractActionController
      */
     public function forwardTo($controller, $action, $params = [])
     {
+        // Check for action first before forwarding to a controller:
+        $event = clone $this->getEvent();
+        $routeMatch = new RouteMatch($params);
+        $routeMatch->setParam('controller', $controller);
+        $routeMatch->setParam('action', $action);
+        // Keep original matched route:
+        $routeMatch->setMatchedRouteName($event->getRouteMatch()->getMatchedRouteName());
+        $event->setRouteMatch($routeMatch);
+
+        $actionDispatchListener = $this->serviceLocator->get(ActionDispatchListener::class);
+        if ($result = $actionDispatchListener->onDispatch($event)) {
+            return $result;
+        }
+
+        // No action found, forward to controller:
+
         // Inject action into the RouteMatch parameters
         $params['action'] = $action;
 

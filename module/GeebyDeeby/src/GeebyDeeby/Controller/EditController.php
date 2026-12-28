@@ -60,14 +60,4 @@ class EditController extends AbstractBase
             ]
         );
     }
-
-    /**
-     * Display access denied message.
-     *
-     * @return mixed
-     */
-    public function deniedAction()
-    {
-        return $this->createViewModel();
-    }
 }
