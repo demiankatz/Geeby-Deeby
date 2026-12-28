@@ -14,6 +14,7 @@
   <property name="mysqlprotocol" value="" />
   <property name="mysqlrootuser" value="root" />
   <property name="mysqlrootpass" value="password" />
+  <property name="phpmd_cache_params" value="--cache" />
   <property name="phpunit_command" value="${srcdir}/vendor/bin/phpunit" />
   <property name="phpunit_extra_params" value="" />
   <property name="screenshot_dir" value="" /><!-- set to a directory name to capture screenshots of failed tests -->
@@ -64,6 +65,7 @@
     <!-- Call standard tasks -->
     <phingcall target="php-cs-fixer-dryrun"/>
     <phingcall target="phpcs"/>
+    <phingcall target="phpmd"/>
     <phingcall target="phpstan-checkstyle" />
     <phingcall target="rector-console"/>
   </target>
@@ -83,6 +85,21 @@
     <phingcall target="rector"/>
     <phingcall target="php-cs-fixer"/>
     <phingcall target="phpcbf"/>
+  </target>
+
+  <!-- Report rule violations with PHPMD (mess detector) -->
+  <target name="phpmd">
+    <if>
+      <not>
+        <available file="${builddir}/reports" type="dir" />
+      </not>
+      <then>
+        <mkdir dir="${builddir}/reports" />
+      </then>
+    </if>
+    <exec executable="${srcdir}/vendor/bin/phpmd" passthru="true">
+      <arg line="analyze ${srcdir}/module --format=xml --ruleset ${srcdir}/tests/phpmd.yml --exclude ${srcdir}/module/GeebyDeeby/tests --reportfile-xml ${builddir}/reports/phpmd.xml ${phpmd_cache_params}" />
+    </exec>
   </target>
 
   <!-- PHP CodeSniffer -->

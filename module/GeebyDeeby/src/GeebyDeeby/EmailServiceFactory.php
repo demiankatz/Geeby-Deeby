@@ -50,8 +50,6 @@ class EmailServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInte
      * @param ?array             $options   Extra options
      *
      * @return mixed
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
