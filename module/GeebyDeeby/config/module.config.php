@@ -91,7 +91,6 @@ return [
                 'options' => [
                     'route'    => '/',
                     'defaults' => [
-                        'controller' => 'GeebyDeeby\Controller\Index',
                         'action'     => 'index',
                     ],
                 ],
@@ -1377,7 +1376,6 @@ return [
             'GeebyDeeby\Controller\EditTagRelationship' => 'GeebyDeeby\Controller\EditTagRelationshipController',
             'GeebyDeeby\Controller\EditUser' => 'GeebyDeeby\Controller\EditUserController',
             'GeebyDeeby\Controller\File' => 'GeebyDeeby\Controller\FileController',
-            'GeebyDeeby\Controller\Index' => 'GeebyDeeby\Controller\IndexController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Language' => 'GeebyDeeby\Controller\LanguageController',
             'GeebyDeeby\Controller\MaterialType' => 'GeebyDeeby\Controller\MaterialTypeController',
