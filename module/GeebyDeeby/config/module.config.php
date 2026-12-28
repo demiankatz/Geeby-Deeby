@@ -84,14 +84,6 @@ return [
             ],
         ],
     ],
-    'controller_plugins' => [
-        'aliases' => [
-            'followup' => 'GeebyDeeby\Controller\Plugin\Followup',
-        ],
-        'factories' => [
-            'GeebyDeeby\Controller\Plugin\Followup' => 'Laminas\ServiceManager\Factory\InvokableFactory',
-        ],
-    ],
     'router' => [
         'routes' => [
             'home' => [
@@ -1339,6 +1331,10 @@ return [
             \Doctrine\ORM\EntityManager::class => \GeebyDeeby\Db\EntityManagerFactory::class,
             \Laminas\Authentication\AuthenticationService::class =>
                 \Laminas\ServiceManager\Factory\InvokableFactory::class,
+            \Laminas\Session\SessionManager::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
+        ],
+        'aliases' => [
+            \Laminas\Session\ManagerInterface::class => \Laminas\Session\SessionManager::class,
         ],
         'aliases' => [
             \GeebyDeeby\View\Renderer\TemplateRendererInterface::class =>
