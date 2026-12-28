@@ -74,6 +74,10 @@ class ApproveController extends AbstractBase
      */
     public function approvetestAction()
     {
+        $ok = $this->checkPermission('Approver');
+        if ($ok !== true) {
+            return $ok;
+        }
         $view = $this->createViewModel();
         if ($email = $this->params()->fromQuery('email')) {
             try {

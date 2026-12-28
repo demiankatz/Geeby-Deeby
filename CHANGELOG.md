@@ -21,6 +21,24 @@ All notable changes to this project will be documented in this file, in reverse 
 
 - Nothing.
 
+## 3.1.1 - 2026-12-28
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Removed inappropriate VuFind references in comments.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Permission error in new approval email test functionality.
+
 ## 3.1.0 - 2026-12-27
 
 ### Added
