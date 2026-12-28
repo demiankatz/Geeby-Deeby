@@ -1324,9 +1324,6 @@ return [
             \Laminas\Authentication\AuthenticationService::class =>
                 \Laminas\ServiceManager\Factory\InvokableFactory::class,
         ],
-        'aliases' => [
-            'GeebyDeeby\Authentication' => \Laminas\Authentication\AuthenticationService::class,
-        ],
     ],
     'controllers' => [
         'abstract_factories' => [
