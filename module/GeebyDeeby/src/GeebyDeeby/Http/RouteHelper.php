@@ -31,7 +31,7 @@
 namespace GeebyDeeby\Http;
 
 use Closure;
-use GeebyDeeby\View\Helper\Root\Url;
+use Laminas\View\Helper\Url;
 
 /**
  * Route Helper class.  Wrapper around Laminas UrlHelper.

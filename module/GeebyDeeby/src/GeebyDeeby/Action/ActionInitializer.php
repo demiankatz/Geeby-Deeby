@@ -31,7 +31,6 @@ namespace GeebyDeeby\Action;
 
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
 use GeebyDeeby\Http\RouteHelper;
-use GeebyDeeby\Session\Settings as SessionSettings;
 use GeebyDeeby\View\Renderer\TemplateRendererInterface;
 use Laminas\ServiceManager\Initializer\InitializerInterface;
 use Psr\Container\ContainerInterface;
@@ -59,8 +58,7 @@ class ActionInitializer implements InitializerInterface
     {
         if ($instance instanceof ActionInterface) {
             $instance->setRouteHelper($container->get(RouteHelper::class))
-                ->setHelperPluginManager($container->get(HelperPluginManager::class))
-                ->setSessionSettings($container->get(SessionSettings::class));
+                ->setHelperPluginManager($container->get(HelperPluginManager::class));
             if ($instance instanceof AbstractTemplateRenderingAction) {
                 $instance->setTemplateRenderer($container->get(TemplateRendererInterface::class));
             }

@@ -51,13 +51,10 @@ class ActionConfigManager
      * Constructor.
      *
      * @param GlobalsContainer $globalsContainer Global data container
-     * @param array            $config           GeebyDeeby configuration
      * @param array            $appConfig        Application config
      */
     public function __construct(
         protected GlobalsContainer $globalsContainer,
-        #[Autowire(config: 'config')]
-        protected array $config,
         #[Autowire(service: 'Config')]
         protected array $appConfig,
     ) {

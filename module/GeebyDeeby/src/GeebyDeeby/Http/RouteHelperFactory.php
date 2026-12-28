@@ -30,10 +30,10 @@
 namespace GeebyDeeby\Http;
 
 use Closure;
-use GeebyDeeby\View\Helper\Root\Url;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
+use Laminas\View\Helper\Url;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 

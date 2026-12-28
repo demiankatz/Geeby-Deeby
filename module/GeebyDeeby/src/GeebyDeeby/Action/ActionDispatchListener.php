@@ -64,7 +64,6 @@ class ActionDispatchListener
      * @param RouteHelper         $routeHelper               Route helper
      * @param GlobalsContainer    $globalsContainer          Global data container
      * @param ActionConfigManager $actionConfigManager       Action configuration manager
-     * @param array               $config                    GeebyDeeby configuration
      * @param array               $redirectConfig            Redirects from legacy actions to current ones
      */
     public function __construct(
@@ -73,8 +72,6 @@ class ActionDispatchListener
         protected RouteHelper $routeHelper,
         protected GlobalsContainer $globalsContainer,
         protected ActionConfigManager $actionConfigManager,
-        #[Autowire(config: 'config')]
-        protected array $config,
         #[Autowire(service: 'Config', path: 'geeby-deeby/action_redirects', default: [])]
         protected array $redirectConfig,
     ) {

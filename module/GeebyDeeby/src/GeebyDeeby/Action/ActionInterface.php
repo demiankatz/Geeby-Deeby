@@ -31,7 +31,6 @@ namespace GeebyDeeby\Action;
 
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
 use GeebyDeeby\Http\RouteHelper;
-use GeebyDeeby\Session\Settings as SessionSettings;
 
 /**
  * Interface for action classes.
@@ -57,11 +56,4 @@ interface ActionInterface
      * @param RouteHelper $routeHelper Route helper
      */
     public function setRouteHelper(RouteHelper $routeHelper): static;
-
-    /**
-     * Set session settings.
-     *
-     * @param SessionSettings $sessionSettings Session settings
-     */
-    public function setSessionSettings(SessionSettings $sessionSettings): static;
 }

@@ -35,7 +35,6 @@ use GeebyDeeby\ActionHelper\PermissionHelper;
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
 use GeebyDeeby\Exception\ConfigException;
 use GeebyDeeby\Http\RouteHelper;
-use GeebyDeeby\Session\Settings as SessionSettings;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
@@ -49,7 +48,7 @@ use Throwable;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-abstract class AbstractAction implements ActionInterface, AccessPermissionInterface
+abstract class AbstractAction implements ActionInterface
 {
     /**
      * Current request.
@@ -70,24 +69,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Action helper plugin manager.
      */
     protected ?HelperPluginManager $helperPluginManager = null;
-
-    /**
-     * Session settings.
-     */
-    protected ?SessionSettings $sessionSettings = null;
-
-    /**
-     * Permission that must be granted to access this action (false for no restriction, null to use configured default
-     * (which is usually the same as false)).
-     */
-    protected string|false|null $accessPermission = null;
-
-    /**
-     * Behavior when access is denied (used unless overridden through permissionBehavior.ini). Valid values are
-     * 'promptLogin' and 'exception'. Leave at null to use the defaultDeniedActionBehavior set in
-     * permissionBehavior.ini (normally 'promptLogin' unless changed).
-     */
-    protected ?string $accessDeniedBehavior = null;
 
     /**
      * Constructor.
@@ -115,63 +96,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
     public function setRouteHelper(RouteHelper $routeHelper): static
     {
         $this->routeHelper = $routeHelper;
-        return $this;
-    }
-
-    /**
-     * Set session settings.
-     *
-     * @param SessionSettings $sessionSettings Session settings
-     */
-    public function setSessionSettings(SessionSettings $sessionSettings): static
-    {
-        $this->sessionSettings = $sessionSettings;
-        return $this;
-    }
-
-    /**
-     * Get access permission.
-     *
-     * @see AbstractAction::$accessPermission
-     */
-    public function getAccessPermission(): string|false|null
-    {
-        return $this->accessPermission;
-    }
-
-    /**
-     * Set access permission.
-     *
-     * @param string|false|null $permission Permission to require
-     *
-     * @see AbstractAction::$accessPermission
-     */
-    public function setAccessPermission(string|false|null $permission): static
-    {
-        $this->accessPermission = $permission;
-        return $this;
-    }
-
-    /**
-     * Get access denied behavior.
-     *
-     * @see AbstractAction::$accessDeniedBehavior
-     */
-    public function getAccessDeniedBehavior(): ?string
-    {
-        return $this->accessDeniedBehavior;
-    }
-
-    /**
-     * Set access denied behavior.
-     *
-     * @param ?string $behavior Access denied behavior
-     *
-     * @see AbstractAction::$accessDeniedBehavior
-     */
-    public function setAccessDeniedBehavior(?string $behavior): static
-    {
-        $this->accessDeniedBehavior = $behavior;
         return $this;
     }
 
@@ -265,18 +189,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface;
-
-    /**
-     * Prevent session writes -- this is designed to be called prior to time-
-     * consuming AJAX operations to help reduce the odds of a timing-related bug
-     * that causes the wrong version of session data to be written to disk.
-     *
-     * @return void
-     */
-    protected function disableSessionWrites()
-    {
-        $this->getSessionSettings()->disableWrite();
-    }
 
     /**
      * Handle an exception during action.
@@ -378,17 +290,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
             throw new Exception($this::class . ' action not properly initialized; route helper missing');
         }
         return $this->routeHelper;
-    }
-
-    /**
-     * Get session settings.
-     */
-    protected function getSessionSettings(): SessionSettings
-    {
-        if (null === $this->sessionSettings) {
-            throw new Exception($this::class . ' action not properly initialized; session settings missing');
-        }
-        return $this->sessionSettings;
     }
 
     /**
