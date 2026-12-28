@@ -20,7 +20,7 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
@@ -48,7 +48,7 @@ use Throwable;
 /**
  * Action dispatch listener.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
@@ -64,7 +64,7 @@ class ActionDispatchListener
      * @param RouteHelper         $routeHelper               Route helper
      * @param GlobalsContainer    $globalsContainer          Global data container
      * @param ActionConfigManager $actionConfigManager       Action configuration manager
-     * @param array               $config                    VuFind configuration
+     * @param array               $config                    GeebyDeeby configuration
      * @param array               $redirectConfig            Redirects from legacy actions to current ones
      */
     public function __construct(
@@ -75,7 +75,7 @@ class ActionDispatchListener
         protected ActionConfigManager $actionConfigManager,
         #[Autowire(config: 'config')]
         protected array $config,
-        #[Autowire(service: 'Config', path: 'vufind/action_redirects')]
+        #[Autowire(service: 'Config', path: 'geeby-deeby/action_redirects', default: [])]
         protected array $redirectConfig,
     ) {
     }

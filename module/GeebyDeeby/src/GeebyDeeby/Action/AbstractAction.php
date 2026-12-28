@@ -20,7 +20,7 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
@@ -43,7 +43,7 @@ use Throwable;
 /**
  * Abstract base class for actions.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
@@ -269,8 +269,7 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
     /**
      * Prevent session writes -- this is designed to be called prior to time-
      * consuming AJAX operations to help reduce the odds of a timing-related bug
-     * that causes the wrong version of session data to be written to disk (see
-     * VUFIND-716 for more details).
+     * that causes the wrong version of session data to be written to disk.
      *
      * @return void
      */

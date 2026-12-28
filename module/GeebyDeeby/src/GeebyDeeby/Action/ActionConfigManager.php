@@ -20,7 +20,7 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
@@ -39,7 +39,7 @@ use function is_string;
 /**
  * Action configuration manager.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Action
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
@@ -51,7 +51,7 @@ class ActionConfigManager
      * Constructor.
      *
      * @param GlobalsContainer $globalsContainer Global data container
-     * @param array            $config           VuFind configuration
+     * @param array            $config           GeebyDeeby configuration
      * @param array            $appConfig        Application config
      */
     public function __construct(
@@ -92,7 +92,7 @@ class ActionConfigManager
             }
         }
         $actionIdentifier = strtolower($actionIdentifier);
-        foreach ($this->appConfig['vufind']['action_config'] ?? [] as $currentConfig) {
+        foreach ($this->appConfig['geeby-deeby']['action_config'] ?? [] as $currentConfig) {
             if ($this->actionIdentifierMatchesConfig($actionIdentifier, $currentConfig)) {
                 // Apply configuration:
                 foreach ($currentConfig as $key => $value) {
@@ -100,79 +100,6 @@ class ActionConfigManager
                         case 'actionIds':
                             // This is used for identifying the actions to apply the configs on, so no need for further
                             // processing here.
-                            break;
-                        case 'accessPermission':
-                        case 'accessDeniedBehavior':
-                            if (!($action instanceof AccessPermissionInterface)) {
-                                throw new ConfigException(
-                                    $action::class . ' (action ' . $actionIdentifier . ')'
-                                    . " does not implement AccessPermissionInterface for $key configuration"
-                                );
-                            }
-                            if ('accessDeniedBehavior' === $key) {
-                                $action->setAccessDeniedBehavior($value);
-                            } else {
-                                $action->setAccessPermission($value);
-                            }
-                            break;
-                        case 'backendId':
-                            if (!($action instanceof BackendIdInterface)) {
-                                throw new ConfigException(
-                                    $action::class . ' (action ' . $actionIdentifier . ')'
-                                    . " does not implement BackendIdInterface for $key configuration"
-                                );
-                            }
-                            $action->setBackendId($value);
-                            break;
-                        case 'checkEnabled':
-                            if (!($action instanceof CheckEnabledInterface)) {
-                                throw new ConfigException(
-                                    $action::class . ' (action ' . $actionIdentifier . ')'
-                                    . " does not implement CheckEnabledInterface for $key configuration"
-                                );
-                            }
-                            $action->setCheckEnabled($value);
-                            break;
-                        case 'customConfig':
-                            if (!($action instanceof CustomConfigInterface)) {
-                                throw new ConfigException(
-                                    $action::class . ' (action ' . $actionIdentifier . ')'
-                                    . " does not implement CustomConfigInterface for $key configuration"
-                                );
-                            }
-                            $action->setCustomConfig($value);
-                            break;
-                        case 'defaultTab':
-                        case 'fallbackDefaultTab':
-                            if (!($action instanceof DefaultTabInterface)) {
-                                throw new ConfigException(
-                                    $action::class . ' (action ' . $actionIdentifier . ')'
-                                    . " does not implement DefaultTabInterface for $key configuration"
-                                );
-                            }
-                            if ('fallbackDefaultTab' === $key) {
-                                if ('' === $value) {
-                                    // Load default tab setting:
-                                    if (!($value = $this->config['Site']['defaultRecordTab'] ?? null)) {
-                                        break;
-                                    }
-                                }
-                                $action->setFallbackDefaultTab($value);
-                            } else {
-                                $action->setDefaultTab($value);
-                            }
-                            break;
-                        case 'poweredBy':
-                            $this->globalsContainer['poweredBy'] = $value;
-                            break;
-                        case 'searchClassId':
-                            if (!($action instanceof SearchClassIdInterface)) {
-                                throw new ConfigException(
-                                    $action::class . ' (action ' . $actionIdentifier . ')'
-                                    . " does not implement SearchClassIdInterface for $key configuration"
-                                );
-                            }
-                            $action->setSearchClassId($value);
                             break;
                         default:
                             throw new ConfigException(

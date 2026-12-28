@@ -20,7 +20,7 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Http
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @author   Maccabee Levine <msl321@lehigh.edu>
@@ -36,7 +36,7 @@ use GeebyDeeby\View\Helper\Root\Url;
 /**
  * Route Helper class.  Wrapper around Laminas UrlHelper.
  *
- * @category VuFind
+ * @category GeebyDeeby
  * @package  Http
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @author   Maccabee Levine <msl321@lehigh.edu>
