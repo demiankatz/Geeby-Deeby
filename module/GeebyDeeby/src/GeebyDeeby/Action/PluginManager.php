@@ -130,7 +130,6 @@ class PluginManager extends \GeebyDeeby\ServiceManager\AbstractPluginManager
         }
         $normalizedCategory = $category ? strtolower($category) : '';
         $normalizedAction = $action ? strtolower($action) : '';
-
         // Check for "category/action" first, then for category or action alone:
         if ($normalizedCategory && $normalizedAction && $this->has("$normalizedCategory/$normalizedAction")) {
             return "$normalizedCategory/$normalizedAction";

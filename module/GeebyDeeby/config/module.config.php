@@ -64,6 +64,17 @@ return [
                 // 1234 => 'Show my example attribute',
             ],
         ],
+        'plugin_managers' => [
+            'action' => [
+                'abstract_factories' => [
+                    \GeebyDeeby\ServiceManager\Factory\AbstractAutowiringFactory::class,
+                ],
+                'initializers' => [
+                    \GeebyDeeby\Action\ActionInitializer::class,
+                ],
+                'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
+            ],
+        ],
     ],
     'controller_plugins' => [
         'aliases' => [
@@ -1051,7 +1062,6 @@ return [
                 'options' => [
                     'route'    => '/Links[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Link',
                         'action'        => 'list',
                     ],
@@ -1326,6 +1336,8 @@ return [
         ],
         'aliases' => [
             'GeebyDeeby\Authentication' => \Laminas\Authentication\AuthenticationService::class,
+            \GeebyDeeby\View\Renderer\TemplateRendererInterface::class =>
+                \GeebyDeeby\View\Renderer\LaminasTemplateRenderer::class,
         ],
     ],
     'controllers' => [
@@ -1372,7 +1384,6 @@ return [
             'GeebyDeeby\Controller\Index' => 'GeebyDeeby\Controller\IndexController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Language' => 'GeebyDeeby\Controller\LanguageController',
-            'GeebyDeeby\Controller\Link' => 'GeebyDeeby\Controller\LinkController',
             'GeebyDeeby\Controller\MaterialType' => 'GeebyDeeby\Controller\MaterialTypeController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
             'GeebyDeeby\Controller\Platform' => 'GeebyDeeby\Controller\PlatformController',
