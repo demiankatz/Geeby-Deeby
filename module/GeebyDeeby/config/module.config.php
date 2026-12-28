@@ -1081,7 +1081,6 @@ return [
                 'options' => [
                     'route'    => '/logout',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Index',
                         'action'        => 'logout',
                     ],

@@ -101,18 +101,4 @@ class IndexController extends AbstractBase
         }
         return $view;
     }
-
-    /**
-     * Logout action.
-     *
-     * @return mixed
-     */
-    public function logoutAction()
-    {
-        $this->getAuth()->clearIdentity();
-        $referer = $this->getRequest()->getServer()->get('HTTP_REFERER');
-        return empty($referer)
-            ? $this->redirect()->toRoute('home')
-            : $this->redirect()->toUrl($referer);
-    }
 }
