@@ -1335,7 +1335,6 @@ return [
                 \Laminas\ServiceManager\Factory\InvokableFactory::class,
         ],
         'aliases' => [
-            'GeebyDeeby\Authentication' => \Laminas\Authentication\AuthenticationService::class,
             \GeebyDeeby\View\Renderer\TemplateRendererInterface::class =>
                 \GeebyDeeby\View\Renderer\LaminasTemplateRenderer::class,
         ],

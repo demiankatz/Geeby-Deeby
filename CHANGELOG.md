@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file, in reverse 
 ### Removed
 
 - EmailServiceFactory (replaced with autowiring).
+- GeebyDeeby\Authentication service alias.
 
 ### Fixed
 

@@ -450,7 +450,7 @@ class AbstractBase extends AbstractActionController
      */
     protected function getAuth()
     {
-        return $this->serviceLocator->get('GeebyDeeby\Authentication');
+        return $this->serviceLocator->get(\Laminas\Authentication\AuthenticationService::class);
     }
 
     /**
