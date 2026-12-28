@@ -4,8 +4,61 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b2c30360bd047520c0143cb8296b283d",
+    "content-hash": "b027019bbccc281ed812475b967cc7a1",
     "packages": [
+        {
+            "name": "aura/accept",
+            "version": "4.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/auraphp/Aura.Accept.git",
+                "reference": "793f21a4716f5607535ff674c9d726d9c3ba6648"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/auraphp/Aura.Accept/zipball/793f21a4716f5607535ff674c9d726d9c3ba6648",
+                "reference": "793f21a4716f5607535ff674c9d726d9c3ba6648",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.2 || ^8.0"
+            },
+            "require-dev": {
+                "yoast/phpunit-polyfills": "^1.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Aura\\Accept\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Aura.Accept Contributors",
+                    "homepage": "https://github.com/auraphp/Aura.Accept/contributors"
+                }
+            ],
+            "description": "Provides content-negotiation tools using Accept* headers.",
+            "homepage": "https://github.com/auraphp/Aura.Accept",
+            "keywords": [
+                "accept",
+                "accept-charset",
+                "accept-encoding",
+                "accept-language",
+                "content negotiation",
+                "content type",
+                "media type"
+            ],
+            "support": {
+                "issues": "https://github.com/auraphp/Aura.Accept/issues",
+                "source": "https://github.com/auraphp/Aura.Accept/tree/4.0.1"
+            },
+            "time": "2026-01-20T12:48:56+00:00"
+        },
         {
             "name": "brick/varexporter",
             "version": "0.6.0",

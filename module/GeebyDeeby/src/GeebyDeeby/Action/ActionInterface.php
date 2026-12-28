@@ -31,6 +31,7 @@ namespace GeebyDeeby\Action;
 
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
 use GeebyDeeby\Http\RouteHelper;
+use GeebyDeeby\Http\ServerUrlHelper;
 
 /**
  * Interface for action classes.
@@ -56,4 +57,11 @@ interface ActionInterface
      * @param RouteHelper $routeHelper Route helper
      */
     public function setRouteHelper(RouteHelper $routeHelper): static;
+
+    /**
+     * Set server URL helper.
+     *
+     * @param ServerUrlHelper $serverUrlHelper Server URL helper
+     */
+    public function setServerUrlHelper(ServerUrlHelper $serverUrlHelper): static;
 }

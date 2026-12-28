@@ -29,10 +29,12 @@
 
 namespace GeebyDeeby\Action;
 
+use Aura\Accept\AcceptFactory;
 use Exception;
 use GeebyDeeby\ActionHelper\HelperInterface;
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
 use GeebyDeeby\Http\RouteHelper;
+use GeebyDeeby\Http\ServerUrlHelper;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
@@ -62,6 +64,11 @@ abstract class AbstractAction implements ActionInterface
      * Route helper.
      */
     protected ?RouteHelper $routeHelper = null;
+
+    /**
+     * Server URL helper.
+     */
+    protected ?ServerUrlHelper $serverUrlHelper = null;
 
     /**
      * Action helper plugin manager.
@@ -94,6 +101,17 @@ abstract class AbstractAction implements ActionInterface
     public function setRouteHelper(RouteHelper $routeHelper): static
     {
         $this->routeHelper = $routeHelper;
+        return $this;
+    }
+
+    /**
+     * Set server URL helper.
+     *
+     * @param ServerUrlHelper $serverUrlHelper Server URL helper
+     */
+    public function setServerUrlHelper(ServerUrlHelper $serverUrlHelper): static
+    {
+        $this->serverUrlHelper = $serverUrlHelper;
         return $this;
     }
 
@@ -282,5 +300,72 @@ abstract class AbstractAction implements ActionInterface
             throw new Exception($this::class . ' action not properly initialized; route helper missing');
         }
         return $this->routeHelper;
+    }
+
+    /**
+     * Get server URL helper.
+     */
+    protected function getServerUrlHelper(): ServerUrlHelper
+    {
+        if (null === $this->serverUrlHelper) {
+            throw new Exception($this::class . ' action not properly initialized; server URL helper missing');
+        }
+        return $this->serverUrlHelper;
+    }
+
+    /**
+     * What is the preferred requested media type? Returns null if no expected format is found.
+     *
+     * @param ServerRequestInterface $request  Request object
+     * @param bool                   $forceRdf Should we FORCE some kind of RDF format, or allow the
+     * possibility of HTML?
+     */
+    protected function getRequestedMediaFormat(ServerRequestInterface $request, bool $forceRdf = false): ?string
+    {
+        $factory = new AcceptFactory(['HTTP_ACCEPT' => $request->getHeaderLine('accept')]);
+        $accept = $factory->newInstance();
+
+        // Order of preference: earlier items in list are preferred; later items will only be chosen if they're
+        // explicitly given a higher priority in the accept headers.
+        $rdfForms = array_merge(
+            $forceRdf ? [] : ['text/html'],
+            [
+                'text/turtle', 'application/x-turtle',  // Turtle
+                'text/plain', 'application/n-triples',  // N-Triples
+                'application/rdf+xml',                  // RDF-XML
+            ]
+        );
+        $match = $accept->negotiateMedia($rdfForms);
+        return $match ? $match->getValue() : null;
+    }
+
+    /**
+     * Format an RDF response.
+     *
+     * @param ServerRequestInterface $request  Request object
+     * @param ResponseInterface      $response Response object
+     * @param \EasyRdf\Graph         $graph    Graph to output
+     */
+    protected function getRdfResponse(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        \EasyRdf\Graph $graph
+    ): ResponseInterface {
+        $requestedFormat = $this->getRequestedMediaFormat($request, true);
+        switch ($requestedFormat) {
+            case 'application/x-turtle':
+            case 'text/turtle':
+                $serialization = 'turtle';
+                break;
+            case 'application/rdf+xml':
+                $serialization = 'rdfxml';
+                break;
+            default:
+                $serialization = 'ntriples';
+                break;
+        }
+
+        $response->getBody()->write($graph->serialise($serialization));
+        return $response->withAddedHeader('Content-Type', $requestedFormat);
     }
 }

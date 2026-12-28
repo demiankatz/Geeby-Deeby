@@ -72,7 +72,15 @@ return [
                 'initializers' => [
                     \GeebyDeeby\Action\ActionInitializer::class,
                 ],
+                'aliases' => [
+                    'city/notfound' => \GeebyDeeby\Action\City\NotFoundAction::class,
+                ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
+            ],
+            'actionhelper' => [
+                'abstract_factories' => [
+                    \GeebyDeeby\ServiceManager\Factory\AbstractAutowiringFactory::class,
+                ],
             ],
         ],
     ],
@@ -125,7 +133,6 @@ return [
                 'options' => [
                     'route'    => '/City[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'City',
                         'action'        => 'index',
                         'id'            => null,
