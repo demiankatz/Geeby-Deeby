@@ -60,7 +60,7 @@ class PersistenceManagerFactory implements \Laminas\ServiceManager\Factory\Facto
     ) {
         $config = $container->get('Config');
         if (!empty($config['geeby-deeby']['activity_log_dir'])) {
-            $user = $container->get('GeebyDeeby\Authentication')->getIdentity();
+            $user = $container->get(\Laminas\Authentication\AuthenticationService::class)->getIdentity();
             $logDir = $config['geeby-deeby']['activity_log_dir'];
         } else {
             $user = $logDir = null;
