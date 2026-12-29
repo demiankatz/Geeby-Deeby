@@ -78,6 +78,8 @@ return [
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
                 'category_aliases' => [
                     'Editcategory' => 'EditCategory',
+                    'Editcity' => 'EditCity',
+                    'Editcountry' => 'EditCountry',
                 ],
             ],
             'actionhelper' => [

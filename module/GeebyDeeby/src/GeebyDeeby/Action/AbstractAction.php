@@ -33,6 +33,7 @@ use Aura\Accept\AcceptFactory;
 use Exception;
 use GeebyDeeby\ActionHelper\HelperInterface;
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
+use GeebyDeeby\ActionHelper\ResponseHelper;
 use GeebyDeeby\Http\RouteHelper;
 use GeebyDeeby\Http\ServerUrlHelper;
 use Psr\Http\Message\ResponseInterface;
@@ -367,5 +368,28 @@ abstract class AbstractAction implements ActionInterface
 
         $response->getBody()->write($graph->serialise($serialization));
         return $response->withAddedHeader('Content-Type', $requestedFormat);
+    }
+
+    /**
+     * Die with a JSON-encoded message.
+     *
+     * @param ResponseInterface $response Response object
+     * @param string            $msg      The message to send back.
+     * @param bool              $success  Success status
+     */
+    protected function jsonDie(ResponseInterface $response, string $msg, bool $success = false): ResponseInterface
+    {
+        $output = ['success' => $success, 'msg' => $msg];
+        return $this->getHelper(ResponseHelper::class)->getJsonResponse($response, $output);
+    }
+
+    /**
+     * Die with a JSON success status.
+     *
+     * @param ResponseInterface $response Response object
+     */
+    protected function jsonReportSuccess(ResponseInterface $response): ResponseInterface
+    {
+        return $this->jsonDie($response, 'Success', true);
     }
 }

@@ -63,12 +63,13 @@ abstract class AbstractEditListAction extends AbstractTemplateRenderingAction
     /**
      * Generic method for displaying a list of items.
      *
-     * @param ServerRequestInterface $request      Request object
-     * @param ResponseInterface      $response     Response object
-     * @param string                 $serviceName  Service name to load list from
-     * @param string                 $assignTo     View variable to assign list to
-     * @param string                 $ajaxTemplate Template to use in AJAX mode
-     * @param string                 $permission   Permission to check
+     * @param ServerRequestInterface $request                    Request object
+     * @param ResponseInterface      $response                   Response object
+     * @param string                 $serviceName                Service name to load list from
+     * @param string                 $assignTo                   View variable to assign list to
+     * @param string                 $ajaxTemplate               Template to use in AJAX mode
+     * @param string                 $permission                 Permission to check
+     * @param ?callable              $nonAjaxExtraParamsCallback Callback to add extra params in non-AJAX mode
      */
     protected function getGenericList(
         ServerRequestInterface $request,
@@ -76,7 +77,8 @@ abstract class AbstractEditListAction extends AbstractTemplateRenderingAction
         string $serviceName,
         string $assignTo,
         string $ajaxTemplate,
-        string $permission = 'Content_Editor'
+        string $permission = 'Content_Editor',
+        ?callable $nonAjaxExtraParamsCallback = null
     ): ResponseInterface {
         $newResponse = $this->getHelper(RedirectHelper::class)
             ->checkPermission($request, $response, $this->user, $permission);
@@ -85,10 +87,16 @@ abstract class AbstractEditListAction extends AbstractTemplateRenderingAction
         }
         $service = $this->dbServiceManager->get($serviceName);
         $params = [$assignTo => $service->getList()];
+        $template = null;
+        if ($nonAjax = !$this->isAjaxRequest($request)) {
+            if ($nonAjaxExtraParamsCallback) {
+                $params = array_merge($params, $nonAjaxExtraParamsCallback($params));
+            }
+        } else {
+            $template = $ajaxTemplate;
+        }
 
         // If this is an AJAX request, render the core list only, not the framing layout and buttons.
-        $ajax = $this->isAjaxRequest($request);
-        $finalTemplate = $ajax ? $ajaxTemplate : null;
-        return $this->renderTemplate($request, $response, $params, $finalTemplate, !$ajax);
+        return $this->renderTemplate($request, $response, $params, $template, $nonAjax);
     }
 }

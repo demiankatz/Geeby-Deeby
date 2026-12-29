@@ -30,7 +30,6 @@
 namespace GeebyDeeby\Action;
 
 use GeebyDeeby\ActionHelper\RedirectHelper;
-use GeebyDeeby\ActionHelper\ResponseHelper;
 use GeebyDeeby\Db\Entity\EntityInterface;
 use GeebyDeeby\Db\Entity\UserEntityInterface;
 use GeebyDeeby\Db\Service\PluginManager;
@@ -132,29 +131,6 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
     }
 
     /**
-     * Die with a JSON-encoded message.
-     *
-     * @param ResponseInterface $response Response object
-     * @param string            $msg      The message to send back.
-     * @param bool              $success  Success status
-     */
-    protected function jsonDie(ResponseInterface $response, string $msg, bool $success = false): ResponseInterface
-    {
-        $output = ['success' => $success, 'msg' => $msg];
-        return $this->getHelper(ResponseHelper::class)->getJsonResponse($response, $output);
-    }
-
-    /**
-     * Die with a JSON success status.
-     *
-     * @param ResponseInterface $response Response object
-     */
-    protected function jsonReportSuccess(ResponseInterface $response): ResponseInterface
-    {
-        return $this->jsonDie($response, 'Success', true);
-    }
-
-    /**
      * Support method for handleGenericItem() -- save.
      *
      * @param ResponseInterface $response    Response object
@@ -231,16 +207,20 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
     /**
      * Support method for handleGenericItem() -- show form.
      *
-     * @param ServerRequestInterface $request     Request object
-     * @param ResponseInterface      $response    Response object
-     * @param string                 $serviceName Database service to load item from
-     * @param string                 $assignTo    Variable to assign form data to
+     * @param ServerRequestInterface $request                    Request object
+     * @param ResponseInterface      $response                   Response object
+     * @param string                 $serviceName                Database service to load item from
+     * @param string                 $assignTo                   Variable to assign form data to
+     * @param ?string                $nonAjaxTemplate            Custom template to use in non-AJAX mode
+     * @param ?callable              $nonAjaxExtraParamsCallback Callback to apply extra params in non-AJAX mode
      */
     protected function showGenericItem(
         ServerRequestInterface $request,
         ResponseInterface $response,
         string $serviceName,
-        string $assignTo
+        string $assignTo,
+        ?string $nonAjaxTemplate = null,
+        ?callable $nonAjaxExtraParamsCallback = null
     ): ResponseInterface {
         $id = $this->getRouteParam('id', 'NEW');
         $id = $id == 'NEW' ? false : (int)$id;
@@ -258,12 +238,15 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
             $key = $entity->getPrimaryKeyColumn();
             $row = [$key[0] => 'NEW'];
         }
-        return $this->renderTemplate(
-            $request,
-            $response,
-            [$assignTo => $row ?? null, 'affectedEntity' => $entity ?? null],
-            useLayout: !$this->isAjaxRequest($request)
-        );
+        $params = [$assignTo => $row ?? null, 'affectedEntity' => $entity ?? null];
+        $template = null;
+        if ($nonAjax = !$this->isAjaxRequest($request)) {
+            $template = $nonAjaxTemplate;
+            if ($nonAjaxExtraParamsCallback) {
+                $params = array_merge($params, $nonAjaxExtraParamsCallback($params));
+            }
+        }
+        return $this->renderTemplate($request, $response, $params, $template, $nonAjax);
     }
 
     /**
@@ -271,12 +254,14 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
      * two elements: the response, and a boolean indicating whether the user has
      * permission to proceed.
      *
-     * @param ServerRequestInterface $request     Request object
-     * @param ResponseInterface      $response    Response object
-     * @param string                 $serviceName Service name to load item from
-     * @param array                  $assignMap   Map of POST fields => object properties for saving
-     * @param string                 $assignTo    Variable to assign form data to (for showing form)
-     * @param string                 $permission  Permission to check
+     * @param ServerRequestInterface $request                        Request object
+     * @param ResponseInterface      $response                       Response object
+     * @param string                 $serviceName                    Service name to load item from
+     * @param array                  $assignMap                      Map of POST fields => object properties for saving
+     * @param string                 $assignTo                       Variable to assign form data to (for showing form)
+     * @param string                 $permission                     Permission to check
+     * @param ?string                $nonAjaxShowTemplate            Custom template to use in non-AJAX mode
+     * @param ?callable              $nonAjaxShowExtraParamsCallback Callback to apply extra params in non-AJAX mode
      */
     protected function handleGenericItem(
         ServerRequestInterface $request,
@@ -284,7 +269,9 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         string $serviceName,
         array $assignMap,
         string $assignTo,
-        string $permission = 'Content_Editor'
+        string $permission = 'Content_Editor',
+        ?string $nonAjaxShowTemplate = null,
+        ?callable $nonAjaxShowExtraParamsCallback = null
     ): ResponseInterface {
         $this->permissionWasGranted = false;
         $redirect = $this->getHelper(RedirectHelper::class)
@@ -298,6 +285,13 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         } elseif ($request->getMethod() === 'DELETE') {
             return $this->deleteGenericItem($response, $serviceName);
         }
-        return $this->showGenericItem($request, $response, $serviceName, $assignTo);
+        return $this->showGenericItem(
+            $request,
+            $response,
+            $serviceName,
+            $assignTo,
+            $nonAjaxShowTemplate,
+            $nonAjaxShowExtraParamsCallback
+        );
     }
 }
