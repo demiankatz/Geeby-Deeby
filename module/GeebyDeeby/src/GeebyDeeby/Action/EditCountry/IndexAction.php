@@ -46,7 +46,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class UriAction extends AbstractEditEntityAction
+class IndexAction extends AbstractEditEntityAction
 {
     /**
      * Perform the action.
