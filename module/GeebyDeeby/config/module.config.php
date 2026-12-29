@@ -1271,7 +1271,6 @@ return [
                 'options' => [
                     'route'    => '/Signup[/:action]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Signup',
                         'action'        => 'index',
                     ],
@@ -1397,7 +1396,6 @@ return [
             'GeebyDeeby\Controller\Reviews' => 'GeebyDeeby\Controller\ReviewsController',
             'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
-            'GeebyDeeby\Controller\Signup' => 'GeebyDeeby\Controller\SignupController',
             'GeebyDeeby\Controller\Tag' => 'GeebyDeeby\Controller\TagController',
             'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
         ],
