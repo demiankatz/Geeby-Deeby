@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit material type controller.
+ * Edit material type entity action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,81 +21,71 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditMaterialType;
 
+use GeebyDeeby\Action\AbstractEditEntityAction;
 use GeebyDeeby\Db\Entity\MaterialTypeEntityInterface;
 use GeebyDeeby\Db\Service\MaterialTypeService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit material type controller.
+ * Edit material type entity action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditMaterialTypeController extends AbstractBase
+class IndexAction extends AbstractEditEntityAction
 {
-    /**
-     * Display a list of types.
-     *
-     * @return mixed
-     */
-    public function listAction()
-    {
-        return $this->getGenericList(
-            MaterialTypeService::class,
-            'materials',
-            'geeby-deeby/edit-material-type/render-material-types'
-        );
-    }
-
     /**
      * Support method for indexAction -- set a default material type.
      *
      * @param MaterialTypeEntityInterface $row Material type to set as default
-     *
-     * @return void
      */
-    protected function setDefaultMaterialType(MaterialTypeEntityInterface $row)
+    protected function setDefaultMaterialType(MaterialTypeEntityInterface $row): void
     {
         // If row is already set as default, no further action is needed:
         if ($row->isDefault()) {
             return;
         }
 
-        $this->getDbService(MaterialTypeService::class)->setDefaultMaterialType($row);
+        $this->dbServiceManager->get(MaterialTypeService::class)->setDefaultMaterialType($row);
     }
 
     /**
-     * Operate on a single type.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function indexAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $assignMap = [
-            'material' => 'setSingularName',
-            'material_plural' => 'setPluralName',
-            'material_rdf' => 'setRdfClass',
-        ];
-        [$response, $ok] = $this->handleGenericItem(MaterialTypeService::class, $assignMap, 'material');
-
-        // Special handling for "set as default" checkbox:
-        if (
-            $ok && $this->getRequest()->isPost()
-            && $this->params()->fromPost('default')
-        ) {
-            $this->setDefaultMaterialType($response->affectedEntity);
-        }
-
-        return $response;
+        return $this->handleGenericItem(
+            $request,
+            $response,
+            MaterialTypeService::class,
+            [
+                'material' => 'setSingularName',
+                'material_plural' => 'setPluralName',
+                'material_rdf' => 'setRdfClass',
+            ],
+            'material',
+            extraSaveProcessingCallback: function (MaterialTypeEntityInterface $entity): void {
+                if ($this->getPostParam('default')) {
+                    $this->setDefaultMaterialType($entity);
+                }
+            }
+        );
     }
 }

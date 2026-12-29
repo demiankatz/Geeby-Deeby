@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit language controller.
+ * Edit language entity action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,50 +21,46 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditLanguage;
 
+use GeebyDeeby\Action\AbstractEditEntityAction;
 use GeebyDeeby\Db\Service\LanguageService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit language controller.
+ * Edit language entity action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditLanguageController extends AbstractBase
+class IndexAction extends AbstractEditEntityAction
 {
     /**
-     * Display a list of languages.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        return $this->getGenericList(
+        return $this->handleGenericItem(
+            $request,
+            $response,
             LanguageService::class,
-            'languages',
-            'geeby-deeby/edit-language/render-languages'
+            ['language' => 'setLanguageName'],
+            'language'
         );
-    }
-
-    /**
-     * Operate on a single language.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = ['language' => 'setLanguageName'];
-        [$response] = $this->handleGenericItem(LanguageService::class, $assignMap, 'language');
-        return $response;
     }
 }
