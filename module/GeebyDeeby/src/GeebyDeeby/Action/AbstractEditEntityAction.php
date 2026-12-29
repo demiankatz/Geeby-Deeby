@@ -230,7 +230,7 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         ?callable $extraParamsCallback = null
     ): ResponseInterface {
         $id = $this->getRouteParam('id', 'NEW');
-        $id = $id == 'NEW' ? false : (int)$id;
+        $id = $rawId = $id == 'NEW' ? null : (int)$id;
         $service = $this->dbServiceManager->get($serviceName);
         if ($id) {
             $entity = $service->getByPrimaryKey($id);
@@ -241,6 +241,9 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
             }
         }
         if (!$id) {
+            if (abs($rawId) > 0) {
+                return $response->withStatus(404);
+            }
             $entity = $service->createEntity();
             $key = $entity->getPrimaryKeyColumn();
             $row = [$key[0] => 'NEW'];
