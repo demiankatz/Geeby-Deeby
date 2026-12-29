@@ -4,7 +4,7 @@
   $this->scriptManager()->add(['base_editor', 'vendor/autocomplete', 'autocomplete', 'edit_people']);
 ?>
 <div class="edit_container">
-  <?=$this->render('geeby-deeby/edit-person/index.phtml')?>
+  <?=$this->render('geeby-deeby/editperson/index.phtml')?>
 </div>
 <hr />
 <div>
@@ -25,13 +25,13 @@
   <div class="col-md-3">
     <b>Pseudonym For:</b>
     <div id="aliasrealname_list">
-      <?=$this->render('geeby-deeby/edit-person/realname-list.phtml')?>
+      <?=$this->render('geeby-deeby/editperson/realname-list.phtml')?>
     </div>
   </div>
   <div class="col-md-3">
     <b>Pseudonym(s):</b>
     <div id="aliaspseudonym_list">
-      <?=$this->render('geeby-deeby/edit-person/pseudonym-list.phtml')?>
+      <?=$this->render('geeby-deeby/editperson/pseudonym-list.phtml')?>
     </div>
   </div>
 </div>
@@ -45,7 +45,7 @@
       <input id="add_uri" type="submit" value="Add URI" />
     </form>
     <div id="uri_list">
-      <?=$this->render('geeby-deeby/edit-person/uri-list.phtml')?>
+      <?=$this->render('geeby-deeby/editperson/uri-list.phtml')?>
     </div>
   </div>
 </div>

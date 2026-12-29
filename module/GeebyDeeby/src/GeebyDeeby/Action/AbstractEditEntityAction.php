@@ -213,6 +213,7 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
      * @param string                 $assignTo                   Variable to assign form data to
      * @param ?string                $nonAjaxTemplate            Custom template to use in non-AJAX mode
      * @param ?callable              $nonAjaxExtraParamsCallback Callback to apply extra params in non-AJAX mode
+     * @param ?callable              $extraParamsCallback        Callback to apply extra params unconditionally
      */
     protected function showGenericItem(
         ServerRequestInterface $request,
@@ -220,7 +221,8 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         string $serviceName,
         string $assignTo,
         ?string $nonAjaxTemplate = null,
-        ?callable $nonAjaxExtraParamsCallback = null
+        ?callable $nonAjaxExtraParamsCallback = null,
+        ?callable $extraParamsCallback = null
     ): ResponseInterface {
         $id = $this->getRouteParam('id', 'NEW');
         $id = $id == 'NEW' ? false : (int)$id;
@@ -239,6 +241,9 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
             $row = [$key[0] => 'NEW'];
         }
         $params = [$assignTo => $row ?? null, 'affectedEntity' => $entity ?? null];
+        if ($extraParamsCallback) {
+            $params = array_merge($params, $extraParamsCallback($params));
+        }
         $template = null;
         if ($nonAjax = !$this->isAjaxRequest($request)) {
             $template = $nonAjaxTemplate;
@@ -262,6 +267,7 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
      * @param string                 $permission                     Permission to check
      * @param ?string                $nonAjaxShowTemplate            Custom template to use in non-AJAX mode
      * @param ?callable              $nonAjaxShowExtraParamsCallback Callback to apply extra params in non-AJAX mode
+     * @param ?callable              $showExtraParamsCallback        Callback to apply extra params unconditionally
      */
     protected function handleGenericItem(
         ServerRequestInterface $request,
@@ -271,7 +277,8 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         string $assignTo,
         string $permission = 'Content_Editor',
         ?string $nonAjaxShowTemplate = null,
-        ?callable $nonAjaxShowExtraParamsCallback = null
+        ?callable $nonAjaxShowExtraParamsCallback = null,
+        ?callable $showExtraParamsCallback = null
     ): ResponseInterface {
         $this->permissionWasGranted = false;
         $redirect = $this->getHelper(RedirectHelper::class)
@@ -291,7 +298,8 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
             $serviceName,
             $assignTo,
             $nonAjaxShowTemplate,
-            $nonAjaxShowExtraParamsCallback
+            $nonAjaxShowExtraParamsCallback,
+            $showExtraParamsCallback
         );
     }
 }
