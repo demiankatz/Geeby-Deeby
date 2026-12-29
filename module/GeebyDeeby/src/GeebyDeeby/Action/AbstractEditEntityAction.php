@@ -133,16 +133,18 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
     /**
      * Support method for handleGenericItem() -- save.
      *
-     * @param ResponseInterface $response    Response object
-     * @param string            $serviceName Service name to load list from
-     * @param array             $assignMap   Map of POST fields => object properties for saving
-     * @param string            $idField     POST/Route field for unique ID
+     * @param ResponseInterface $response                Response object
+     * @param string            $serviceName             Service name to load list from
+     * @param array             $assignMap               Map of POST fields => object properties for saving
+     * @param string            $idField                 POST/Route field for unique ID
+     * @param ?callable         $extraProcessingCallback Callback to apply extra entity processing before saving
      */
     protected function saveGenericItem(
         ResponseInterface $response,
         string $serviceName,
         array $assignMap,
-        string $idField = 'id'
+        string $idField = 'id',
+        ?callable $extraProcessingCallback = null
     ): ResponseInterface {
         // Extract values from the POST fields:
         $id = $this->getRouteParam(
@@ -169,6 +171,9 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
             return $this->jsonDie($response, $problem);
         }
         try {
+            if ($extraProcessingCallback) {
+                $extraProcessingCallback($entity);
+            }
             $service->persistEntity($entity);
         } catch (\Exception $e) {
             return $this->jsonDie($response, 'Problem saving changes: ' . $e->getMessage());
@@ -268,6 +273,7 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
      * @param ?string                $nonAjaxShowTemplate            Custom template to use in non-AJAX mode
      * @param ?callable              $nonAjaxShowExtraParamsCallback Callback to apply extra params in non-AJAX mode
      * @param ?callable              $showExtraParamsCallback        Callback to apply extra params unconditionally
+     * @param ?callable              $extraSaveProcessingCallback    Callback to perform extra actions during save
      */
     protected function handleGenericItem(
         ServerRequestInterface $request,
@@ -278,7 +284,8 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         string $permission = 'Content_Editor',
         ?string $nonAjaxShowTemplate = null,
         ?callable $nonAjaxShowExtraParamsCallback = null,
-        ?callable $showExtraParamsCallback = null
+        ?callable $showExtraParamsCallback = null,
+        ?callable $extraSaveProcessingCallback = null,
     ): ResponseInterface {
         $this->permissionWasGranted = false;
         $redirect = $this->getHelper(RedirectHelper::class)
@@ -288,7 +295,12 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         }
         $this->permissionWasGranted = true;
         if ($request->getMethod() === 'POST') {
-            return $this->saveGenericItem($response, $serviceName, $assignMap);
+            return $this->saveGenericItem(
+                $response,
+                $serviceName,
+                $assignMap,
+                extraProcessingCallback: $extraSaveProcessingCallback
+            );
         } elseif ($request->getMethod() === 'DELETE') {
             return $this->deleteGenericItem($response, $serviceName);
         }

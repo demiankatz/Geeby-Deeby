@@ -85,6 +85,8 @@ return [
                     'editperson/aliasrealname' => \GeebyDeeby\Action\EditPerson\AliasRealNameAction::class,
                     'editperson/authoritylist' => \GeebyDeeby\Action\EditPerson\AuthorityListAction::class,
                     'editperson/rolelist' => \GeebyDeeby\Action\EditPerson\RoleListAction::class,
+                    'edituser/usergroup' => \GeebyDeeby\Action\EditUser\UserGroupAction::class,
+                    'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
                 'category_aliases' => [
@@ -92,6 +94,7 @@ return [
                     'Editcity' => 'EditCity',
                     'Editcountry' => 'EditCountry',
                     'Editperson' => 'EditPerson',
+                    'Edituser' => 'EditUser',
                 ],
             ],
             'actionhelper' => [
@@ -1385,7 +1388,6 @@ return [
             'GeebyDeeby\Controller\EditTag' => 'GeebyDeeby\Controller\EditTagController',
             'GeebyDeeby\Controller\EditTagAttribute' => 'GeebyDeeby\Controller\EditTagAttributeController',
             'GeebyDeeby\Controller\EditTagRelationship' => 'GeebyDeeby\Controller\EditTagRelationshipController',
-            'GeebyDeeby\Controller\EditUser' => 'GeebyDeeby\Controller\EditUserController',
             'GeebyDeeby\Controller\File' => 'GeebyDeeby\Controller\FileController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Language' => 'GeebyDeeby\Controller\LanguageController',
