@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Autosuggestion controller.
+ * Autosuggestion action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2012-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,37 +21,52 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\Suggest;
 
+use GeebyDeeby\Action\AbstractAction;
 use GeebyDeeby\Db\Entity\EntityInterface;
 use GeebyDeeby\Db\Service\EditionService;
 use GeebyDeeby\Db\Service\ItemService;
 use GeebyDeeby\Db\Service\NoteService;
 use GeebyDeeby\Db\Service\PersonService;
+use GeebyDeeby\Db\Service\PluginManager;
 use GeebyDeeby\Db\Service\PredicateService;
 use GeebyDeeby\Db\Service\PublisherService;
 use GeebyDeeby\Db\Service\SeriesService;
 use GeebyDeeby\Db\Service\TagService;
+use GeebyDeeby\ServiceManager\Factory\Autowire;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 use function is_callable;
 
 /**
- * Autosuggestion controller.
+ * Autosuggestion action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class SuggestController extends AbstractBase
+class IndexAction extends AbstractAction
 {
+    /**
+     * Constructor.
+     *
+     * @param PluginManager $dbServiceManager Database service plugin manager
+     */
+    #[Autowire]
+    public function __construct(protected PluginManager $dbServiceManager)
+    {
+    }
+
     /**
      * Format an array into a suggestion, assuming the array has an ID field and a display field.
      *
@@ -59,7 +74,7 @@ class SuggestController extends AbstractBase
      */
     protected function formatSuggestionArray(EntityInterface|array $suggestion): string
     {
-        if ($suggestion instanceof EntityInterface) {
+        if ($suggestion instanceof EntityInterface && method_exists($suggestion, 'getDisplayName')) {
             return $suggestion->getPrimaryKeyValue() . ': ' . $suggestion->getDisplayName() . "\n";
         }
         $id = $display = 'ERROR - MISSING';
@@ -74,12 +89,15 @@ class SuggestController extends AbstractBase
     }
 
     /**
-     * Default home page.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function indexAction()
-    {
+    protected function action(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+    ): ResponseInterface {
         $serviceMap = [
             'edition' => EditionService::class,
             'item' => ItemService::class,
@@ -90,24 +108,20 @@ class SuggestController extends AbstractBase
             'series' => SeriesService::class,
             'tag' => TagService::class,
         ];
-        $serviceName = strtolower($this->params()->fromRoute('table'));
-        $service = $this->getDbService($serviceMap[$serviceName] ?? 'undefined');
+        $serviceName = strtolower($this->getRouteParam('table'));
+        $service = $this->dbServiceManager->get($serviceMap[$serviceName] ?? 'undefined');
         if (!$service || !is_callable([$service, 'getSuggestions'])) {
             throw new \Exception('Suggestions not supported.');
         }
         $suggestions = $service->getSuggestions(
-            $this->params()->fromQuery('q'),
-            $this->params()->fromQuery('limit')
+            $this->getQueryParam('q'),
+            $this->getQueryParam('limit')
         );
-        $headers = $this->getResponse()->getHeaders();
-        $headers->addHeaderLine(
-            'Content-type',
-            'text/plain'
-        );
-        $response = '';
+        $responseText = '';
         foreach ($suggestions as $current) {
-            $response .= $this->formatSuggestionArray($current);
+            $responseText .= $this->formatSuggestionArray($current);
         }
-        return $this->getResponse()->setContent($response);
+        $response->getBody()->write($responseText);
+        return $response->withHeader('Content-Type', 'text/plain');
     }
 }

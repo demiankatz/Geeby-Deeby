@@ -1282,7 +1282,6 @@ return [
                 'options' => [
                     'route'    => '/Suggest[/:table]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Suggest',
                         'action'        => 'index',
                     ],
@@ -1399,7 +1398,6 @@ return [
             'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
             'GeebyDeeby\Controller\Signup' => 'GeebyDeeby\Controller\SignupController',
-            'GeebyDeeby\Controller\Suggest' => 'GeebyDeeby\Controller\SuggestController',
             'GeebyDeeby\Controller\Tag' => 'GeebyDeeby\Controller\TagController',
             'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
         ],
