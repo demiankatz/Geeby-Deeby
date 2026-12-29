@@ -92,6 +92,7 @@ return [
                     'editedition/preferredseriestitle' =>
                         \GeebyDeeby\Action\EditEdition\PreferredSeriesTitleAction::class,
                     'editedition/productcode' => \GeebyDeeby\Action\EditEdition\ProductCodeAction::class,
+                    'editfile/typelist' => \GeebyDeeby\Action\EditFile\TypeListAction::class,
                     'editperson/aliaspseudonym' => \GeebyDeeby\Action\EditPerson\AliasPseudonymAction::class,
                     'editperson/aliasrealname' => \GeebyDeeby\Action\EditPerson\AliasRealNameAction::class,
                     'editperson/authoritylist' => \GeebyDeeby\Action\EditPerson\AuthorityListAction::class,
@@ -108,6 +109,7 @@ return [
                     'Editedition' => 'EditEdition',
                     'Editeditionattribute' => 'EditEditionAttribute',
                     'Editeditionfulltextattribute' => 'EditEditionFullTextAttribute',
+                    'Editfile' => 'EditFile',
                     'Edititemattribute' => 'EditItemAttribute',
                     'Edititemrelationship' => 'EditItemRelationship',
                     'Editperson' => 'EditPerson',
@@ -1381,7 +1383,6 @@ return [
             'GeebyDeeby\Controller\Category' => 'GeebyDeeby\Controller\CategoryController',
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Country' => 'GeebyDeeby\Controller\CountryController',
-            'GeebyDeeby\Controller\EditFile' => 'GeebyDeeby\Controller\EditFileController',
             'GeebyDeeby\Controller\EditFullTextSource' => 'GeebyDeeby\Controller\EditFullTextSourceController',
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\EditItem' => 'GeebyDeeby\Controller\EditItemController',
