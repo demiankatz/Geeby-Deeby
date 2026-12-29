@@ -52,7 +52,7 @@ class EditEditionFullTextAttributeController extends AbstractBase
         return $this->getGenericList(
             EditionsFullTextAttributeService::class,
             'attributes',
-            'geeby-deeby/edit-edition-full-text-attribute/'
+            'geeby-deeby/editeditionfulltextattribute/'
             . 'render-edition-full-text-attributes'
         );
     }
