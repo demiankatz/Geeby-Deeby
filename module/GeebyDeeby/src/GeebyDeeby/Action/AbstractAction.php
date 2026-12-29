@@ -157,7 +157,7 @@ abstract class AbstractAction implements ActionInterface
     /**
      * Check that everything is in order for the action to be executed.
      *
-     * This method is executed in the very beginning of the action invocation before any permission checks etc.
+     * This method is executed in the very beginning of the action invocation before any other checks etc.
      * It is meant for technical checks such as route-based configuration being correctly applied.
      * It may return a suitable response or throw an exception if there are issues.
      *
@@ -175,7 +175,7 @@ abstract class AbstractAction implements ActionInterface
     /**
      * Preprocess a request before the actual action is executed.
      *
-     * This method is executed just before the actual action (i.e. after permission checks etc.).
+     * This method is executed just before the actual action.
      * It is meant for preprocessing of requests in a shared base class of multiple actions.
      * It may return a suitable response or throw an exception if there are issues.
      *
