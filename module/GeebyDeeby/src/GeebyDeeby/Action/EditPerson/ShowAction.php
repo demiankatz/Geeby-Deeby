@@ -29,7 +29,7 @@
 
 namespace GeebyDeeby\Action\EditPerson;
 
-use GeebyDeeby\Action\AbstractEditEntityAction;
+use GeebyDeeby\Action\AbstractAction;
 use GeebyDeeby\ActionHelper\RedirectHelper;
 use Override;
 use Psr\Http\Message\ResponseInterface;
@@ -44,7 +44,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class ShowAction extends AbstractEditEntityAction
+class ShowAction extends AbstractAction
 {
     /**
      * Perform the action.
