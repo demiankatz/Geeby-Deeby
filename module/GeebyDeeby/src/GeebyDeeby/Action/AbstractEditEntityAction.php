@@ -62,6 +62,11 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
     protected ?EntityInterface $affectedEntity;
 
     /**
+     * Did the user have permission to perform the action?
+     */
+    protected bool $permissionWasGranted = false;
+
+    /**
      * Constructor.
      *
      * @param PluginManager        $dbServiceManager Database service plugin manager
@@ -280,19 +285,19 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         array $assignMap,
         string $assignTo,
         string $permission = 'Content_Editor'
-    ): array {
+    ): ResponseInterface {
+        $this->permissionWasGranted = false;
         $redirect = $this->getHelper(RedirectHelper::class)
             ->checkPermission($request, $response, $this->user, $permission);
         if ($redirect) {
-            return [$redirect, false];
+            return $redirect;
         }
+        $this->permissionWasGranted = true;
         if ($request->getMethod() === 'POST') {
-            $response = $this->saveGenericItem($response, $serviceName, $assignMap);
+            return $this->saveGenericItem($response, $serviceName, $assignMap);
         } elseif ($request->getMethod() === 'DELETE') {
-            $response = $this->deleteGenericItem($response, $serviceName);
-        } else {
-            $response = $this->showGenericItem($request, $response, $serviceName, $assignTo);
+            return $this->deleteGenericItem($response, $serviceName);
         }
-        return [$response, true];
+        return $this->showGenericItem($request, $response, $serviceName, $assignTo);
     }
 }

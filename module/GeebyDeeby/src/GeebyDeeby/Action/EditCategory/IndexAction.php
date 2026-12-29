@@ -56,7 +56,6 @@ class IndexAction extends AbstractEditEntityAction
     public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $assignMap = ['name' => 'setCategoryName', 'desc' => 'setDescription'];
-        [$response] = $this->handleGenericItem($request, $response, CategoryService::class, $assignMap, 'category');
-        return $response;
+        return $this->handleGenericItem($request, $response, CategoryService::class, $assignMap, 'category');
     }
 }
