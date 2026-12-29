@@ -4,7 +4,7 @@
   $this->scriptManager()->add(['base_editor', 'vendor/autocomplete', 'autocomplete', 'edit_items', 'edit_editions']);
 ?>
 <div class="edit_container" style="width: 800px;">
-  <?=$this->render('geeby-deeby/edit-edition/index.phtml')?>
+  <?=$this->render('geeby-deeby/editedition/index.phtml')?>
 </div>
 <hr />
 <ul class="nav nav-tabs">
@@ -50,7 +50,7 @@
       </form>
     </div>
     <div id="credit_list">
-      <?=$this->render('geeby-deeby/edit-edition/credits.phtml')?>
+      <?=$this->render('geeby-deeby/editedition/credits.phtml')?>
     </div>
   </div>
 
@@ -67,7 +67,7 @@
           </form>
           <b>ISBNs:</b>
           <div id="isbn_list">
-            <?=$this->render('geeby-deeby/edit-edition/isbn-list.phtml')?>
+            <?=$this->render('geeby-deeby/editedition/isbn-list.phtml')?>
           </div>
         </td>
         <td style="width: 33%;">
@@ -80,7 +80,7 @@
           </form>
           <b>OCLC Numbers:</b>
           <div id="oclcnumber_list">
-            <?=$this->render('geeby-deeby/edit-edition/oclc-number-list.phtml')?>
+            <?=$this->render('geeby-deeby/editedition/oclc-number-list.phtml')?>
           </div>
         </td>
         <td>
@@ -93,7 +93,7 @@
           </form>
           <b>Product Codes:</b>
           <div id="productcode_list">
-            <?=$this->render('geeby-deeby/edit-edition/product-code-list.phtml')?>
+            <?=$this->render('geeby-deeby/editedition/product-code-list.phtml')?>
           </div>
         </td>
       </tr>
@@ -110,7 +110,7 @@
     </form>
     <button style="margin-left: 5px; float: left;" onclick="Item.edit('NEW');">Add New Item</button>
     <div id="item_list" style="clear: left;">
-      <?=$this->render('geeby-deeby/edit-edition/item-list.phtml')?>
+      <?=$this->render('geeby-deeby/editedition/item-list.phtml')?>
     </div>
   </div>
 
@@ -144,7 +144,7 @@
       </form>
     </div>
     <div id="date_list">
-      <?=$this->render('geeby-deeby/edit-edition/date-list.phtml')?>
+      <?=$this->render('geeby-deeby/editedition/date-list.phtml')?>
     </div>
   </div>
 
@@ -167,7 +167,7 @@
       </form>
     </div>
     <div id="fulltext_list">
-      <?=$this->render('geeby-deeby/edit-edition/fulltext-list.phtml')?>
+      <?=$this->render('geeby-deeby/editedition/fulltext-list.phtml')?>
     </div>
   </div>
 
@@ -203,7 +203,7 @@
       </form>
     </div>
     <div id="image_list">
-      <?=$this->render('geeby-deeby/edit-edition/image-list.phtml')?>
+      <?=$this->render('geeby-deeby/editedition/image-list.phtml')?>
     </div>
   </div>
 
@@ -219,7 +219,7 @@
     </div>
     <b>Platforms:</b>
     <div id="platform_list">
-    <?=$this->render('geeby-deeby/edit-edition/platform-list.phtml')?>
+    <?=$this->render('geeby-deeby/editedition/platform-list.phtml')?>
     </div>
   </div>
 
@@ -229,7 +229,7 @@
         <label>
           Preferred Publisher:
           <div id="preferredpublisher_list">
-            <?=$this->render('geeby-deeby/edit-edition/series-publisher-select.phtml', ['publishers' => $publishers, 'selected' => $edition['Preferred_Series_Publisher_ID']])?>
+            <?=$this->render('geeby-deeby/editedition/series-publisher-select.phtml', ['publishers' => $publishers, 'selected' => $edition['Preferred_Series_Publisher_ID']])?>
           </div>
           <input type="submit" value="Save" />
         </label>
@@ -245,7 +245,7 @@
           Choose Existing Preferred Item Title:
         </label>
         <div id="preferreditemtitle_list">
-          <?=$this->render('geeby-deeby/edit-edition/item-alt-title-select.phtml', ['itemAltTitles' => $itemAltTitles, 'selected' => $edition['Preferred_Item_AltName_ID']])?>
+          <?=$this->render('geeby-deeby/editedition/item-alt-title-select.phtml', ['itemAltTitles' => $itemAltTitles, 'selected' => $edition['Preferred_Item_AltName_ID']])?>
         </div>
         <label class="sr-only" for="Preferred_Item_Title_Text">
           Create New Preferred Item Title:
@@ -261,7 +261,7 @@
           Choose Existing Preferred Series Title:
         </label>
         <div id="preferredseriestitle_list">
-          <?=$this->render('geeby-deeby/edit-edition/series-alt-title-select.phtml', ['seriesAltTitles' => $seriesAltTitles, 'selected' => $edition['Preferred_Series_AltName_ID']])?>
+          <?=$this->render('geeby-deeby/editedition/series-alt-title-select.phtml', ['seriesAltTitles' => $seriesAltTitles, 'selected' => $edition['Preferred_Series_AltName_ID']])?>
         </div>
         <label class="sr-only" for="Preferred_Series_Title_Text">
           Create New Preferred Series Title:
