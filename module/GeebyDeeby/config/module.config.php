@@ -76,6 +76,9 @@ return [
                     'city/notfound' => \GeebyDeeby\Action\City\NotFoundAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
+                'category_aliases' => [
+                    'Editcategory' => 'EditCategory',
+                ],
             ],
             'actionhelper' => [
                 'abstract_factories' => [
@@ -1345,7 +1348,6 @@ return [
             'GeebyDeeby\Controller\Category' => 'GeebyDeeby\Controller\CategoryController',
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Country' => 'GeebyDeeby\Controller\CountryController',
-            'GeebyDeeby\Controller\EditCategory' => 'GeebyDeeby\Controller\EditCategoryController',
             'GeebyDeeby\Controller\EditCitation' => 'GeebyDeeby\Controller\EditCitationController',
             'GeebyDeeby\Controller\EditCity' => 'GeebyDeeby\Controller\EditCityController',
             'GeebyDeeby\Controller\EditCountry' => 'GeebyDeeby\Controller\EditCountryController',

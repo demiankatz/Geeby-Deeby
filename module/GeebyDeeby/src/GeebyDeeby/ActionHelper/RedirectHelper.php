@@ -29,6 +29,7 @@
 
 namespace GeebyDeeby\ActionHelper;
 
+use GeebyDeeby\Db\Entity\UserEntityInterface;
 use GeebyDeeby\Http\RouteHelper;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 use GeebyDeeby\Session\Helper\FollowupHelper;
@@ -128,5 +129,31 @@ class RedirectHelper implements HelperInterface
         return $forward
             ? $this->forwardHelper->forwardTo($request, $response, 'index/login')
             : $this->redirectToRoute($response, 'login');
+    }
+
+    /**
+     * Check that a user is logged in and has appropriate permissions.
+     * Returns boolean true if user has permission; otherwise returns a
+     * response object to redirect appropriately.
+     *
+     * @param ServerRequestInterface $request    Request
+     * @param ResponseInterface      $response   Response
+     * @param ?UserEntityInterface   $user       Current logged-in user (if any)
+     * @param string                 $permission Permission to check for
+     */
+    public function checkPermission(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        ?UserEntityInterface $user,
+        string $permission
+    ): ?ResponseInterface {
+        if (!$user) {
+            return $this->forceLogin($request, $response);
+        }
+        $permissions = $user->getUserGroup()?->toArray();
+        if (empty($permissions[$permission])) {
+            return $this->forwardHelper->forwardTo($request, $response, 'edit/denied');
+        }
+        return null;
     }
 }

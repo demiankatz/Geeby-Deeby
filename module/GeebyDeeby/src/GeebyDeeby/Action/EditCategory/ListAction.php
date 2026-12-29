@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit category controller.
+ * Edit category list action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,50 +21,46 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditCategory;
 
+use GeebyDeeby\Action\AbstractEditListAction;
 use GeebyDeeby\Db\Service\CategoryService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit category controller.
+ * Edit category list action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditCategoryController extends AbstractBase
+class ListAction extends AbstractEditListAction
 {
     /**
-     * Display a list of categories.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         return $this->getGenericList(
+            $request,
+            $response,
             CategoryService::class,
             'categories',
-            'geeby-deeby/edit-category/render-categories'
+            'geeby-deeby/editcategory/render-categories'
         );
-    }
-
-    /**
-     * Operate on a single category.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = ['name' => 'setCategoryName', 'desc' => 'setDescription'];
-        [$response] = $this->handleGenericItem(CategoryService::class, $assignMap, 'category');
-        return $response;
     }
 }

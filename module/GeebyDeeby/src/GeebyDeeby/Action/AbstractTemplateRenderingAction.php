@@ -80,18 +80,20 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
     /**
      * Render a template and return the result in the response object.
      *
-     * @param ServerRequestInterface $request  Request
-     * @param ResponseInterface      $response Response object
-     * @param array                  $params   Template parameters
-     * @param ?string                $template Template name, or null to use default for the action
+     * @param ServerRequestInterface $request   Request
+     * @param ResponseInterface      $response  Response object
+     * @param array                  $params    Template parameters
+     * @param ?string                $template  Template name, or null to use default for the action
+     * @param bool                   $useLayout Render full page with the layout?
      */
     protected function renderTemplate(
         ServerRequestInterface $request,
         ResponseInterface $response,
         array $params = [],
         ?string $template = null,
+        bool $useLayout = true
     ): ResponseInterface {
-        return $this->getTemplateRenderer()->renderTemplate($request, $response, $template, $params);
+        return $this->getTemplateRenderer()->renderTemplate($request, $response, $template, $params, [], $useLayout);
     }
 
     /**
@@ -133,5 +135,16 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
             throw new Exception($this::class . ' action not properly initialized; template renderer missing');
         }
         return $this->templateRenderer;
+    }
+
+    /**
+     * Is the provided request an AJAX request?
+     *
+     * @param ServerRequestInterface $request Request object
+     */
+    protected function isAjaxRequest(ServerRequestInterface $request): bool
+    {
+        $header = $request->getHeaderLine('X-Requested-With');
+        return $header === 'XMLHttpRequest';
     }
 }

@@ -52,6 +52,7 @@ interface TemplateRendererInterface
      * @param array                  $params         Template parameters
      * @param array[]                $childTemplates Any child templates; an array of associative array with keys
      * 'template' and 'params'
+     * @param bool                   $useLayout      Render full page with the layout?
      */
     public function renderTemplate(
         ServerRequestInterface $request,
@@ -59,6 +60,7 @@ interface TemplateRendererInterface
         ?string $template = null,
         array $params = [],
         array $childTemplates = [],
+        bool $useLayout = true
     ): ResponseInterface;
 
     /**

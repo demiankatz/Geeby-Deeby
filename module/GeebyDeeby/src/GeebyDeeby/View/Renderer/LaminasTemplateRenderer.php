@@ -85,6 +85,7 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * @param array                  $params         Template parameters
      * @param array[]                $childTemplates Any child templates; an array of associative array with keys
      * 'template' and 'params'
+     * @param bool                   $useLayout      Render full page with the layout?
      */
     public function renderTemplate(
         ServerRequestInterface $request,
@@ -92,8 +93,9 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
         ?string $template = null,
         array $params = [],
         array $childTemplates = [],
+        bool $useLayout = true
     ): ResponseInterface {
-        $response->getBody()->write($this->renderTemplateAsString($request, $template, $params, useLayout: true));
+        $response->getBody()->write($this->renderTemplateAsString($request, $template, $params, useLayout: $useLayout));
         return $response;
     }
 
@@ -227,9 +229,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
         ?string $template = null
     ): ViewModel {
         $template ??= $this->getDefaultTemplateName($request);
-        if ($request && $this->inLightbox($request)) {
-            $params['inLightbox'] = true;
-        }
         $viewModel = new ViewModel($params);
         $viewModel->setTemplate($template);
         return $viewModel;
@@ -249,17 +248,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
         }
 
         return $layout;
-    }
-
-    /**
-     * Are we currently in a lightbox context?
-     *
-     * @param ServerRequestInterface $request Request
-     */
-    public function inLightbox(ServerRequestInterface $request): bool
-    {
-        $layout = $request->getParsedBody()['layout'] ?? $request->getQueryParams()['layout'] ?? null;
-        return 'lightbox' === $layout || 'layout/lightbox' === $this->getLayout($request)->getTemplate();
     }
 
     /**
