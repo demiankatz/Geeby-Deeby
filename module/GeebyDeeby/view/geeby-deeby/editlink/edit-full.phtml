@@ -1,7 +1,7 @@
 <?php $this->layout()->title = 'Edit Link' ?>
 <?php $this->scriptManager()->add(['base_editor', 'vendor/autocomplete', 'autocomplete', 'edit_links']) ?>
 <div class="edit_container">
-  <?=$this->render('geeby-deeby/edit-link/index.phtml')?>
+  <?=$this->render('geeby-deeby/editlink/index.phtml')?>
 </div>
 <hr />
 <b>Related Items:</b>
@@ -10,7 +10,7 @@
   <input id="link_item" type="submit" value="Link" />
 </form>
 <div id="item_list">
-  <?=$this->render('geeby-deeby/edit-link/item-list.phtml')?>
+  <?=$this->render('geeby-deeby/editlink/item-list.phtml')?>
 </div>
 <hr />
 <b>Related Series:</b>
@@ -19,7 +19,7 @@
   <input id="link_series" type="submit" value="Link" />
 </form>
 <div id="series_list">
-  <?=$this->render('geeby-deeby/edit-link/series-list.phtml')?>
+  <?=$this->render('geeby-deeby/editlink/series-list.phtml')?>
 </div>
 <hr />
 <b>Related People:</b>
@@ -28,5 +28,5 @@
   <input id="link_person" type="submit" value="Link" />
 </form>
 <div id="person_list">
-  <?=$this->render('geeby-deeby/edit-link/person-list.phtml')?>
+  <?=$this->render('geeby-deeby/editlink/person-list.phtml')?>
 </div>
