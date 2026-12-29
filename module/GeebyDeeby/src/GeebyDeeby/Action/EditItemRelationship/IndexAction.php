@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit item relationship controller.
+ * Edit item relationship entity action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2019.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,58 +21,53 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditItemRelationship;
 
+use GeebyDeeby\Action\AbstractEditEntityAction;
 use GeebyDeeby\Db\Service\ItemsRelationshipService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit item relationship controller.
+ * Edit item relationship entity action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditItemRelationshipController extends AbstractBase
+class IndexAction extends AbstractEditEntityAction
 {
     /**
-     * Display a list of types.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        return $this->getGenericList(
+        return $this->handleGenericItem(
+            $request,
+            $response,
             ItemsRelationshipService::class,
-            'relationships',
-            'geeby-deeby/edit-item-relationship/render-item-relationships'
+            [
+                'relationship_name' => 'setRelationshipName',
+                'rdf_property' => 'setRDFProperty',
+                'priority' => 'setDisplayPriority',
+                'inverse_relationship_name' => 'setInverseRelationshipName',
+                'inverse_rdf_property' => 'setInverseRDFProperty',
+                'inverse_priority' => 'setInverseDisplayPriority',
+            ],
+            'relationship'
         );
-    }
-
-    /**
-     * Operate on a single type.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = [
-            'relationship_name' => 'setRelationshipName',
-            'rdf_property' => 'setRDFProperty',
-            'priority' => 'setDisplayPriority',
-            'inverse_relationship_name' => 'setInverseRelationshipName',
-            'inverse_rdf_property' => 'setInverseRDFProperty',
-            'inverse_priority' => 'setInverseDisplayPriority',
-        ];
-        [$response] = $this->handleGenericItem(ItemsRelationshipService::class, $assignMap, 'relationship');
-
-        return $response;
     }
 }
