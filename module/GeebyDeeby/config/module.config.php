@@ -1214,7 +1214,6 @@ return [
                 'options' => [
                     'route'    => '/Reviews[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Reviews',
                         'action'        => 'list',
                     ],
@@ -1393,7 +1392,6 @@ return [
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
             'GeebyDeeby\Controller\Platform' => 'GeebyDeeby\Controller\PlatformController',
             'GeebyDeeby\Controller\Publisher' => 'GeebyDeeby\Controller\PublisherController',
-            'GeebyDeeby\Controller\Reviews' => 'GeebyDeeby\Controller\ReviewsController',
             'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
             'GeebyDeeby\Controller\Tag' => 'GeebyDeeby\Controller\TagController',
