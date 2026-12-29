@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit tag attribute controller.
+ * Edit tag attribute list action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,64 +21,52 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditTagAttribute;
 
+use GeebyDeeby\Action\AbstractEditListAction;
 use GeebyDeeby\Db\Service\TagsAttributeService;
+use GeebyDeeby\Db\Service\TagsRelationshipService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit tag attribute controller.
+ * Edit tag attribute list action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditTagAttributeController extends AbstractBase
+class ListAction extends AbstractEditListAction
 {
     /**
-     * Display a list of types.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $view = $this->getGenericList(
+        return $this->getGenericList(
+            $request,
+            $response,
             TagsAttributeService::class,
             'attributes',
-            'geeby-deeby/edit-tag-attribute/render-tag-attributes'
+            'geeby-deeby/edittagattribute/render-tag-attributes',
+            nonAjaxExtraParamsCallback: function (): array {
+                return [
+                    'relationships' => $this->dbServiceManager->get(TagsRelationshipService::class)->getList(),
+                ];
+            }
         );
-        // If this is not an AJAX request, we also want to display relationships:
-        if (!$this->getRequest()->isXmlHttpRequest()) {
-            $view->relationships
-                = $this->forwardTo(__NAMESPACE__ . '\EditTagRelationship', 'list')
-                ->relationships;
-        }
-        return $view;
-    }
-
-    /**
-     * Operate on a single type.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = [
-            'attribute_name' => 'setAttributeName',
-            'rdf_property' => 'setRdfProperty',
-            'allow_html' => 'setAllowsHTML',
-            'priority' => 'setDisplayPriority',
-
-        ];
-        [$response] = $this->handleGenericItem(TagsAttributeService::class, $assignMap, 'attribute');
-
-        return $response;
     }
 }
