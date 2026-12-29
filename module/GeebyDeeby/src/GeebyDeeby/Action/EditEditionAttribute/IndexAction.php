@@ -65,7 +65,6 @@ class IndexAction extends AbstractEditEntityAction
                 'allow_html' => 'setAllowsHTML',
                 'copy_to_clone' => 'setCopyToClone',
                 'priority' => 'setDisplayPriority',
-
             ],
             'attribute'
         );

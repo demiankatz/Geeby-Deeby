@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit item attribute controller.
+ * Edit item attribute list action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2019.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,57 +21,46 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditItemAttribute;
 
+use GeebyDeeby\Action\AbstractEditListAction;
 use GeebyDeeby\Db\Service\ItemsAttributeService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit item attribute controller.
+ * Edit item attribute list action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditItemAttributeController extends AbstractBase
+class ListAction extends AbstractEditListAction
 {
     /**
-     * Display a list of types.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         return $this->getGenericList(
+            $request,
+            $response,
             ItemsAttributeService::class,
             'attributes',
-            'geeby-deeby/edit-item-attribute/render-item-attributes'
+            'geeby-deeby/edititemattribute/render-item-attributes'
         );
-    }
-
-    /**
-     * Operate on a single type.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = [
-            'attribute_name' => 'setAttributeName',
-            'rdf_property' => 'setRdfProperty',
-            'allow_html' => 'setAllowsHTML',
-            'priority' => 'setDisplayPriority',
-
-        ];
-        [$response] = $this->handleGenericItem(ItemsAttributeService::class, $assignMap, 'attribute');
-
-        return $response;
     }
 }
