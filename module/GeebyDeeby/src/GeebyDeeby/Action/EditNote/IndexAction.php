@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit note controller.
+ * Edit note entity action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,50 +21,46 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditNote;
 
+use GeebyDeeby\Action\AbstractEditEntityAction;
 use GeebyDeeby\Db\Service\NoteService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit note controller.
+ * Edit note entity action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditNoteController extends AbstractBase
+class IndexAction extends AbstractEditEntityAction
 {
     /**
-     * Display a list of notes.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        return $this->getGenericList(
+        return $this->handleGenericItem(
+            $request,
+            $response,
             NoteService::class,
-            'notes',
-            'geeby-deeby/edit-note/render-notes'
+            ['note' => 'setNote'],
+            'note'
         );
-    }
-
-    /**
-     * Operate on a single note.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = ['note' => 'setNote'];
-        [$response] = $this->handleGenericItem(NoteService::class, $assignMap, 'note');
-        return $response;
     }
 }
