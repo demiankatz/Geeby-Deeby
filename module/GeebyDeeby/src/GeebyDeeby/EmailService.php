@@ -47,10 +47,8 @@ class EmailService
 {
     /**
      * Mail transport.
-     *
-     * @var Mailer\MailerInterface
      */
-    protected $transport;
+    protected Mailer\MailerInterface $transport;
 
     /**
      * Constructor.
@@ -72,10 +70,9 @@ class EmailService
      * @param string $body      Message body
      * @param string $sender    Sender email address
      *
-     * @return void
      * @throws \Exception
      */
-    public function send($recipient, $subject, $body, $sender)
+    public function send(string $recipient, string $subject, string $body, string $sender): void
     {
         $message = new Email();
         $message->addFrom(new Address($sender));
