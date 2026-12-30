@@ -120,6 +120,7 @@ return [
                     'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
                     'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
                     'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
+                    'publisher/notfound' => \GeebyDeeby\Action\Publisher\NotFoundAction::class,
                     'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
                     'tag/notfound' => \GeebyDeeby\Action\Tag\NotFoundAction::class,
                 ],
@@ -1231,7 +1232,6 @@ return [
                 'options' => [
                     'route'    => '/Publisher[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Publisher',
                         'action'        => 'index',
                         'id'            => null,
@@ -1244,7 +1244,6 @@ return [
                 'options' => [
                     'route'    => '/Publishers[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Publisher',
                         'action'        => 'list',
                     ],
@@ -1409,7 +1408,6 @@ return [
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
-            'GeebyDeeby\Controller\Publisher' => 'GeebyDeeby\Controller\PublisherController',
             'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
             'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
