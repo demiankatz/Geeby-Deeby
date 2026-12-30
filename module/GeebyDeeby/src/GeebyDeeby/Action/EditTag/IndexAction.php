@@ -30,11 +30,8 @@
 namespace GeebyDeeby\Action\EditTag;
 
 use GeebyDeeby\Action\AbstractEditEntityAction;
-use GeebyDeeby\Articles;
 use GeebyDeeby\Db\Entity\TagEntityInterface;
-use GeebyDeeby\Db\Entity\UserEntityInterface;
 use GeebyDeeby\Db\Service\ItemsTagService;
-use GeebyDeeby\Db\Service\PluginManager;
 use GeebyDeeby\Db\Service\PredicateService;
 use GeebyDeeby\Db\Service\TagsAttributeService;
 use GeebyDeeby\Db\Service\TagsAttributesValueService;
@@ -43,7 +40,6 @@ use GeebyDeeby\Db\Service\TagsRelationshipService;
 use GeebyDeeby\Db\Service\TagsRelationshipsValueService;
 use GeebyDeeby\Db\Service\TagsUriService;
 use GeebyDeeby\Db\Service\TagTypeService;
-use GeebyDeeby\ServiceManager\Factory\Autowire;
 use Override;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -59,22 +55,6 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class IndexAction extends AbstractEditEntityAction
 {
-    /**
-     * Constructor.
-     *
-     * @param PluginManager        $dbServiceManager Database service plugin manager
-     * @param ?UserEntityInterface $user             Current logged-in user (if any)
-     * @param Articles             $articlesHelper   Articles helper
-     */
-    public function __construct(
-        PluginManager $dbServiceManager,
-        #[Autowire(container: \GeebyDeeby\Application\CurrentContext::class, service: 'CurrentUser')]
-        ?UserEntityInterface $user,
-        protected Articles $articlesHelper
-    ) {
-        parent::__construct($dbServiceManager, $user);
-    }
-
     /**
      * Save attributes for the current tag.
      *
@@ -161,7 +141,7 @@ class IndexAction extends AbstractEditEntityAction
                     }
                 }
                 if ($attribs = $this->getPostParam('attribs')) {
-                    $this->saveAttributes($entity->getId(), $attribs);
+                    $this->saveAttributes($tagId, $attribs);
                 }
             }
         );
