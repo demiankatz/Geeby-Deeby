@@ -49,14 +49,14 @@ class RdfAction extends AbstractCountryEntityAction
     /**
      * Build the primary resource in an RDF graph.
      *
-     * @param Graph  $graph  Graph to populate
-     * @param array  $params Template parameters
-     * @param string $class  Class(es) for resource.
+     * @param Graph           $graph  Graph to populate
+     * @param array           $params Template parameters
+     * @param string|string[] $class  Class(es) for resource.
      */
     protected function addPrimaryResourceToGraph(
         Graph $graph,
         array $params,
-        string $class = 'skos:Concept'
+        string|array $class = 'skos:Concept'
     ): Resource {
         $uri = $this->getServerUrlHelper()->getUrlForPath(
             $this->getRouteHelper()->getUrlFromRoute('country', ['id' => $params['country']['Country_ID']])

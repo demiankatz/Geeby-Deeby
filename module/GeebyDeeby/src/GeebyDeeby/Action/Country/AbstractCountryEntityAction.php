@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Country not found action.
+ * Abstract country entity action.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 use function is_object;
 
 /**
- * Country not found action.
+ * Abstract country entity action.
  *
  * @category GeebyDeeby
  * @package  Action
