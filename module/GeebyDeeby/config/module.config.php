@@ -1432,6 +1432,7 @@ return [
             'formatItemNumber' => \GeebyDeeby\View\Helper\FormatItemNumber::class,
             'formatreleasedate' => \GeebyDeeby\View\Helper\FormatReleaseDate::class,
             'formatReleaseDate' => \GeebyDeeby\View\Helper\FormatReleaseDate::class,
+            'globals' => \GeebyDeeby\View\Helper\Globals::class,
             'groupeditions' => \GeebyDeeby\View\Helper\GroupEditions::class,
             'groupEditions' => \GeebyDeeby\View\Helper\GroupEditions::class,
             'iconButton' => \GeebyDeeby\View\Helper\IconButton::class,
