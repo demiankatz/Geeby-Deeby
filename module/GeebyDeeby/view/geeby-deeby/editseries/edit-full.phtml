@@ -4,7 +4,7 @@
   $this->scriptManager()->add(['base_editor', 'vendor/autocomplete', 'autocomplete', 'edit_items', 'edit_series']);
 ?>
 <div class="edit_container" style="width: 800px;">
-  <?=$this->render('geeby-deeby/edit-series/index.phtml')?>
+  <?=$this->render('geeby-deeby/editseries/index.phtml')?>
 </div>
 <hr />
 <ul class="nav nav-tabs">
@@ -25,7 +25,7 @@
     </form>
     <button id="add_item" style="margin-left: 5px; float: left;" onclick="Item.edit('NEW');">Add New Item</button>
     <div style="clear: left;" id="item_list">
-      <?=$this->render('geeby-deeby/edit-series/item-list.phtml')?>
+      <?=$this->render('geeby-deeby/editseries/item-list.phtml')?>
     </div>
   </div>
 
@@ -38,7 +38,7 @@
       </form>
     </div>
     <div id="material_list">
-      <?=$this->render('geeby-deeby/edit-series/material-type-list.phtml')?>
+      <?=$this->render('geeby-deeby/editseries/material-type-list.phtml')?>
     </div>
   </div>
 
@@ -62,7 +62,7 @@
       </form>
     </div>
     <div id="publisher_list">
-      <?=$this->render('geeby-deeby/edit-series/publisher-list.phtml')?>
+      <?=$this->render('geeby-deeby/editseries/publisher-list.phtml')?>
     </div>
   </div>
 
@@ -75,7 +75,7 @@
       </form>
     </div>
     <div id="alttitle_list">
-      <?=$this->render('geeby-deeby/edit-series/alt-title-list.phtml')?>
+      <?=$this->render('geeby-deeby/editseries/alt-title-list.phtml')?>
     </div>
   </div>
 
@@ -112,7 +112,7 @@
     </div>
     <hr/>
     <div id="relationship_list">
-      <?=$this->render('geeby-deeby/edit-series/relationship-list.phtml')?>
+      <?=$this->render('geeby-deeby/editseries/relationship-list.phtml')?>
     </div>
   </div>
 
@@ -134,13 +134,13 @@
         <td>
           <b>Translated From:</b>
           <div id="translationfrom_list">
-            <?=$this->render('geeby-deeby/edit-series/trans-from-list.phtml')?>
+            <?=$this->render('geeby-deeby/editseries/trans-from-list.phtml')?>
           </div>
         </td>
         <td>
           <b>Translated Into:</b>
           <div id="translationinto_list">
-            <?=$this->render('geeby-deeby/edit-series/trans-into-list.phtml')?>
+            <?=$this->render('geeby-deeby/editseries/trans-into-list.phtml')?>
           </div>
         </td>
       </tr>
