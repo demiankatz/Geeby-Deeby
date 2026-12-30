@@ -81,6 +81,7 @@ return [
                     'approve/rejectreview' => \GeebyDeeby\Action\Approve\RejectReviewAction::class,
                     'approve/rejectuser' => \GeebyDeeby\Action\Approve\RejectUserAction::class,
                     'city/notfound' => \GeebyDeeby\Action\City\NotFoundAction::class,
+                    'country/notfound' => \GeebyDeeby\Action\Country\NotFoundAction::class,
                     'editedition/creditorder' => \GeebyDeeby\Action\EditEdition\CreditOrderAction::class,
                     'editedition/fulltext' => \GeebyDeeby\Action\EditEdition\FullTextAction::class,
                     'editedition/imageorder' => \GeebyDeeby\Action\EditEdition\ImageOrderAction::class,
@@ -218,7 +219,6 @@ return [
                 'options' => [
                     'route'    => '/Country[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Country',
                         'action'        => 'index',
                         'id'            => null,
@@ -231,7 +231,6 @@ return [
                 'options' => [
                     'route'    => '/Countries[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Country',
                         'action'        => 'list',
                     ],
@@ -1411,7 +1410,6 @@ return [
         'aliases' => [
             'GeebyDeeby\Controller\Category' => 'GeebyDeeby\Controller\CategoryController',
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
-            'GeebyDeeby\Controller\Country' => 'GeebyDeeby\Controller\CountryController',
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Language' => 'GeebyDeeby\Controller\LanguageController',
