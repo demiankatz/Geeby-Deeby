@@ -76,6 +76,7 @@ abstract class AbstractEditEntityAction extends AbstractTemplateRenderingAction
         #[Autowire(container: \GeebyDeeby\Application\CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user
     ) {
+        parent::__construct();
     }
 
     /**

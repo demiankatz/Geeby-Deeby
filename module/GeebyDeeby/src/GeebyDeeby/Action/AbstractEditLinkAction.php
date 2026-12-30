@@ -61,6 +61,7 @@ abstract class AbstractEditLinkAction extends AbstractTemplateRenderingAction
         #[Autowire(container: \GeebyDeeby\Application\CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user
     ) {
+        parent::__construct();
     }
 
     /**
