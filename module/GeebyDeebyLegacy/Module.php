@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Legacy Geeby-Deeby code module
+ * Legacy Geeby-Deeby code module.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyLegacy;
 
 /**
- * Legacy Geeby-Deeby code module
+ * Legacy Geeby-Deeby code module.
  *
  * @category GeebyDeeby
  * @package  Modules

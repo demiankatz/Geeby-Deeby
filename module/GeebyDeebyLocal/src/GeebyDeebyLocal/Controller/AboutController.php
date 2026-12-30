@@ -1,7 +1,7 @@
 <?php
 
 /**
- * About controller
+ * About controller.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyLocal\Controller;
 
 /**
- * About controller
+ * About controller.
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -41,7 +41,7 @@ namespace GeebyDeebyLocal\Controller;
 class AboutController extends \GeebyDeeby\Controller\AbstractBase
 {
     /**
-     * FAQ page
+     * FAQ page.
      *
      * @return mixed
      */
@@ -51,7 +51,7 @@ class AboutController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * Thanks page
+     * Thanks page.
      *
      * @return mixed
      */

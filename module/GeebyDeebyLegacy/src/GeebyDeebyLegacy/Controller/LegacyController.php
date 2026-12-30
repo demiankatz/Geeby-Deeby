@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Legacy controller (for compatibility with old gamebooks.org filenames)
+ * Legacy controller (for compatibility with old gamebooks.org filenames).
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace GeebyDeebyLegacy\Controller;
 use GeebyDeeby\Db\Service\SeriesService;
 
 /**
- * Legacy controller (for compatibility with old gamebooks.org filenames)
+ * Legacy controller (for compatibility with old gamebooks.org filenames).
  *
  * @category GeebyDeeby
  * @package  Controller
@@ -43,7 +43,7 @@ use GeebyDeeby\Db\Service\SeriesService;
 class LegacyController extends \GeebyDeeby\Controller\AbstractBase
 {
     /**
-     * Legacy router action
+     * Legacy router action.
      *
      * @return mixed
      */
@@ -217,7 +217,7 @@ class LegacyController extends \GeebyDeeby\Controller\AbstractBase
     }
 
     /**
-     * Not found page
+     * Not found page.
      *
      * @return mixed
      */

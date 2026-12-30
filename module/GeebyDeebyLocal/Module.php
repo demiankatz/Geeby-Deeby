@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Local Geeby-Deeby code module
+ * Local Geeby-Deeby code module.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace GeebyDeebyLocal;
 
 /**
- * Local Geeby-Deeby code module
+ * Local Geeby-Deeby code module.
  *
  * @category GeebyDeeby
  * @package  Modules
