@@ -121,6 +121,7 @@ return [
                     'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
                     'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
                     'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
+                    'tag/notfound' => \GeebyDeeby\Action\Tag\NotFoundAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
                 'category_aliases' => [
@@ -1330,7 +1331,6 @@ return [
                 'options' => [
                     'route'    => '/Tag[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Tag',
                         'action'        => 'index',
                         'id'            => null,
@@ -1343,7 +1343,6 @@ return [
                 'options' => [
                     'route'    => '/Tag/label/[:label]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Tag',
                         'action'        => 'label',
                     ],
@@ -1354,7 +1353,6 @@ return [
                 'options' => [
                     'route'    => '/Tags[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Tag',
                         'action'        => 'list',
                     ],
@@ -1414,7 +1412,6 @@ return [
             'GeebyDeeby\Controller\Publisher' => 'GeebyDeeby\Controller\PublisherController',
             'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
-            'GeebyDeeby\Controller\Tag' => 'GeebyDeeby\Controller\TagController',
             'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
         ],
     ],
