@@ -2805,4 +2805,14 @@ final class IntegrationTest extends MinkTestCase
         $this->logIn($page, 'admin');
         $this->assertSame($expectedMessage, $this->findCssAndGetText($page, '.content'));
     }
+
+    /**
+     * Test that label-based tag redirect works.
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testPopulateData')]
+    public function testLabelBasedTagRedirect(): void
+    {
+        $page = $this->goToPage('/Tag/label/test%20tag');
+        $this->assertSame('Subject/Tag - test tag', $this->findCssAndGetText($page, 'h1'));
+    }
 }
