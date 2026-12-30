@@ -186,7 +186,14 @@ class IndexAction extends AbstractEditEntityAction
             },
             extraSaveProcessingCallback: function (EditionEntityInterface $entity): void {
                 if ($attribs = $this->getPostParam('attribs')) {
-                    $this->saveAttributes($entity->getId(), $attribs);
+                    if (!($editionId = $entity->getId())) {
+                        // If this is a new entity, we may need to persist it so it has an ID for us to use:
+                        $this->dbServiceManager->get(EditionService::class)->persistEntity($entity);
+                        if (!($editionId = $entity->getId())) {
+                            throw new \Exception('Unexpected missing edition ID');
+                        }
+                    }
+                    $this->saveAttributes($editionId, $attribs);
                 }
             }
         );
