@@ -124,8 +124,6 @@ class PersonService extends AbstractDbService
      * Get people for item IDs.
      *
      * @param array $itemIds Item IDs to match.
-     *
-     * @return PersonEntityInterface[]
      */
     public function getListForItemIds(array $itemIds): array
     {

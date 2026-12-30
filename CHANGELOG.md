@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
-## Next Version - TBD
+## 4.0.0 - TBD
 
 ### Added
 
@@ -25,6 +25,24 @@ All notable changes to this project will be documented in this file, in reverse 
 ### Fixed
 
 - Nothing.
+
+## 3.1.4 - TBD
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Missing item ID in edition attribute retrieval.
 
 ## 3.1.3 - 2026-12-30
 
