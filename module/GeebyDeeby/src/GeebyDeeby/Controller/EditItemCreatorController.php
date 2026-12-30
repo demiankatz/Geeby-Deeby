@@ -73,7 +73,7 @@ class EditItemCreatorController extends AbstractBase
         $view = $this->createViewModel();
         $primary = $this->params()->fromRoute('id');
         $view->selectedCitations = $service->getCitations($primary);
-        $view->setTemplate('geeby-deeby/edit-item-creator/citation-list.phtml');
+        $view->setTemplate('geeby-deeby/edititem-creator/citation-list.phtml');
         $view->setTerminal(true);
         return $view;
     }

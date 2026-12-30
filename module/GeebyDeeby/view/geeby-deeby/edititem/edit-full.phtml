@@ -4,7 +4,7 @@
   $this->scriptManager()->add(['base_editor', 'vendor/autocomplete', 'autocomplete', 'edit_items']);
 ?>
 <div class="edit_container" style="width: 800px;">
-  <?=$this->render('geeby-deeby/edit-item/index.phtml')?>
+  <?=$this->render('geeby-deeby/edititem/index.phtml')?>
 </div>
 <hr />
 <ul class="nav nav-tabs">
@@ -23,7 +23,7 @@
 <div class="tab-content">
   <div id="editions-tab" class="tab-pane active">
     <div id="editions_list">
-      <?=$this->render('geeby-deeby/edit-item/edition-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/edition-list.phtml')?>
     </div>
   </div>
 
@@ -45,13 +45,13 @@
         <td>
           <b>Adapted From:</b>
           <div id="adaptationfrom_list">
-            <?=$this->render('geeby-deeby/edit-item/adapted-from-list.phtml')?>
+            <?=$this->render('geeby-deeby/edititem/adapted-from-list.phtml')?>
           </div>
         </td>
         <td>
           <b>Adapted Into:</b>
           <div id="adaptationinto_list">
-            <?=$this->render('geeby-deeby/edit-item/adapted-into-list.phtml')?>
+            <?=$this->render('geeby-deeby/edititem/adapted-into-list.phtml')?>
           </div>
         </td>
       </tr>
@@ -67,7 +67,7 @@
       </form>
     </div>
     <div id="alttitle_list">
-      <?=$this->render('geeby-deeby/edit-item/alt-title-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/alt-title-list.phtml')?>
     </div>
   </div>
 
@@ -93,7 +93,7 @@
     <div id="attachment_list">
       <p class="error">IMPORTANT: In the vast majority of cases, items should be attached at
           the individual EDITION level, not here at the ITEM level.</p>
-      <?=$this->render('geeby-deeby/edit-item/list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/list.phtml')?>
     </div>
   </div>
 
@@ -105,7 +105,7 @@
     <input id="add_item_reference" type="submit" value="Add Item Reference" />
     </form>
     <div id="aboutitem_list">
-      <?=$this->render('geeby-deeby/edit-item/item-ref-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/item-ref-list.phtml')?>
     </div>
     <form onsubmit="Item.link('AboutSeries'); return false;">
       <label>Series References:
@@ -113,7 +113,7 @@
       <input id="add_series_reference" type="submit" value="Add Series Reference" />
     </form>
     <div id="aboutseries_list">
-      <?=$this->render('geeby-deeby/edit-item/series-ref-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/series-ref-list.phtml')?>
     </div>
     <form onsubmit="Item.link('AboutPerson'); return false;">
       <label>Person References:
@@ -121,7 +121,7 @@
       <input id="add_person_reference" type="submit" value="Add Person Reference" />
     </form>
     <div id="aboutperson_list">
-      <?=$this->render('geeby-deeby/edit-item/person-ref-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/person-ref-list.phtml')?>
     </div>
   </div>
 
@@ -149,7 +149,7 @@
       </form>
     </div>
     <div id="creator_list">
-      <?=$this->render('geeby-deeby/edit-item/creators.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/creators.phtml')?>
     </div>
   </div>
 
@@ -183,7 +183,7 @@
       </form>
     </div>
     <div id="credit_list">
-      <?=$this->render('geeby-deeby/edit-item/credits.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/credits.phtml')?>
     </div>
   </div>
 
@@ -215,7 +215,7 @@
       </form>
     </div>
     <div id="description_list">
-      <?=$this->render('geeby-deeby/edit-item/description-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/description-list.phtml')?>
     </div>
   </div>
 
@@ -235,7 +235,7 @@
     </div>
     <hr/>
     <div id="relationship_list">
-      <?=$this->render('geeby-deeby/edit-item/relationship-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/relationship-list.phtml')?>
     </div>
   </div>
 
@@ -255,7 +255,7 @@
       </form>
     </div>
     <div id="tag_list">
-      <?=$this->render('geeby-deeby/edit-item/tag-list.phtml')?>
+      <?=$this->render('geeby-deeby/edititem/tag-list.phtml')?>
     </div>
   </div>
 
@@ -277,13 +277,13 @@
         <td>
           <b>Translated From:</b>
           <div id="translationfrom_list">
-            <?=$this->render('geeby-deeby/edit-item/trans-from-list.phtml')?>
+            <?=$this->render('geeby-deeby/edititem/trans-from-list.phtml')?>
           </div>
         </td>
         <td>
           <b>Translated Into:</b>
           <div id="translationinto_list">
-            <?=$this->render('geeby-deeby/edit-item/trans-into-list.phtml')?>
+            <?=$this->render('geeby-deeby/edititem/trans-into-list.phtml')?>
           </div>
         </td>
       </tr>
