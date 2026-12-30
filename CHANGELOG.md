@@ -25,6 +25,24 @@ All notable changes to this project will be documented in this file, in reverse 
 
 - Nothing.
 
+## 3.1.2 - 2026-12-30
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Permission errors in item and series controllers.
+
 ## 3.1.1 - 2026-12-28
 
 ### Added
