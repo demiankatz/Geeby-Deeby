@@ -95,25 +95,6 @@ class UserController extends AbstractBase
     }
 
     /**
-     * Potential buyers page.
-     *
-     * @return mixed
-     */
-    public function buyersAction()
-    {
-        $view = $this->getViewModelWithUser();
-        if (!$view) {
-            return $this->forwardTo(__NAMESPACE__ . '\User', 'notfound');
-        }
-        $view->buyers = $this->getDbService(CollectionService::class)->compareCollections(
-            $view->user['User_ID'],
-            'extra',
-            'want'
-        );
-        return $view;
-    }
-
-    /**
      * Comments page.
      *
      * @return mixed
@@ -223,25 +204,6 @@ class UserController extends AbstractBase
         $view->stats = $this->getDbService(CollectionService::class)->getUserStatistics($view->user['User_ID']);
         $view->comments = $this->getDbService(SeriesReviewService::class)->getReviewsByUser($view->user['User_ID']);
         $view->reviews = $this->getDbService(ItemsReviewService::class)->getReviewIDsByUser($view->user['User_ID']);
-        return $view;
-    }
-
-    /**
-     * Potential sellers page.
-     *
-     * @return mixed
-     */
-    public function sellersAction()
-    {
-        $view = $this->getViewModelWithUser();
-        if (!$view) {
-            return $this->forwardTo(__NAMESPACE__ . '\User', 'notfound');
-        }
-        $view->sellers = $this->getDbService(CollectionService::class)->compareCollections(
-            $view->user['User_ID'],
-            'want',
-            'extra'
-        );
         return $view;
     }
 }
