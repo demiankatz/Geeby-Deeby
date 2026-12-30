@@ -118,6 +118,7 @@ return [
                     'edittag/typelist' => \GeebyDeeby\Action\EditTag\TypeListAction::class,
                     'edituser/usergroup' => \GeebyDeeby\Action\EditUser\UserGroupAction::class,
                     'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
+                    'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
                 'category_aliases' => [
@@ -1104,7 +1105,6 @@ return [
                 'options' => [
                     'route'    => '/Language[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Language',
                         'action'        => 'index',
                         'id'            => null,
@@ -1117,7 +1117,6 @@ return [
                 'options' => [
                     'route'    => '/Languages[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Language',
                         'action'        => 'list',
                     ],
@@ -1410,7 +1409,6 @@ return [
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
-            'GeebyDeeby\Controller\Language' => 'GeebyDeeby\Controller\LanguageController',
             'GeebyDeeby\Controller\MaterialType' => 'GeebyDeeby\Controller\MaterialTypeController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
             'GeebyDeeby\Controller\Platform' => 'GeebyDeeby\Controller\PlatformController',
