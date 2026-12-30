@@ -104,7 +104,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
         if ($snoozeMultiplier <= 0) {
             $snoozeMultiplier = 1;
         }
-        usleep(1000000 * $secs * $snoozeMultiplier);
+        usleep((int)(1000000 * $secs * $snoozeMultiplier));
     }
 
     /**
