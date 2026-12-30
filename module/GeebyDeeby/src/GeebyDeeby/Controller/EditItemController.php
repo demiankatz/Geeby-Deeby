@@ -349,6 +349,10 @@ class EditItemController extends AbstractBase
     public function attachmentAction()
     {
         if ($this->getRequest()->isDelete()) {
+            $ok = $this->checkPermission('Content_Editor');
+            if ($ok !== true) {
+                return $ok;
+            }
             $collection = $this->params()->fromRoute('id');
             [$item, $pos] = explode(',', $this->params()->fromRoute('extra'));
             $service = $this->getDbService(ItemsInCollectionService::class);

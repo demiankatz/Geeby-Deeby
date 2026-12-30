@@ -298,6 +298,10 @@ class EditSeriesController extends AbstractBase
      */
     public function publisherAction()
     {
+        $ok = $this->checkPermission('Content_Editor');
+        if ($ok !== true) {
+            return $ok;
+        }
         // Modify the publisher if it's a GET/POST and has an extra set.
         if (
             ($this->getRequest()->isPost() || $this->getRequest()->isGet())
@@ -309,10 +313,6 @@ class EditSeriesController extends AbstractBase
 
         // Special case: new publisher:
         if ($this->getRequest()->isPost()) {
-            $ok = $this->checkPermission('Content_Editor');
-            if ($ok !== true) {
-                return $ok;
-            }
             $service = $this->getDbService(SeriesPublisherService::class);
             $note = $this->params()->fromPost('note_id');
             $entity = $service->createEntity()
