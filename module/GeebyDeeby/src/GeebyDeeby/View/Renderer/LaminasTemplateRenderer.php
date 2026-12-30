@@ -33,7 +33,6 @@ use GeebyDeeby\ServiceManager\Factory\Autowire;
 use GeebyDeeby\View\GlobalsContainer;
 use InvalidArgumentException;
 use Laminas\Mvc\View\Http\ViewManager;
-use Laminas\Uri\Http;
 use Laminas\View\Model\ModelInterface;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
