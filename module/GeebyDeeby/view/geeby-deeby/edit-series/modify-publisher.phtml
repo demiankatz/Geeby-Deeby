@@ -2,11 +2,11 @@
   <table class="edit">
     <tr>
       <th scope="row"><label for="Address_ID">Address:</label></th>
-      <td><?=$this->render('geeby-deeby/edit-publisher/address-select.phtml', ['addresses' => $addresses, 'selected' => $row['Address_ID']])?></td>
+      <td><?=$this->render('geeby-deeby/editpublisher/address-select.phtml', ['addresses' => $addresses, 'selected' => $row['Address_ID']])?></td>
     </tr>
     <tr>
       <th scope="row"><label for="Imprint_ID">Imprint:</label></th>
-      <td><?=$this->render('geeby-deeby/edit-publisher/imprint-select.phtml', ['imprints' => $imprints, 'selected' => $row['Imprint_ID']])?></td>
+      <td><?=$this->render('geeby-deeby/editpublisher/imprint-select.phtml', ['imprints' => $imprints, 'selected' => $row['Imprint_ID']])?></td>
     </tr>
   </table>
   <input id="save_series_publisher" type="submit" value="Save" />

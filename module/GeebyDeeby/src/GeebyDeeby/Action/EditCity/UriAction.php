@@ -55,8 +55,7 @@ class UriAction extends AbstractEditLinkAction
     #[Override]
     public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $extras = ($pid = $this->getPostParam('predicate_id'))
-            ? ['setPredicate' => $pid] : [];
+        $extras = ($pid = $this->getPostParam('predicate_id')) ? ['setPredicate' => $pid] : [];
         return $this->handleGenericLink(
             $request,
             $response,
