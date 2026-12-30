@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Edit full text source controller.
+ * Edit full text source entity action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,54 +21,46 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\EditFullTextSource;
 
+use GeebyDeeby\Action\AbstractEditEntityAction;
 use GeebyDeeby\Db\Service\FullTextSourceService;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Edit full text source controller.
+ * Edit full text source entity action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class EditFullTextSourceController extends AbstractBase
+class IndexAction extends AbstractEditEntityAction
 {
     /**
-     * Display a list of sources.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function listAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        return $this->getGenericList(
+        return $this->handleGenericItem(
+            $request,
+            $response,
             FullTextSourceService::class,
-            'fulltextsources',
-            'geeby-deeby/edit-full-text-source/render-sources'
-        );
-    }
-
-    /**
-     * Operate on a single source.
-     *
-     * @return mixed
-     */
-    public function indexAction()
-    {
-        $assignMap = ['fulltextsource' => 'setSourceName'];
-        [$response] = $this->handleGenericItem(
-            FullTextSourceService::class,
-            $assignMap,
+            ['fulltextsource' => 'setSourceName'],
             'fulltextsource'
         );
-        return $response;
     }
 }
