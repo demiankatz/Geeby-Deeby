@@ -119,6 +119,8 @@ return [
                     'edituser/usergroup' => \GeebyDeeby\Action\EditUser\UserGroupAction::class,
                     'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
                     'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
+                    'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
+                    'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
                 'category_aliases' => [
@@ -150,6 +152,7 @@ return [
                     'Edittagattribute' => 'EditTagAttribute',
                     'Edittagrelationship' => 'EditTagRelationship',
                     'Edituser' => 'EditUser',
+                    'Materialtype' => 'MaterialType',
                 ],
             ],
             'actionhelper' => [
@@ -1157,7 +1160,6 @@ return [
                 'options' => [
                     'route'    => '/Material[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'MaterialType',
                         'action'        => 'index',
                         'id'            => null,
@@ -1170,7 +1172,6 @@ return [
                 'options' => [
                     'route'    => '/Materials[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'MaterialType',
                         'action'        => 'list',
                     ],
@@ -1409,9 +1410,7 @@ return [
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
-            'GeebyDeeby\Controller\MaterialType' => 'GeebyDeeby\Controller\MaterialTypeController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
-            'GeebyDeeby\Controller\Platform' => 'GeebyDeeby\Controller\PlatformController',
             'GeebyDeeby\Controller\Publisher' => 'GeebyDeeby\Controller\PublisherController',
             'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
