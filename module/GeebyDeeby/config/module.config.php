@@ -122,6 +122,8 @@ return [
                     'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
                     'publisher/notfound' => \GeebyDeeby\Action\Publisher\NotFoundAction::class,
                     'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
+                    'search/creatorajax' => \GeebyDeeby\Action\Search\CreatorAjaxAction::class,
+                    'search/editionattributeajax' => \GeebyDeeby\Action\Search\EditionAttributeAjaxAction::class,
                     'tag/notfound' => \GeebyDeeby\Action\Tag\NotFoundAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
@@ -1264,7 +1266,6 @@ return [
                 'options' => [
                     'route'    => '/Search',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Search',
                         'action'        => 'index',
                     ],
@@ -1275,7 +1276,6 @@ return [
                 'options' => [
                     'route'    => '/Search/CreatorAjax',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Search',
                         'action'        => 'creatorAjax',
                     ],
@@ -1286,7 +1286,6 @@ return [
                 'options' => [
                     'route'    => '/Search/EditionAttributeAjax',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Search',
                         'action'        => 'editionAttributeAjax',
                     ],
@@ -1408,7 +1407,6 @@ return [
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
-            'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
             'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
         ],

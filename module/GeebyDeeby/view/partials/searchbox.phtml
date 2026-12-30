@@ -1,11 +1,11 @@
 <div class="searchbox">
   <form action=<?=$this->url('search')?> method="get">
     <label for="SearchQuery" class="normal">Search:</label>
-    <input type="text" id="SearchQuery" name="SearchQuery" value="<?=isset($this->globals()->query) ? $this->escapeHtml($this->globals()->query) : ''?>" size="35" maxlength="50" />
+    <input type="text" id="SearchQuery" name="SearchQuery" value="<?=isset($this->globals()['query']) ? $this->escapeHtml($this->globals()['query']) : ''?>" size="35" maxlength="50" />
     <label class="sr-only" for="SearchType">Search Type:</label>
     <select name="SearchType" id="SearchType">
       <?php foreach (['Title', 'Person', 'Keyword', 'ISBN'] as $current): ?>
-        <option value="<?=$this->escapeHtml($current)?>"<?=isset($this->globals()->type) && strtolower($this->globals()->type) == strtolower($current) ? ' selected="selected"' : ''?>><?=$this->escapeHtml($current)?></option>
+        <option value="<?=$this->escapeHtml($current)?>"<?=isset($this->globals()['type']) && strtolower($this->globals()['type']) == strtolower($current) ? ' selected="selected"' : ''?>><?=$this->escapeHtml($current)?></option>
       <?php endforeach; ?>
     </select>
     <input type="submit" value="Search" />
