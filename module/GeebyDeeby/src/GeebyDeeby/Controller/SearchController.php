@@ -38,6 +38,7 @@ use GeebyDeeby\Db\Service\PersonService;
 use GeebyDeeby\Db\Service\SeriesAltTitleService;
 use GeebyDeeby\Db\Service\SeriesService;
 use GeebyDeeby\Db\Service\TagService;
+use GeebyDeeby\View\GlobalsContainer;
 
 use function strlen;
 
@@ -118,7 +119,8 @@ class SearchController extends AbstractBase
      */
     public function keywordAction()
     {
-        $tokens = $this->tokenize($this->layout()->query);
+        $globals = $this->serviceLocator->get(GlobalsContainer::class);
+        $tokens = $this->tokenize($globals->query);
         $view = $this->createViewModel();
         $view->series = $this->getDbService(SeriesService::class)->keywordSearch($tokens);
         $view->seriesAltTitles = $this->getDbService(SeriesAltTitleService::class)->keywordSearch($tokens);
@@ -137,19 +139,20 @@ class SearchController extends AbstractBase
      */
     public function indexAction()
     {
-        // Grab input and send it to the layout:
-        $this->layout()->type = $this->params()->fromQuery('SearchType');
-        $this->layout()->query = $this->params()->fromQuery('SearchQuery');
+        // Grab input and store it in the GlobalsContainer:
+        $globals = $this->serviceLocator->get(GlobalsContainer::class);
+        $globals->type = $this->params()->fromQuery('SearchType');
+        $globals->query = $this->params()->fromQuery('SearchQuery');
 
         // Validate query length:
-        if (strlen($this->layout()->query) < 3) {
+        if (strlen($globals->query) < 3) {
             return $this->createViewModel(
                 ['error' => 'Search string must be at least 3 characters long.']
             );
         }
 
         // Whitelist of valid type actions:
-        $type = strtolower($this->layout()->type);
+        $type = strtolower($globals->type);
         switch ($type) {
             case 'isbn':
             case 'keyword':
@@ -171,7 +174,8 @@ class SearchController extends AbstractBase
      */
     protected function isbnAction()
     {
-        $q = $this->layout()->query;
+        $globals = $this->serviceLocator->get(GlobalsContainer::class);
+        $q = $globals->query;
         $view = $this->createViewModel();
         $view->results = $this->getDbService(EditionsIsbnService::class)->searchForItems($q);
         return $view;
@@ -185,7 +189,8 @@ class SearchController extends AbstractBase
     public function personAction()
     {
         // Strip commas to prevent problems:
-        $q = str_replace(',', ' ', $this->layout()->query);
+        $globals = $this->serviceLocator->get(GlobalsContainer::class);
+        $q = str_replace(',', ' ', $globals->query);
         $tokens = $this->tokenize($q);
         $view = $this->createViewModel();
         $view->people = $this->getDbService(PersonService::class)->keywordSearch($tokens);
@@ -201,8 +206,9 @@ class SearchController extends AbstractBase
     {
         // Rather than tokenizing, we'll do a substring search after normalizing
         // for leading articles:
+        $globals = $this->serviceLocator->get(GlobalsContainer::class);
         $q = $this->serviceLocator->get('GeebyDeeby\Articles')
-            ->stripLeadingArticles($this->layout()->query);
+            ->stripLeadingArticles($globals->query);
         $tokens = [$q];
         $view = $this->createViewModel();
         $view->series = $this->getDbService(SeriesService::class)->keywordSearch($tokens);

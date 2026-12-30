@@ -2,7 +2,7 @@
     $this->layout()->title = 'Search Results - ISBN';
 ?>
 <?php if (count($results) < 1): ?>
-  <p>No results found for <?=$this->escapeHtml($this->layout()->query)?>.</p>
+  <p>No results found for <?=$this->escapeHtml($this->globals()->query)?>.</p>
 <?php else: ?>
   <h2>ISBNs</h2>
   <ol>

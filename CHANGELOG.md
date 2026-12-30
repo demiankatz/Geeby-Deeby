@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file, in reverse 
 
 - AbstractPluginFactory, to simplify service configuration.
 - Explicit types in email service.
+- GlobalsContainer, to replace the laminas-view layout helper.
 - More autowiring options.
 - PHPMD in project tooling.
 
