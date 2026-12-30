@@ -73,7 +73,7 @@ class MaterialTypeService extends AbstractDbService
     }
 
     /**
-     * Get a list of authorities.
+     * Get a list of material types.
      *
      * @return MaterialTypeEntityInterface[]
      */
