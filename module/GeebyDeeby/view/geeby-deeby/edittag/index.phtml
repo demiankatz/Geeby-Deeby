@@ -7,7 +7,7 @@
     </tr>
     <tr>
       <th scope="row"><label for="Tag_Type_ID">Subject/Tag Type:</label></th>
-      <td><?=$this->render('geeby-deeby/edit-tag/type-select.phtml', ['tagTypes' => $tagTypes, 'selected' => $tag['Tag_Type_ID'] ?? null])?></td>
+      <td><?=$this->render('geeby-deeby/edittag/type-select.phtml', ['tagTypes' => $tagTypes, 'selected' => $tag['Tag_Type_ID'] ?? null])?></td>
     </tr>
   </table>
   <?php if (count($attributes ?? []) > 0): ?>

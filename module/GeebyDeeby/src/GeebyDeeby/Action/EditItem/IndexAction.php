@@ -88,7 +88,7 @@ class IndexAction extends AbstractEditEntityAction
     }
 
     /**
-     * Save attributes for the current edition.
+     * Save attributes for the current item.
      *
      * @param int   $itemId  Item ID
      * @param array $attribs Attribute values
