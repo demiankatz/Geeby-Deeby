@@ -80,6 +80,7 @@ return [
                     'approve/rejectcomment' => \GeebyDeeby\Action\Approve\RejectCommentAction::class,
                     'approve/rejectreview' => \GeebyDeeby\Action\Approve\RejectReviewAction::class,
                     'approve/rejectuser' => \GeebyDeeby\Action\Approve\RejectUserAction::class,
+                    'category/notfound' => \GeebyDeeby\Action\Category\NotFoundAction::class,
                     'city/notfound' => \GeebyDeeby\Action\City\NotFoundAction::class,
                     'country/notfound' => \GeebyDeeby\Action\Country\NotFoundAction::class,
                     'editedition/creditorder' => \GeebyDeeby\Action\EditEdition\CreditOrderAction::class,
@@ -173,7 +174,6 @@ return [
                 'options' => [
                     'route'    => '/Category[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Category',
                         'action'        => 'index',
                         'id'            => null,
@@ -186,7 +186,6 @@ return [
                 'options' => [
                     'route'    => '/Categories[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Category',
                         'action'        => 'list',
                     ],
@@ -1408,7 +1407,6 @@ return [
             \GeebyDeeby\Controller\AbstractFactory::class,
         ],
         'aliases' => [
-            'GeebyDeeby\Controller\Category' => 'GeebyDeeby\Controller\CategoryController',
             'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
