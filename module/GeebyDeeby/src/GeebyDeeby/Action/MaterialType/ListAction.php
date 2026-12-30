@@ -30,7 +30,6 @@
 namespace GeebyDeeby\Action\MaterialType;
 
 use GeebyDeeby\Action\AbstractTemplateRenderingAction;
-use GeebyDeeby\Db\Service\MaterialTypeService;
 use GeebyDeeby\Db\Service\SeriesMaterialTypeService;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 use Override;
