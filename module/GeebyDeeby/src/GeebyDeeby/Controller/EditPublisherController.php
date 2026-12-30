@@ -101,6 +101,10 @@ class EditPublisherController extends AbstractBase
     {
         // Special case: new address:
         if ($this->getRequest()->isPost()) {
+            $ok = $this->checkPermission('Content_Editor');
+            if ($ok !== true) {
+                return $ok;
+            }
             $countryId = $this->params()->fromPost('country');
             if (!$countryId) {
                 return $this->jsonDie('Country must be specified.');
@@ -145,6 +149,10 @@ class EditPublisherController extends AbstractBase
     {
         // Special case: new imprint:
         if ($this->getRequest()->isPost()) {
+            $ok = $this->checkPermission('Content_Editor');
+            if ($ok !== true) {
+                return $ok;
+            }
             $name = trim((string)$this->params()->fromPost('imprint'));
             if (empty($name)) {
                 return $this->jsonDie('Name must not be empty.');
