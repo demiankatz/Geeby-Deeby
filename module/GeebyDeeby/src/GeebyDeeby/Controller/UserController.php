@@ -227,43 +227,6 @@ class UserController extends AbstractBase
     }
 
     /**
-     * User list.
-     *
-     * @return mixed
-     */
-    public function listAction()
-    {
-        return $this->createViewModel(
-            ['users' => $this->getDbService(UserService::class)->getList(true)]
-        );
-    }
-
-    /**
-     * Not found page.
-     *
-     * @return mixed
-     */
-    public function notfoundAction()
-    {
-        return $this->createViewModel();
-    }
-
-    /**
-     * Reviews page.
-     *
-     * @return mixed
-     */
-    public function reviewsAction()
-    {
-        $view = $this->getViewModelWithUser();
-        if (!$view) {
-            return $this->forwardTo(__NAMESPACE__ . '\User', 'notfound');
-        }
-        $view->reviews = $this->getDbService(ItemsReviewService::class)->getReviewsByUser($view->user['User_ID']);
-        return $view;
-    }
-
-    /**
      * Potential sellers page.
      *
      * @return mixed

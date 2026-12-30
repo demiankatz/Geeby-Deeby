@@ -125,6 +125,7 @@ return [
                     'search/creatorajax' => \GeebyDeeby\Action\Search\CreatorAjaxAction::class,
                     'search/editionattributeajax' => \GeebyDeeby\Action\Search\EditionAttributeAjaxAction::class,
                     'tag/notfound' => \GeebyDeeby\Action\Tag\NotFoundAction::class,
+                    'user/notfound' => \GeebyDeeby\Action\User\NotFoundAction::class,
                 ],
                 'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
                 'category_aliases' => [
@@ -1374,7 +1375,6 @@ return [
                 'options' => [
                     'route'    => '/Users[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'User',
                         'action'        => 'list',
                     ],
