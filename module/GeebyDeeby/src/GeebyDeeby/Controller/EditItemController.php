@@ -300,6 +300,10 @@ class EditItemController extends AbstractBase
      */
     public function alttitleAction()
     {
+        $ok = $this->checkPermission('Content_Editor');
+        if ($ok !== true) {
+            return $ok;
+        }
         // Special case: new title:
         if ($this->getRequest()->isPost()) {
             $service = $this->getDbService(ItemsAltTitleService::class);
@@ -393,6 +397,10 @@ class EditItemController extends AbstractBase
     {
         if (!$this->getRequest()->isPost()) {
             return $this->jsonDie('Unexpected method');
+        }
+        $ok = $this->checkPermission('Content_Editor');
+        if ($ok !== true) {
+            return $ok;
         }
         $collection = $this->params()->fromRoute('id');
         $item = $this->params()->fromPost('item_id');
@@ -584,6 +592,10 @@ class EditItemController extends AbstractBase
         if (!$this->getRequest()->isPost()) {
             return $this->jsonDie('Unexpected method');
         }
+        $ok = $this->checkPermission('Content_Editor');
+        if ($ok !== true) {
+            return $ok;
+        }
         $editionService = $this->getDbService(EditionService::class);
         $creditService = $this->getDbService(EditionsCreditService::class);
         $editions = $editionService->getEditionsForItem($this->params()->fromRoute('id'));
@@ -610,6 +622,10 @@ class EditItemController extends AbstractBase
     {
         // Special case: new description:
         if ($this->getRequest()->isPost()) {
+            $ok = $this->checkPermission('Content_Editor');
+            if ($ok !== true) {
+                return $ok;
+            }
             $service = $this->getDbService(ItemsDescriptionService::class);
             $entity = $service->createEntity()
                 ->setItem($this->params()->fromRoute('id'))
