@@ -42,6 +42,7 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ### Fixed
 
+- Missing edition credit predicate in some query results.
 - Missing item ID in edition attribute retrieval.
 
 ## 3.1.3 - 2026-12-30
