@@ -29,7 +29,7 @@
 
 namespace GeebyDeeby\View\Helper;
 
-use GeebyDeeby\Controller\EditionController;
+use GeebyDeeby\Action\Edition\ShowAction;
 use GeebyDeeby\ServiceManager\Factory\Autowire;
 use Laminas\View\Helper\EscapeHtml;
 use Laminas\View\Helper\Partial;
@@ -48,14 +48,14 @@ class ShowEdition
     /**
      * Constructor.
      *
-     * @param EditionController $controller       Edition controller
-     * @param EscapeHtml        $escapeHtmlHelper EscapeHtml view helper
-     * @param FixTitle          $fixTitleHelper   FixTitle view helper
-     * @param Partial           $partialHelper    Partial view helper
+     * @param ShowAction $action           Show edition action
+     * @param EscapeHtml $escapeHtmlHelper EscapeHtml view helper
+     * @param FixTitle   $fixTitleHelper   FixTitle view helper
+     * @param Partial    $partialHelper    Partial view helper
      */
     public function __construct(
-        #[Autowire(container: 'ControllerManager')]
-        protected EditionController $controller,
+        #[Autowire(container: \GeebyDeeby\Action\PluginManager::class)]
+        protected ShowAction $action,
         #[Autowire(container: 'ViewHelperManager')]
         protected EscapeHtml $escapeHtmlHelper,
         #[Autowire(container: 'ViewHelperManager')]
@@ -74,12 +74,12 @@ class ShowEdition
      */
     public function __invoke($id)
     {
-        $view = $this->controller->getViewModelWithEditionAndDetails($id);
-        $view->skipTitle = true;
+        $params = $this->action->getEditionTemplateParamsWithExtraDetails($id);
+        $params['skipTitle'] = true;
         return '<h2>'
             . ($this->escapeHtmlHelper)(
-                ($this->fixTitleHelper)($view->edition['Edition_Name'])
+                ($this->fixTitleHelper)($params['edition']['Edition_Name'])
             ) . '</h2>'
-            . ($this->partialHelper)('geeby-deeby/edition/show', $view);
+            . ($this->partialHelper)('geeby-deeby/edition/show', $params);
     }
 }

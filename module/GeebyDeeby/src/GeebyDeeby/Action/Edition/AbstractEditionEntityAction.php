@@ -107,7 +107,7 @@ abstract class AbstractEditionEntityAction extends AbstractTemplateRenderingActi
      *
      * @param ?int $overrideId ID to use instead of the route match (optional)
      */
-    protected function getEditionTemplateParamsWithExtraDetails(?int $overrideId = null): ?array
+    public function getEditionTemplateParamsWithExtraDetails(?int $overrideId = null): ?array
     {
         $params = $this->getEditionTemplateParams([], $overrideId);
         if ($params === null) {
