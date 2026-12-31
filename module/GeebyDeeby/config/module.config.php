@@ -122,6 +122,8 @@ return [
                     'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
                     'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
                     'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
+                    'person/fulltext' => \GeebyDeeby\Action\Person\FullTextAction::class,
+                    'person/notfound' => \GeebyDeeby\Action\Person\NotFoundAction::class,
                     'publisher/notfound' => \GeebyDeeby\Action\Publisher\NotFoundAction::class,
                     'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
                     'search/creatorajax' => \GeebyDeeby\Action\Search\CreatorAjaxAction::class,
@@ -1187,7 +1189,6 @@ return [
                 'options' => [
                     'route'    => '/People[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Person',
                         'action'        => 'list',
                     ],
@@ -1198,7 +1199,6 @@ return [
                 'options' => [
                     'route'    => '/Person[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Person',
                         'action'        => 'index',
                         'id'            => null,
@@ -1401,7 +1401,6 @@ return [
         ],
         'aliases' => [
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
-            'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
         ],
     ],
