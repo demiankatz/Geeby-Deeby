@@ -128,6 +128,8 @@ return [
                     'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
                     'search/creatorajax' => \GeebyDeeby\Action\Search\CreatorAjaxAction::class,
                     'search/editionattributeajax' => \GeebyDeeby\Action\Search\EditionAttributeAjaxAction::class,
+                    'series/fulltext' => \GeebyDeeby\Action\Series\FullTextAction::class,
+                    'series/notfound' => \GeebyDeeby\Action\Series\NotFoundAction::class,
                     'tag/notfound' => \GeebyDeeby\Action\Tag\NotFoundAction::class,
                     'user/notfound' => \GeebyDeeby\Action\User\NotFoundAction::class,
                 ],
@@ -1295,7 +1297,6 @@ return [
                 'options' => [
                     'route'    => '/Series[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Series',
                         'action'        => 'index',
                         'id'            => null,
@@ -1401,7 +1402,6 @@ return [
         ],
         'aliases' => [
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
-            'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
         ],
     ],
     'view_helpers' => [
