@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Cleanup controller.
+ * Cleanup hierarchies action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2012.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,43 +21,47 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\Cleanup;
 
 use GeebyDeeby\Db\Service\EditionService;
-use GeebyDeeby\Db\Service\EditionsImageService;
 use GeebyDeeby\Db\Service\ItemsInCollectionService;
+use GeebyDeeby\ServiceManager\Factory\Autowire;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 use function is_object;
 
 /**
- * Cleanup controller.
+ * Cleanup hierarchies action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-class CleanupController extends AbstractBase
+class HierarchiesAction extends AbstractCleanupAction
 {
     /**
-     * Main action.
+     * Constructor.
      *
-     * @return mixed
+     * @param ItemsInCollectionService $itemsInCollectionService Items in collection database service
+     * @param EditionService           $editionService           Edition database service
      */
-    public function indexAction()
-    {
-        $ok = $this->checkPermission('Data_Manager');
-        if ($ok !== true) {
-            return $ok;
-        }
-        return $this->createViewModel();
+    public function __construct(
+        #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
+        protected ItemsInCollectionService $itemsInCollectionService,
+        #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
+        protected EditionService $editionService
+    ) {
+        parent::__construct();
     }
 
     /**
@@ -66,13 +70,10 @@ class CleanupController extends AbstractBase
      *
      * @param array $parent Parent Edition information
      * @param array $child  Child Item information
-     *
-     * @return void
      */
-    protected function processHierarchyItem($parent, $child)
+    protected function processHierarchyItem(array $parent, array $child): void
     {
-        $editionService = $this->getDbService(EditionService::class);
-        $seriesEditions = $editionService->getByItemAndSeries($child['Item_ID'], $parent['Series_ID']);
+        $seriesEditions = $this->editionService->getByItemAndSeries($child['Item_ID'], $parent['Series_ID']);
 
         // Search editions in the current series to see if we have one that
         // can be assigned the current edition as its parent.
@@ -86,7 +87,7 @@ class CleanupController extends AbstractBase
                     ->setParentEdition($parent['Edition_ID'])
                     ->setPositionInParent($child['Position'])
                     ->setExtentInParent($child['Note']);
-                $editionService->persistEntity($edition);
+                $this->editionService->persistEntity($edition);
                 return;
             }
         }
@@ -96,12 +97,12 @@ class CleanupController extends AbstractBase
         if (isset($edition) && is_object($edition)) {
             $templateEdition = $edition;
         } else {
-            $anyEditions = $editionService->getByItem($child['Item_ID']);
+            $anyEditions = $this->editionService->getByItem($child['Item_ID']);
             $templateEdition = $anyEditions[0] ?? null;
         }
 
         // If we got this far, we need to create a new edition:
-        $newEdition = $editionService->createEntity()
+        $newEdition = $this->editionService->createEntity()
             ->setEditionName($parent['Edition_Name'])
             ->setSeries($parent['Series_ID'])
             ->setItem($child['Item_ID'])
@@ -109,9 +110,9 @@ class CleanupController extends AbstractBase
             ->setParentEdition($parent['Edition_ID'])
             ->setPositionInParent($child['Position'])
             ->setExtentInParent($child['Note']);
-        $editionService->persistEntity($newEdition);
+        $this->editionService->persistEntity($newEdition);
         if ($templateEdition) {
-            $editionService->copyAssociatedInfo($templateEdition, $newEdition);
+            $this->editionService->copyAssociatedInfo($templateEdition, $newEdition);
         }
     }
 
@@ -119,61 +120,38 @@ class CleanupController extends AbstractBase
      * Support method for hierarchiesAction() -- process a single item.
      *
      * @param int $item Item ID
-     *
-     * @return void
      */
-    protected function processHierarchy($item)
+    protected function processHierarchy(int $item): void
     {
-        $service = $this->getDbService(ItemsInCollectionService::class);
-        $targets = $service->getItemsForCollection($item);
-        $editions = $this->getDbService(EditionService::class)->getByItem($item);
+        $targets = $this->itemsInCollectionService->getItemsForCollection($item);
+        $editions = $this->editionService->getByItem($item);
         foreach ($editions as $edition) {
             foreach ($targets as $target) {
                 $this->processHierarchyItem($edition->toArray(), $target);
             }
         }
-        $service->deleteCollection($item);
+        $this->itemsInCollectionService->deleteCollection($item);
     }
 
     /**
-     * Migrate item hierarchies to edition hierarchies.
+     * Perform the action.
      *
-     * @return mixed
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    public function hierarchiesAction()
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $ok = $this->checkPermission('Data_Manager');
-        if ($ok !== true) {
-            return $ok;
-        }
-        $process = $this->params()->fromPost('items');
+        $process = $this->getPostParam('items');
         if (!empty($process)) {
             foreach ($process as $id) {
                 $this->processHierarchy($id);
             }
         }
-        return $this->createViewModel(
-            ['details' => $this->getDbService(ItemsInCollectionService::class)->getAllCollections()]
+        return $this->renderTemplate(
+            $request,
+            $response,
+            ['details' => $this->itemsInCollectionService->getAllCollections()]
         );
-    }
-
-    /**
-     * Duplicate image cleanup action.
-     *
-     * @return mixed
-     */
-    public function imagedupesAction()
-    {
-        $ok = $this->checkPermission('Data_Manager');
-        if ($ok !== true) {
-            return $ok;
-        }
-        $service = $this->getDbService(EditionsImageService::class);
-        $thumbs = $service->getDuplicateThumbs();
-        $details = [];
-        foreach ($thumbs as $current) {
-            $details[$current['Thumb_Path']] = $service->getEditionsForThumb($current['Thumb_Path']);
-        }
-        return $this->createViewModel(['details' => $details]);
     }
 }

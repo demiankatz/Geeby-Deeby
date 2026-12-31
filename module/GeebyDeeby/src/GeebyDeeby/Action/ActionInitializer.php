@@ -30,6 +30,7 @@
 namespace GeebyDeeby\Action;
 
 use GeebyDeeby\ActionHelper\PluginManager as HelperPluginManager;
+use GeebyDeeby\Application\CurrentContext;
 use GeebyDeeby\Http\RouteHelper;
 use GeebyDeeby\Http\ServerUrlHelper;
 use GeebyDeeby\View\Renderer\TemplateRendererInterface;
@@ -63,6 +64,9 @@ class ActionInitializer implements InitializerInterface
                 ->setHelperPluginManager($container->get(HelperPluginManager::class));
             if ($instance instanceof AbstractTemplateRenderingAction) {
                 $instance->setTemplateRenderer($container->get(TemplateRendererInterface::class));
+            }
+            if ($instance instanceof PermissionCheckingInterface) {
+                $instance->setIdentity($container->get(CurrentContext::class)->get('CurrentUser'));
             }
         }
         return $instance;

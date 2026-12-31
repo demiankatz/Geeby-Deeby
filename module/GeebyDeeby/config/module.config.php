@@ -82,6 +82,7 @@ return [
                     'approve/rejectuser' => \GeebyDeeby\Action\Approve\RejectUserAction::class,
                     'category/notfound' => \GeebyDeeby\Action\Category\NotFoundAction::class,
                     'city/notfound' => \GeebyDeeby\Action\City\NotFoundAction::class,
+                    'cleanup/imagedupes' => \GeebyDeeby\Action\Cleanup\ImageDupesAction::class,
                     'country/notfound' => \GeebyDeeby\Action\Country\NotFoundAction::class,
                     'editedition/creditorder' => \GeebyDeeby\Action\EditEdition\CreditOrderAction::class,
                     'editedition/fulltext' => \GeebyDeeby\Action\EditEdition\FullTextAction::class,
@@ -249,7 +250,6 @@ return [
                 'options' => [
                     'route'    => '/edit',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Edit',
                         'action'        => 'index',
                     ],
@@ -1402,7 +1402,6 @@ return [
             \GeebyDeeby\Controller\AbstractFactory::class,
         ],
         'aliases' => [
-            'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
             'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
