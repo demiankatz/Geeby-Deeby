@@ -1362,7 +1362,6 @@ return [
                 'options' => [
                     'route'    => '/User[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'User',
                         'action'        => 'index',
                         'id'            => null,
@@ -1408,7 +1407,6 @@ return [
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
-            'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
         ],
     ],
     'view_helpers' => [

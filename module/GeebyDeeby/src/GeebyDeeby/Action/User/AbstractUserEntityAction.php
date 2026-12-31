@@ -54,6 +54,7 @@ abstract class AbstractUserEntityAction extends AbstractTemplateRenderingAction
     public function __construct(
         protected PluginManager $dbServiceManager
     ) {
+        parent::__construct();
     }
 
     /**
