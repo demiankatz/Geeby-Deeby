@@ -63,12 +63,13 @@ abstract class AbstractCountryEntityAction extends AbstractTemplateRenderingActi
         #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
         protected CountriesUriService $countriesUriService
     ) {
+        parent::__construct();
     }
 
     /**
      * Get view template parameters for a country (or return null if not found).
      */
-    public function getCountryTemplateParams(): ?array
+    protected function getCountryTemplateParams(): ?array
     {
         $id = $this->getRouteParam('id');
         $entity = (null === $id) ? null : $this->countryService->getByPrimaryKey((int)$id);

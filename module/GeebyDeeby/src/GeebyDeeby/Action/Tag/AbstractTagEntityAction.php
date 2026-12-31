@@ -71,6 +71,7 @@ abstract class AbstractTagEntityAction extends AbstractTemplateRenderingAction
         #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
         protected TagsRelationshipsValueService $relationshipsService
     ) {
+        parent::__construct();
     }
 
     /**
@@ -78,7 +79,7 @@ abstract class AbstractTagEntityAction extends AbstractTemplateRenderingAction
      *
      * @param array $extras Extra parameters to send to view model
      */
-    public function getTagTemplateParams(array $extras = []): ?array
+    protected function getTagTemplateParams(array $extras = []): ?array
     {
         $id = $this->getRouteParam('id');
         $entity = (null === $id) ? null : $this->tagService->getByPrimaryKey((int)$id);

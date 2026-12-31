@@ -63,12 +63,13 @@ abstract class AbstractCityEntityAction extends AbstractTemplateRenderingAction
         #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
         protected CitiesUriService $citiesUriService
     ) {
+        parent::__construct();
     }
 
     /**
      * Get view template parameters for a city (or return null if not found).
      */
-    public function getCityTemplateParams(): ?array
+    protected function getCityTemplateParams(): ?array
     {
         $id = $this->getRouteParam('id');
         $entity = (null === $id) ? null : $this->cityService->getByPrimaryKey((int)$id);

@@ -63,12 +63,13 @@ abstract class AbstractPublisherEntityAction extends AbstractTemplateRenderingAc
         #[Autowire(container: \GeebyDeeby\Db\Service\PluginManager::class)]
         protected PublishersUriService $publishersUriService,
     ) {
+        parent::__construct();
     }
 
     /**
      * Get view template parameters for a publisher (or return null if not found).
      */
-    public function getPublisherTemplateParams(): ?array
+    protected function getPublisherTemplateParams(): ?array
     {
         $id = $this->getRouteParam('id');
         $entity = (null === $id) ? null : $this->publisherService->getByPrimaryKey((int)$id);

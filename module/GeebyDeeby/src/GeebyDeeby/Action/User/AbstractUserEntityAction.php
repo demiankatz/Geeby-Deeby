@@ -60,7 +60,7 @@ abstract class AbstractUserEntityAction extends AbstractTemplateRenderingAction
     /**
      * Get view template parameters for a user (or return null if not found).
      */
-    public function getUserTemplateParams(): ?array
+    protected function getUserTemplateParams(): ?array
     {
         $id = $this->getRouteParam('id');
         $service = $this->dbServiceManager->get(UserService::class);
