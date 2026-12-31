@@ -108,6 +108,7 @@ return [
                     'edititem/translationfrom' => \GeebyDeeby\Action\EditItem\TranslationFromAction::class,
                     'edititem/translationinto' => \GeebyDeeby\Action\EditItem\TranslationIntoAction::class,
                     'editlink/typelist' => \GeebyDeeby\Action\EditLink\TypeListAction::class,
+                    'edition/notfound' => \GeebyDeeby\Action\Edition\NotFoundAction::class,
                     'editperson/aliaspseudonym' => \GeebyDeeby\Action\EditPerson\AliasPseudonymAction::class,
                     'editperson/aliasrealname' => \GeebyDeeby\Action\EditPerson\AliasRealNameAction::class,
                     'editperson/authoritylist' => \GeebyDeeby\Action\EditPerson\AuthorityListAction::class,
@@ -1066,7 +1067,6 @@ return [
                 'options' => [
                     'route'    => '/Edition[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Edition',
                         'action'        => 'index',
                         'id'            => null,
@@ -1211,7 +1211,6 @@ return [
                 'options' => [
                     'route'    => '/Platform[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Platform',
                         'action'        => 'index',
                         'id'            => null,
@@ -1224,7 +1223,6 @@ return [
                 'options' => [
                     'route'    => '/Platforms[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Platform',
                         'action'        => 'list',
                     ],
@@ -1402,7 +1400,6 @@ return [
             \GeebyDeeby\Controller\AbstractFactory::class,
         ],
         'aliases' => [
-            'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
             'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
             'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
             'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
