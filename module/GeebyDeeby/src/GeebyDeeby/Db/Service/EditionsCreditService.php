@@ -110,7 +110,8 @@ class EditionsCreditService extends AbstractDbService
             $sortFields = 'r.roleName, i.itemName' . ($omitYear ? '' : ', Earliest_Year');
         }
         $dql = "SELECT {$extraSelect}COUNT(e.id) AS Edition_Count, i.itemName AS Item_Name, i.id AS Item_ID, "
-            . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate '
+            . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate, '
+            . 'r.editionCreditPredicate AS Edition_Credit_Predicate '
             . 'FROM ' . Edition::class . ' e '
             . 'INNER JOIN ' . EditionsCredit::class . ' ec ON ec.edition=e.id '
             . 'INNER JOIN ' . Item::class . ' i ON e.item=i.id ' . $yearJoin
@@ -162,6 +163,7 @@ class EditionsCreditService extends AbstractDbService
     {
         $dql = 'SELECT ec.position AS Position, n.id AS Note_ID, n.note AS Note, '
             . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate, '
+            . 'r.editionCreditPredicate AS Edition_Credit_Predicate, '
             . 'p.id AS Person_ID, p.firstName AS First_Name, p.lastName AS Last_Name, p.extraDetails AS Extra_Details, '
             . ' pa.id AS Authority_ID '
             . 'FROM ' . EditionsCredit::class . ' ec '
@@ -186,6 +188,7 @@ class EditionsCreditService extends AbstractDbService
     {
         $dql = 'SELECT i.id AS Item_ID, e.editionName AS Edition_Name, ec.position AS Position, '
             . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate, '
+            . 'r.editionCreditPredicate AS Edition_Credit_Predicate, '
             . 'n.id AS Note_ID, n.note AS Note, '
             . 'p.id AS Person_ID, p.firstName AS First_Name, p.lastName AS Last_Name, p.extraDetails AS Extra_Details '
             . 'FROM ' . Edition::class . ' e '

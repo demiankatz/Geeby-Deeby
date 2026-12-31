@@ -102,7 +102,8 @@ class ItemsCreatorService extends AbstractDbService
             : 'r.roleName, i.itemName, Earliest_Year';
         $dql = 'SELECT COUNT(DISTINCT icc.citation) AS Citation_Count, i.itemName AS Item_Name, i.id AS Item_ID, '
             . 'COALESCE(MIN(erdFiltered.year), MIN(erd.year)) AS Earliest_Year, '
-            . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate '
+            . 'r.id AS Role_ID, r.roleName AS Role_Name, r.itemCreatorPredicate AS Item_Creator_Predicate, '
+            . 'r.editionCreditPredicate AS Edition_Credit_Predicate '
             . 'FROM ' . Edition::class . ' e '
             . 'INNER JOIN ' . Item::class . ' i ON e.item=i.id '
             . 'INNER JOIN ' . ItemsCreator::class . ' ic ON ic.item=i.id '

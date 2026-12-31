@@ -544,7 +544,11 @@ final class IntegrationTest extends MinkTestCase
         yield 'person role' => [
             'PersonList',
             '#add_person_role',
-            ['#Role_Name' => 'test person role'],
+            [
+                '#Role_Name' => 'test person role',
+                '#Item_Creator_Predicate' => 'http://creator',
+                '#Edition_Credit_Predicate' => 'http://credit',
+            ],
             '#person_role_list',
         ];
         yield 'person role 2' => [
@@ -2391,14 +2395,16 @@ final class IntegrationTest extends MinkTestCase
             '/Item/1/RDF',
             '<http://localhost/Item/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> '
             . "<http://second-test-material (edited)> .\n"
-            . '<http://localhost/Item/1> <http://purl.org/dc/terms/title> "test item" .',
+            . '<http://localhost/Item/1> <http://purl.org/dc/terms/title> "test item" .' . "\n"
+            . '<http://localhost/Item/1> <http://creator> <http://localhost/Person/2> .',
         ];
         yield 'edition' => [
             '/Edition/1/RDF',
             '<http://localhost/Edition/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#label> '
             . "\"test series 1 edition\" .\n"
             . '<http://localhost/Edition/1> <http://www.w3.org/2002/07/owl#sameAs> '
-            . '"http://www.worldcat.org/oclc/12345" .',
+            . '"http://www.worldcat.org/oclc/12345" .' . "\n"
+            . '<http://localhost/Edition/1> <http://credit> <http://localhost/Person/1#name> .',
         ];
         yield 'tag' => [
             '/Tag/1/RDF',
