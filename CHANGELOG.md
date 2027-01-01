@@ -14,6 +14,8 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ### Changed
 
+- Dehyphenated template and template directory names to reflect new template resolution behavior.
+- Replaced all controllers with action classes.
 - Replaced followup controller plugin with \GeebyDeeby\Session\Helper\FollowupHelper.
 - Updated dependencies.
 

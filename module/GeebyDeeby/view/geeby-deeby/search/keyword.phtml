@@ -110,7 +110,7 @@
   ob_end_clean();
 ?>
 <?php if ($empty): ?>
-  <p>No results found for <?=$this->escapeHtml($this->globals()->query)?>.</p>
+  <p>No results found for <?=$this->escapeHtml($this->globals()['query'])?>.</p>
 <?php else: ?>
   <?=$this->render('geeby-deeby/search/controls.phtml')?>
   <?=$content?>

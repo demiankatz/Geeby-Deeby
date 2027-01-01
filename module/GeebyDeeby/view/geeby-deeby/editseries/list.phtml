@@ -1,0 +1,6 @@
+<?php $this->layout()->title = 'Edit Series List' ?>
+<?php $this->scriptManager()->add(['base_editor', 'edit_series']) ?>
+<p><b>Series:</b></p>
+<button id="add_series" type="button" onclick="Series.edit('NEW');">Add Series</button>
+<br /><br />
+<div id="series_list"><?=$this->render('geeby-deeby/editseries/render-series.phtml')?></div>

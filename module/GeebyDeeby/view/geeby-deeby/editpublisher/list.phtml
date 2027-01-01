@@ -1,0 +1,6 @@
+<?php $this->layout()->title = 'Edit Publisher List' ?>
+<?php $this->scriptManager()->add(['base_editor', 'edit_publishers']) ?>
+<p><b>Publishers:</b></p>
+<button id="add_publisher" type="button" onclick="Publisher.edit('NEW');">Add Publisher</button>
+<br /><br />
+<div id="publisher_list"><?=$this->render('geeby-deeby/editpublisher/render-publishers.phtml')?></div>

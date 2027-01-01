@@ -64,6 +64,121 @@ return [
                 // 1234 => 'Show my example attribute',
             ],
         ],
+        'plugin_managers' => [
+            'action' => [
+                'abstract_factories' => [
+                    \GeebyDeeby\ServiceManager\Factory\AbstractAutowiringFactory::class,
+                ],
+                'initializers' => [
+                    \GeebyDeeby\Action\ActionInitializer::class,
+                ],
+                'aliases' => [
+                    'approve/approvecomment' => \GeebyDeeby\Action\Approve\ApproveCommentAction::class,
+                    'approve/approvereview' => \GeebyDeeby\Action\Approve\ApproveReviewAction::class,
+                    'approve/approvetest' => \GeebyDeeby\Action\Approve\ApproveTestAction::class,
+                    'approve/approveuser' => \GeebyDeeby\Action\Approve\ApproveUserAction::class,
+                    'approve/rejectcomment' => \GeebyDeeby\Action\Approve\RejectCommentAction::class,
+                    'approve/rejectreview' => \GeebyDeeby\Action\Approve\RejectReviewAction::class,
+                    'approve/rejectuser' => \GeebyDeeby\Action\Approve\RejectUserAction::class,
+                    'category/notfound' => \GeebyDeeby\Action\Category\NotFoundAction::class,
+                    'city/notfound' => \GeebyDeeby\Action\City\NotFoundAction::class,
+                    'cleanup/imagedupes' => \GeebyDeeby\Action\Cleanup\ImageDupesAction::class,
+                    'country/notfound' => \GeebyDeeby\Action\Country\NotFoundAction::class,
+                    'editedition/creditorder' => \GeebyDeeby\Action\EditEdition\CreditOrderAction::class,
+                    'editedition/fulltext' => \GeebyDeeby\Action\EditEdition\FullTextAction::class,
+                    'editedition/imageorder' => \GeebyDeeby\Action\EditEdition\ImageOrderAction::class,
+                    'editedition/itemorder' => \GeebyDeeby\Action\EditEdition\ItemOrderAction::class,
+                    'editedition/nextandprev' => \GeebyDeeby\Action\EditEdition\NextAndPrevAction::class,
+                    'editedition/oclcnumber' => \GeebyDeeby\Action\EditEdition\OclcNumberAction::class,
+                    'editedition/preferredpublisher' => \GeebyDeeby\Action\EditEdition\PreferredPublisherAction::class,
+                    'editedition/preferreditemtitle' => \GeebyDeeby\Action\EditEdition\PreferredItemTitleAction::class,
+                    'editedition/preferredseriestitle' =>
+                        \GeebyDeeby\Action\EditEdition\PreferredSeriesTitleAction::class,
+                    'editedition/productcode' => \GeebyDeeby\Action\EditEdition\ProductCodeAction::class,
+                    'editfile/typelist' => \GeebyDeeby\Action\EditFile\TypeListAction::class,
+                    'edititem/alttitle' => \GeebyDeeby\Action\EditItem\AltTitleAction::class,
+                    'edititem/adaptationfrom' => \GeebyDeeby\Action\EditItem\AdaptationFromAction::class,
+                    'edititem/adaptationinto' => \GeebyDeeby\Action\EditItem\AdaptationIntoAction::class,
+                    'edititem/aboutitem' => \GeebyDeeby\Action\EditItem\AboutItemAction::class,
+                    'edititem/aboutperson' => \GeebyDeeby\Action\EditItem\AboutPersonAction::class,
+                    'edititem/aboutseries' => \GeebyDeeby\Action\EditItem\AboutSeriesAction::class,
+                    'edititem/attachmentorder' => \GeebyDeeby\Action\EditItem\AttachmentOrderAction::class,
+                    'edititem/creditorder' => \GeebyDeeby\Action\EditItem\CreditOrderAction::class,
+                    'edititem/editionsorder' => \GeebyDeeby\Action\EditItem\EditionsOrderAction::class,
+                    'edititem/translationfrom' => \GeebyDeeby\Action\EditItem\TranslationFromAction::class,
+                    'edititem/translationinto' => \GeebyDeeby\Action\EditItem\TranslationIntoAction::class,
+                    'editlink/typelist' => \GeebyDeeby\Action\EditLink\TypeListAction::class,
+                    'edition/notfound' => \GeebyDeeby\Action\Edition\NotFoundAction::class,
+                    'editperson/aliaspseudonym' => \GeebyDeeby\Action\EditPerson\AliasPseudonymAction::class,
+                    'editperson/aliasrealname' => \GeebyDeeby\Action\EditPerson\AliasRealNameAction::class,
+                    'editperson/authoritylist' => \GeebyDeeby\Action\EditPerson\AuthorityListAction::class,
+                    'editperson/rolelist' => \GeebyDeeby\Action\EditPerson\RoleListAction::class,
+                    'editseries/alttitle' => \GeebyDeeby\Action\EditSeries\AltTitleAction::class,
+                    'editseries/itemorder' => \GeebyDeeby\Action\EditSeries\ItemOrderAction::class,
+                    'editseries/translationfrom' => \GeebyDeeby\Action\EditSeries\TranslationFromAction::class,
+                    'editseries/translationinto' => \GeebyDeeby\Action\EditSeries\TranslationIntoAction::class,
+                    'edittag/typelist' => \GeebyDeeby\Action\EditTag\TypeListAction::class,
+                    'edituser/usergroup' => \GeebyDeeby\Action\EditUser\UserGroupAction::class,
+                    'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
+                    'item/byyear' => \GeebyDeeby\Action\Item\ByYearAction::class,
+                    'item/editextra' => \GeebyDeeby\Action\Item\ExtraAction::class,
+                    'item/edithave' => \GeebyDeeby\Action\Item\HaveAction::class,
+                    'item/editwant' => \GeebyDeeby\Action\Item\WantAction::class,
+                    'item/fulltext' => \GeebyDeeby\Action\Item\FullTextAction::class,
+                    'item/isbndetails' => \GeebyDeeby\Action\Item\IsbnDetailsAction::class,
+                    'item/notfound' => \GeebyDeeby\Action\Item\NotFoundAction::class,
+                    'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
+                    'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
+                    'person/fulltext' => \GeebyDeeby\Action\Person\FullTextAction::class,
+                    'person/notfound' => \GeebyDeeby\Action\Person\NotFoundAction::class,
+                    'publisher/notfound' => \GeebyDeeby\Action\Publisher\NotFoundAction::class,
+                    'platform/notfound' => \GeebyDeeby\Action\Platform\NotFoundAction::class,
+                    'search/creatorajax' => \GeebyDeeby\Action\Search\CreatorAjaxAction::class,
+                    'search/editionattributeajax' => \GeebyDeeby\Action\Search\EditionAttributeAjaxAction::class,
+                    'series/fulltext' => \GeebyDeeby\Action\Series\FullTextAction::class,
+                    'series/notfound' => \GeebyDeeby\Action\Series\NotFoundAction::class,
+                    'tag/notfound' => \GeebyDeeby\Action\Tag\NotFoundAction::class,
+                    'user/notfound' => \GeebyDeeby\Action\User\NotFoundAction::class,
+                ],
+                'autodiscovery_namespaces' => ['GeebyDeeby\Action' => true],
+                'category_aliases' => [
+                    'Editcategory' => 'EditCategory',
+                    'Editcitation' => 'EditCitation',
+                    'Editcity' => 'EditCity',
+                    'Editcountry' => 'EditCountry',
+                    'Editedition' => 'EditEdition',
+                    'Editeditionattribute' => 'EditEditionAttribute',
+                    'Editeditionfulltextattribute' => 'EditEditionFullTextAttribute',
+                    'Editfile' => 'EditFile',
+                    'Editfulltextsource' => 'EditFullTextSource',
+                    'Edititem' => 'EditItem',
+                    'Edititemattribute' => 'EditItemAttribute',
+                    'Edititemcreator' => 'EditItemCreator',
+                    'Edititemrelationship' => 'EditItemRelationship',
+                    'Editlanguage' => 'EditLanguage',
+                    'Editlink' => 'EditLink',
+                    'Editmaterialtype' => 'EditMaterialType',
+                    'Editnote' => 'EditNote',
+                    'Editperson' => 'EditPerson',
+                    'Editplatform' => 'EditPlatform',
+                    'Editpredicate' => 'EditPredicate',
+                    'Editpublisher' => 'EditPublisher',
+                    'Editseries' => 'EditSeries',
+                    'Editseriesattribute' => 'EditSeriesAttribute',
+                    'Editseriesrelationship' => 'EditSeriesRelationship',
+                    'Edittag' => 'EditTag',
+                    'Edittagattribute' => 'EditTagAttribute',
+                    'Edittagrelationship' => 'EditTagRelationship',
+                    'Edituser' => 'EditUser',
+                    'Materialtype' => 'MaterialType',
+                ],
+            ],
+            'actionhelper' => [
+                'abstract_factories' => [
+                    \GeebyDeeby\ServiceManager\Factory\AbstractAutowiringFactory::class,
+                ],
+            ],
+        ],
     ],
     'router' => [
         'routes' => [
@@ -72,7 +187,6 @@ return [
                 'options' => [
                     'route'    => '/',
                     'defaults' => [
-                        'controller' => 'GeebyDeeby\Controller\Index',
                         'action'     => 'index',
                     ],
                 ],
@@ -82,7 +196,6 @@ return [
                 'options' => [
                     'route'    => '/Category[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Category',
                         'action'        => 'index',
                         'id'            => null,
@@ -95,7 +208,6 @@ return [
                 'options' => [
                     'route'    => '/Categories[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Category',
                         'action'        => 'list',
                     ],
@@ -106,7 +218,6 @@ return [
                 'options' => [
                     'route'    => '/City[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'City',
                         'action'        => 'index',
                         'id'            => null,
@@ -119,7 +230,6 @@ return [
                 'options' => [
                     'route'    => '/Cities[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'City',
                         'action'        => 'list',
                     ],
@@ -130,7 +240,6 @@ return [
                 'options' => [
                     'route'    => '/Country[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Country',
                         'action'        => 'index',
                         'id'            => null,
@@ -143,7 +252,6 @@ return [
                 'options' => [
                     'route'    => '/Countries[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Country',
                         'action'        => 'list',
                     ],
@@ -154,7 +262,6 @@ return [
                 'options' => [
                     'route'    => '/edit',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Edit',
                         'action'        => 'index',
                     ],
@@ -971,7 +1078,6 @@ return [
                 'options' => [
                     'route'    => '/Edition[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Edition',
                         'action'        => 'index',
                         'id'            => null,
@@ -984,7 +1090,6 @@ return [
                 'options' => [
                     'route'    => '/Files[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'File',
                         'action'        => 'list',
                     ],
@@ -995,7 +1100,6 @@ return [
                 'options' => [
                     'route'    => '/Item[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Item',
                         'action'        => 'index',
                         'id'            => null,
@@ -1008,7 +1112,6 @@ return [
                 'options' => [
                     'route'    => '/Items[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Item',
                         'action'        => 'list',
                     ],
@@ -1019,7 +1122,6 @@ return [
                 'options' => [
                     'route'    => '/Language[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Language',
                         'action'        => 'index',
                         'id'            => null,
@@ -1032,7 +1134,6 @@ return [
                 'options' => [
                     'route'    => '/Languages[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Language',
                         'action'        => 'list',
                     ],
@@ -1043,7 +1144,6 @@ return [
                 'options' => [
                     'route'    => '/Links[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Link',
                         'action'        => 'list',
                     ],
@@ -1054,7 +1154,6 @@ return [
                 'options' => [
                     'route'    => '/login',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Index',
                         'action'        => 'login',
                     ],
@@ -1065,7 +1164,6 @@ return [
                 'options' => [
                     'route'    => '/logout',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Index',
                         'action'        => 'logout',
                     ],
@@ -1076,7 +1174,6 @@ return [
                 'options' => [
                     'route'    => '/Material[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'MaterialType',
                         'action'        => 'index',
                         'id'            => null,
@@ -1089,7 +1186,6 @@ return [
                 'options' => [
                     'route'    => '/Materials[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'MaterialType',
                         'action'        => 'list',
                     ],
@@ -1100,7 +1196,6 @@ return [
                 'options' => [
                     'route'    => '/People[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Person',
                         'action'        => 'list',
                     ],
@@ -1111,7 +1206,6 @@ return [
                 'options' => [
                     'route'    => '/Person[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Person',
                         'action'        => 'index',
                         'id'            => null,
@@ -1124,7 +1218,6 @@ return [
                 'options' => [
                     'route'    => '/Platform[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Platform',
                         'action'        => 'index',
                         'id'            => null,
@@ -1137,7 +1230,6 @@ return [
                 'options' => [
                     'route'    => '/Platforms[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Platform',
                         'action'        => 'list',
                     ],
@@ -1148,7 +1240,6 @@ return [
                 'options' => [
                     'route'    => '/Publisher[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Publisher',
                         'action'        => 'index',
                         'id'            => null,
@@ -1161,7 +1252,6 @@ return [
                 'options' => [
                     'route'    => '/Publishers[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Publisher',
                         'action'        => 'list',
                     ],
@@ -1172,7 +1262,6 @@ return [
                 'options' => [
                     'route'    => '/Reviews[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Reviews',
                         'action'        => 'list',
                     ],
@@ -1183,7 +1272,6 @@ return [
                 'options' => [
                     'route'    => '/Search',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Search',
                         'action'        => 'index',
                     ],
@@ -1194,7 +1282,6 @@ return [
                 'options' => [
                     'route'    => '/Search/CreatorAjax',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Search',
                         'action'        => 'creatorAjax',
                     ],
@@ -1205,7 +1292,6 @@ return [
                 'options' => [
                     'route'    => '/Search/EditionAttributeAjax',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Search',
                         'action'        => 'editionAttributeAjax',
                     ],
@@ -1216,7 +1302,6 @@ return [
                 'options' => [
                     'route'    => '/Series[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Series',
                         'action'        => 'index',
                         'id'            => null,
@@ -1229,7 +1314,6 @@ return [
                 'options' => [
                     'route'    => '/Signup[/:action]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Signup',
                         'action'        => 'index',
                     ],
@@ -1240,7 +1324,6 @@ return [
                 'options' => [
                     'route'    => '/Suggest[/:table]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Suggest',
                         'action'        => 'index',
                     ],
@@ -1251,7 +1334,6 @@ return [
                 'options' => [
                     'route'    => '/Tag[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Tag',
                         'action'        => 'index',
                         'id'            => null,
@@ -1264,7 +1346,6 @@ return [
                 'options' => [
                     'route'    => '/Tag/label/[:label]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Tag',
                         'action'        => 'label',
                     ],
@@ -1275,7 +1356,6 @@ return [
                 'options' => [
                     'route'    => '/Tags[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Tag',
                         'action'        => 'list',
                     ],
@@ -1286,7 +1366,6 @@ return [
                 'options' => [
                     'route'    => '/User[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'User',
                         'action'        => 'index',
                         'id'            => null,
@@ -1299,7 +1378,6 @@ return [
                 'options' => [
                     'route'    => '/Users[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'User',
                         'action'        => 'list',
                     ],
@@ -1318,65 +1396,9 @@ return [
             \Laminas\Session\SessionManager::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
         ],
         'aliases' => [
+            \GeebyDeeby\View\Renderer\TemplateRendererInterface::class =>
+                \GeebyDeeby\View\Renderer\LaminasTemplateRenderer::class,
             \Laminas\Session\ManagerInterface::class => \Laminas\Session\SessionManager::class,
-        ],
-    ],
-    'controllers' => [
-        'abstract_factories' => [
-            \GeebyDeeby\Controller\AbstractFactory::class,
-        ],
-        'aliases' => [
-            'GeebyDeeby\Controller\Approve' => 'GeebyDeeby\Controller\ApproveController',
-            'GeebyDeeby\Controller\Category' => 'GeebyDeeby\Controller\CategoryController',
-            'GeebyDeeby\Controller\City' => 'GeebyDeeby\Controller\CityController',
-            'GeebyDeeby\Controller\Cleanup' => 'GeebyDeeby\Controller\CleanupController',
-            'GeebyDeeby\Controller\Country' => 'GeebyDeeby\Controller\CountryController',
-            'GeebyDeeby\Controller\Edit' => 'GeebyDeeby\Controller\EditController',
-            'GeebyDeeby\Controller\EditCategory' => 'GeebyDeeby\Controller\EditCategoryController',
-            'GeebyDeeby\Controller\EditCitation' => 'GeebyDeeby\Controller\EditCitationController',
-            'GeebyDeeby\Controller\EditCity' => 'GeebyDeeby\Controller\EditCityController',
-            'GeebyDeeby\Controller\EditCountry' => 'GeebyDeeby\Controller\EditCountryController',
-            'GeebyDeeby\Controller\EditEdition' => 'GeebyDeeby\Controller\EditEditionController',
-            'GeebyDeeby\Controller\EditEditionAttribute' => 'GeebyDeeby\Controller\EditEditionAttributeController',
-            'GeebyDeeby\Controller\EditEditionFullTextAttribute' => 'GeebyDeeby\Controller\EditEditionFullTextAttributeController',
-            'GeebyDeeby\Controller\EditFile' => 'GeebyDeeby\Controller\EditFileController',
-            'GeebyDeeby\Controller\EditFullTextSource' => 'GeebyDeeby\Controller\EditFullTextSourceController',
-            'GeebyDeeby\Controller\Edition' => 'GeebyDeeby\Controller\EditionController',
-            'GeebyDeeby\Controller\EditItem' => 'GeebyDeeby\Controller\EditItemController',
-            'GeebyDeeby\Controller\EditItemAttribute' => 'GeebyDeeby\Controller\EditItemAttributeController',
-            'GeebyDeeby\Controller\EditItemCreator' => 'GeebyDeeby\Controller\EditItemCreatorController',
-            'GeebyDeeby\Controller\EditItemRelationship' => 'GeebyDeeby\Controller\EditItemRelationshipController',
-            'GeebyDeeby\Controller\EditMaterialType' => 'GeebyDeeby\Controller\EditMaterialTypeController',
-            'GeebyDeeby\Controller\EditNote' => 'GeebyDeeby\Controller\EditNoteController',
-            'GeebyDeeby\Controller\EditLanguage' => 'GeebyDeeby\Controller\EditLanguageController',
-            'GeebyDeeby\Controller\EditLink' => 'GeebyDeeby\Controller\EditLinkController',
-            'GeebyDeeby\Controller\EditPerson' => 'GeebyDeeby\Controller\EditPersonController',
-            'GeebyDeeby\Controller\EditPredicate' => 'GeebyDeeby\Controller\EditPredicateController',
-            'GeebyDeeby\Controller\EditPlatform' => 'GeebyDeeby\Controller\EditPlatformController',
-            'GeebyDeeby\Controller\EditPublisher' => 'GeebyDeeby\Controller\EditPublisherController',
-            'GeebyDeeby\Controller\EditSeries' => 'GeebyDeeby\Controller\EditSeriesController',
-            'GeebyDeeby\Controller\EditSeriesAttribute' => 'GeebyDeeby\Controller\EditSeriesAttributeController',
-            'GeebyDeeby\Controller\EditSeriesRelationship' => 'GeebyDeeby\Controller\EditSeriesRelationshipController',
-            'GeebyDeeby\Controller\EditTag' => 'GeebyDeeby\Controller\EditTagController',
-            'GeebyDeeby\Controller\EditTagAttribute' => 'GeebyDeeby\Controller\EditTagAttributeController',
-            'GeebyDeeby\Controller\EditTagRelationship' => 'GeebyDeeby\Controller\EditTagRelationshipController',
-            'GeebyDeeby\Controller\EditUser' => 'GeebyDeeby\Controller\EditUserController',
-            'GeebyDeeby\Controller\File' => 'GeebyDeeby\Controller\FileController',
-            'GeebyDeeby\Controller\Index' => 'GeebyDeeby\Controller\IndexController',
-            'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
-            'GeebyDeeby\Controller\Language' => 'GeebyDeeby\Controller\LanguageController',
-            'GeebyDeeby\Controller\Link' => 'GeebyDeeby\Controller\LinkController',
-            'GeebyDeeby\Controller\MaterialType' => 'GeebyDeeby\Controller\MaterialTypeController',
-            'GeebyDeeby\Controller\Person' => 'GeebyDeeby\Controller\PersonController',
-            'GeebyDeeby\Controller\Platform' => 'GeebyDeeby\Controller\PlatformController',
-            'GeebyDeeby\Controller\Publisher' => 'GeebyDeeby\Controller\PublisherController',
-            'GeebyDeeby\Controller\Reviews' => 'GeebyDeeby\Controller\ReviewsController',
-            'GeebyDeeby\Controller\Search' => 'GeebyDeeby\Controller\SearchController',
-            'GeebyDeeby\Controller\Series' => 'GeebyDeeby\Controller\SeriesController',
-            'GeebyDeeby\Controller\Signup' => 'GeebyDeeby\Controller\SignupController',
-            'GeebyDeeby\Controller\Suggest' => 'GeebyDeeby\Controller\SuggestController',
-            'GeebyDeeby\Controller\Tag' => 'GeebyDeeby\Controller\TagController',
-            'GeebyDeeby\Controller\User' => 'GeebyDeeby\Controller\UserController',
         ],
     ],
     'view_helpers' => [

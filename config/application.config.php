@@ -18,4 +18,7 @@ return [
             './vendor',
         ],
     ],
+    'listeners' => [
+        \GeebyDeeby\Action\ActionDispatchListener::class,
+    ],
 ];

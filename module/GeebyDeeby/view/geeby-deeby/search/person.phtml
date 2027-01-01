@@ -14,5 +14,5 @@
     <?php endforeach; ?>
     </ol>
 <?php else: ?>
-  <p>No results found for <?=$this->escapeHtml($this->globals()->query)?>.</p>
+  <p>No results found for <?=$this->escapeHtml($this->globals()['query'])?>.</p>
 <?php endif; ?>

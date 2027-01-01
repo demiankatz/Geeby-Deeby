@@ -1,0 +1,22 @@
+<?php $this->layout()->title = 'Edit City' ?>
+<?php $this->scriptManager()->add(['base_editor', 'vendor/autocomplete', 'autocomplete', 'edit_countries']) ?>
+<div class="edit_container">
+  <?=$this->render('geeby-deeby/editcity/index.phtml')?>
+</div>
+<hr />
+<ul class="nav nav-tabs">
+  <li class="active"><a href="#uris-tab" data-toggle="tab">URIs (for linked data)</a></li>
+</ul>
+
+<div class="tab-content">
+  <div id="uris-tab" class="tab-pane active">
+    <form onsubmit="City.link('URI'); return false;">
+      <?=$this->render('geeby-deeby/editpredicate/select.phtml')?>
+      <label>URI: <input type="text" id="uri" /></label>
+      <input type="submit" value="Add URI" />
+    </form>
+    <div id="uri_list">
+      <?=$this->render('geeby-deeby/editcity/uri-list.phtml')?>
+    </div>
+  </div>
+</div>

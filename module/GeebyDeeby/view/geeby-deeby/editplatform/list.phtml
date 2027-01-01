@@ -1,0 +1,6 @@
+<?php $this->layout()->title = 'Edit Platforms' ?>
+<?php $this->scriptManager()->add(['base_editor', 'edit_platforms']) ?>
+<p><b>Platforms:</b></p>
+<button id="add_platform" type="button" onclick="Platform.edit('NEW');">Add Platform</button>
+<br /><br />
+<div id="platform_list"><?=$this->render('geeby-deeby/editplatform/render-platforms.phtml')?></div>
