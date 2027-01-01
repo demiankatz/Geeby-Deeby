@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
+## 3.1.4 - 2027-01-01
+
+### Added
+
+- Nothing.
+
+### Changed
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Missing edition credit predicate in some query results.
+- Missing item ID in edition attribute retrieval.
+
 ## 3.1.3 - 2026-12-30
 
 ### Added
