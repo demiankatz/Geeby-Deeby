@@ -28,7 +28,7 @@ All notable changes to this project will be documented in this file, in reverse 
 
 - Nothing.
 
-## 3.1.4 - TBD
+## 3.1.4 - 2027-01-01
 
 ### Added
 
