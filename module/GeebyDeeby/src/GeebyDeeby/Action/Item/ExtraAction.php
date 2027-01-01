@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Trait for shared logic related to full text attribute display.
+ * Edit sale/trade list action.
  *
  * PHP version 8
  *
- * Copyright (C) Demian Katz 2020.
+ * Copyright (C) Demian Katz 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,46 +21,38 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
 
-namespace GeebyDeeby\Controller;
+namespace GeebyDeeby\Action\Item;
 
-use GeebyDeeby\Db\Service\EditionsFullTextAttributesValueService;
-
-use function count;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Trait for shared logic related to full text attribute display.
+ * Edit sale/trade list action.
  *
  * @category GeebyDeeby
- * @package  Controller
+ * @package  Action
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://github.com/demiankatz/Geeby-Deeby Main Site
  */
-trait FullTextAttributesTrait
+class ExtraAction extends AbstractCollectionListAction
 {
     /**
-     * Add full text attributes to a view object containing full text data.
+     * Perform the action.
      *
-     * @param object $view View object
-     *
-     * @return void
+     * @param ServerRequestInterface $request  Server request
+     * @param ResponseInterface      $response Response
      */
-    protected function addFullTextAttributesToView($view)
+    #[Override]
+    public function action(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $fullTextAttributes = [];
-        if (count($view->fullText ?? []) > 0) {
-            $service = $this->getDbService(EditionsFullTextAttributesValueService::class);
-            $ids = array_map(fn ($current) => $current->getId(), $view->fullText);
-            foreach ($service->getAttributesForFullTextIDs($ids) as $attr) {
-                $fullTextAttributes[$attr['Editions_Full_Text_ID']][] = $attr;
-            }
-        }
-        $view->fullTextAttributes = $fullTextAttributes;
+        return $this->editList($request, $response, 'extra');
     }
 }

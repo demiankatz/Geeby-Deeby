@@ -73,7 +73,7 @@ abstract class AbstractEditionEntityAction extends AbstractTemplateRenderingActi
     /**
      * Get view template parameters for a edition (or return null if not found).
      *
-     * @param array $extras     Extra parameters to send to view model
+     * @param array $extras     Extra parameters to send to view
      * @param ?int  $overrideId ID to use instead of the route match (optional)
      */
     protected function getEditionTemplateParams(array $extras = [], ?int $overrideId = null): ?array
@@ -103,7 +103,25 @@ abstract class AbstractEditionEntityAction extends AbstractTemplateRenderingActi
     }
 
     /**
-     * Get the view model populated with edition-specific details (or return null if the edition is not found).
+     * Get full text attribute value data.
+     *
+     * @param array $fullText Data from the EditionsFullTextService
+     */
+    protected function getFullTextAttributes(array $fullText): array
+    {
+        $fullTextAttributes = [];
+        if ($fullText) {
+            $service = $this->dbServiceManager->get(EditionsFullTextAttributesValueService::class);
+            $ids = array_map(fn ($current) => $current->getId(), $fullText);
+            foreach ($service->getAttributesForFullTextIDs($ids) as $attr) {
+                $fullTextAttributes[$attr['Editions_Full_Text_ID']][] = $attr;
+            }
+        }
+        return $fullTextAttributes;
+    }
+
+    /**
+     * Get view parameters populated with edition-specific details (or return null if the edition is not found).
      *
      * @param ?int $overrideId ID to use instead of the route match (optional)
      */
@@ -133,15 +151,7 @@ abstract class AbstractEditionEntityAction extends AbstractTemplateRenderingActi
         // Process full text:
         $params['fullText'] = $this->dbServiceManager->get(EditionsFullTextService::class)
             ->getFullTextForEditionOrParentEdition($id);
-        $fullTextAttributes = [];
-        if ($params['fullText']) {
-            $service = $this->dbServiceManager->get(EditionsFullTextAttributesValueService::class);
-            $ids = array_map(fn ($current) => $current->getId(), $params['fullText']);
-            foreach ($service->getAttributesForFullTextIDs($ids) as $attr) {
-                $fullTextAttributes[$attr['Editions_Full_Text_ID']][] = $attr;
-            }
-        }
-        $params['fullTextAttributes'] = $fullTextAttributes;
+        $params['fullTextAttributes'] = $this->getFullTextAttributes($params['fullText']);
 
         // Process edition-specific data:
         $editionService = $this->dbServiceManager->get(EditionService::class);

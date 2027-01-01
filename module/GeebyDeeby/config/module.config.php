@@ -120,6 +120,13 @@ return [
                     'edittag/typelist' => \GeebyDeeby\Action\EditTag\TypeListAction::class,
                     'edituser/usergroup' => \GeebyDeeby\Action\EditUser\UserGroupAction::class,
                     'edituser/usergrouplist' => \GeebyDeeby\Action\EditUser\UserGroupListAction::class,
+                    'item/byyear' => \GeebyDeeby\Action\Item\ByYearAction::class,
+                    'item/editextra' => \GeebyDeeby\Action\Item\ExtraAction::class,
+                    'item/edithave' => \GeebyDeeby\Action\Item\HaveAction::class,
+                    'item/editwant' => \GeebyDeeby\Action\Item\WantAction::class,
+                    'item/fulltext' => \GeebyDeeby\Action\Item\FullTextAction::class,
+                    'item/isbndetails' => \GeebyDeeby\Action\Item\IsbnDetailsAction::class,
+                    'item/notfound' => \GeebyDeeby\Action\Item\NotFoundAction::class,
                     'language/notfound' => \GeebyDeeby\Action\Language\NotFoundAction::class,
                     'materialtype/notfound' => \GeebyDeeby\Action\MaterialType\NotFoundAction::class,
                     'person/fulltext' => \GeebyDeeby\Action\Person\FullTextAction::class,
@@ -1093,7 +1100,6 @@ return [
                 'options' => [
                     'route'    => '/Item[/:id][/:action][/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Item',
                         'action'        => 'index',
                         'id'            => null,
@@ -1106,7 +1112,6 @@ return [
                 'options' => [
                     'route'    => '/Items[/[:extra]]',
                     'defaults' => [
-                        '__NAMESPACE__' => 'GeebyDeeby\Controller',
                         'controller'    => 'Item',
                         'action'        => 'list',
                     ],
@@ -1394,14 +1399,6 @@ return [
             \GeebyDeeby\View\Renderer\TemplateRendererInterface::class =>
                 \GeebyDeeby\View\Renderer\LaminasTemplateRenderer::class,
             \Laminas\Session\ManagerInterface::class => \Laminas\Session\SessionManager::class,
-        ],
-    ],
-    'controllers' => [
-        'abstract_factories' => [
-            \GeebyDeeby\Controller\AbstractFactory::class,
-        ],
-        'aliases' => [
-            'GeebyDeeby\Controller\Item' => 'GeebyDeeby\Controller\ItemController',
         ],
     ],
     'view_helpers' => [

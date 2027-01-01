@@ -101,7 +101,7 @@ abstract class AbstractSeriesEntityAction extends AbstractTemplateRenderingActio
     }
 
     /**
-     * Get the view model populated with series-specific details (or return null if the series is not found).
+     * Get view parameters populated with series-specific details (or return null if the series is not found).
      */
     public function getSeriesTemplateParamsWithExtraDetails(): ?array
     {

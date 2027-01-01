@@ -77,7 +77,7 @@ abstract class AbstractTagEntityAction extends AbstractTemplateRenderingAction
     /**
      * Get view template parameters for a tag (or return null if not found).
      *
-     * @param array $extras Extra parameters to send to view model
+     * @param array $extras Extra parameters to send to view
      */
     protected function getTagTemplateParams(array $extras = []): ?array
     {

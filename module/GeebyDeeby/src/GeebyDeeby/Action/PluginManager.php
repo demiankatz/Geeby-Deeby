@@ -128,8 +128,7 @@ class PluginManager extends \GeebyDeeby\ServiceManager\AbstractPluginManager
         if (!$category && !$action) {
             return null;
         }
-        // TODO: remove GeebyDeeby\Controller string replacement after all controllers are removed.
-        $normalizedCategory = $category ? strtolower(str_replace('GeebyDeeby\Controller\\', '', $category)) : 'index';
+        $normalizedCategory = $category ? strtolower($category) : 'index';
         $normalizedAction = $action ? strtolower($action) : '';
         // Check for "category/action" first, then for category or action alone:
         if ($normalizedCategory && $normalizedAction && $this->has("$normalizedCategory/$normalizedAction")) {
